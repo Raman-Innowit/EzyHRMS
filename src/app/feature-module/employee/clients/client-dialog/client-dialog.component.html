@@ -1,0 +1,340 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="clientForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Account <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['account'].invalid) ||
+                (c['account'].invalid &&
+                  (c['account'].dirty || c['account'].touched))
+            }"
+            placeholder="Select Account"
+            formControlName="account"
+            (selectionChange)="getAccountName($event.value)"
+          >
+            <mat-option
+              *ngFor="let account of accountList"
+              [value]="account.accountId"
+            >
+              {{ account.accountName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['account'].invalid) || (c['account'].invalid &&
+          (c['account'].dirty || c['account'].touched))){
+          <div class="text-danger">
+            @if(c['account'].hasError('required')){
+            <small>*Account is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Location <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="select custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['location'].invalid) ||
+                (c['location'].invalid &&
+                  (c['location'].dirty || c['location'].touched))
+            }"
+            placeholder="Select Location"
+            formControlName="location"
+            (selectionChange)="getLocationName($event.value)"
+          >
+            <mat-option
+              *ngFor="let location of LocationList"
+              [value]="location.locationId"
+            >
+              {{ location.locationName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['location'].invalid) || (c['location'].invalid
+          && (c['location'].dirty || c['location'].touched))){
+          <div class="text-danger">
+            @if(c['location'].hasError('required')){
+            <small>*Location is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for=""
+            >First Name <span class="text-danger">*</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['firstName'].invalid) ||
+                (c['firstName'].invalid &&
+                  (c['firstName'].dirty || c['firstName'].touched))
+            }"
+            type="text"
+            formControlName="firstName"
+            placeholder="Enter First Name"
+          />
+          @if((isSubmitted && c['firstName'].invalid) || (c['firstName'].invalid
+          && (c['firstName'].dirty || c['firstName'].touched))){
+          <div class="text-danger">
+            @if(c['firstName'].hasError('required')){
+            <small>*First Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Last Name</label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['lastName'].invalid) ||
+                (c['lastName'].invalid &&
+                  (c['lastName'].dirty || c['lastName'].touched))
+            }"
+            type="text"
+            formControlName="lastName"
+            placeholder="Enter Last Name"
+          />
+          @if((isSubmitted && c['lastName'].invalid) || (c['lastName'].invalid
+          && (c['lastName'].dirty || c['lastName'].touched))){
+          <div class="text-danger">
+            @if(c['lastName'].hasError('required')){
+            <small>*Last Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for=""
+            >Email <span class="text-danger">*</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['email'].invalid) ||
+                (c['email'].invalid && (c['email'].dirty || c['email'].touched))
+            }"
+            type="email"
+            formControlName="email"
+            placeholder="Enter Email"
+          />
+          @if((isSubmitted && c['email'].invalid) || (c['email'].invalid &&
+          (c['email'].dirty || c['email'].touched))){
+          <div class="text-danger">
+            @if(c['email'].hasError('required')){
+            <small>*Email is required</small>
+            } @if(c['email'].hasError('email')){
+            <small>*Please enter valid email.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for=""
+            >Phone <span class="text-danger">*</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['phone'].invalid) ||
+                (c['phone'].invalid && (c['phone'].dirty || c['phone'].touched))
+            }"
+            type="text"
+            formControlName="phone"
+            NumberInput
+            placeholder="Enter Phone"
+          />
+          @if((isSubmitted && c['phone'].invalid) || (c['phone'].invalid &&
+          (c['phone'].dirty || c['phone'].touched))){
+          <div class="text-danger">
+            @if(c['phone'].hasError('required')){
+            <small>*Phone is required</small>
+            } @if(c['phone'].hasError('minlength')){
+            <small>*Minimum length should be 10.</small>
+            }@if(c['phone'].hasError('maxlength')){
+            <small>*Minimum length should be 15.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for=""
+            >Company Name <span class="text-danger">*</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['companyName'].invalid) ||
+                (c['companyName'].invalid &&
+                  (c['companyName'].dirty || c['companyName'].touched))
+            }"
+            type="text"
+            formControlName="companyName"
+            placeholder="Enter Company Name"
+          />
+          @if((isSubmitted && c['companyName'].invalid) ||
+          (c['companyName'].invalid && (c['companyName'].dirty ||
+          c['companyName'].touched))){
+          <div class="text-danger">
+            @if(c['companyName'].hasError('required')){
+            <small>*Company Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Country <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Select country"
+            formControlName="country"
+            [matAutocomplete]="auto"
+            (focus)="onCountryFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto="matAutocomplete"
+            (optionSelected)="onCountrySelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredCountries | async"
+              [value]="option.countryName"
+            >
+              {{ option.countryName }}
+            </mat-option>
+          </mat-autocomplete>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >State / Province <span class="text-danger"> *</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Select state"
+            formControlName="state"
+            [matAutocomplete]="auto1"
+            (focus)="onStateFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto1="matAutocomplete"
+            (optionSelected)="onStateSelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredStates | async"
+              [value]="option.stateName"
+            >
+              {{ option.stateName }}
+            </mat-option>
+          </mat-autocomplete>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >City <span class="text-danger"> *</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Select city"
+            formControlName="city"
+            [matAutocomplete]="auto2"
+            (focus)="onCityFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto2="matAutocomplete"
+            (optionSelected)="onCitySelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredCities | async"
+              [value]="option.cityName"
+            >
+              {{ option.cityName }}
+            </mat-option>
+          </mat-autocomplete>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="input-block">
+          <label class="col-form-label" for=""
+            >Company Address <span class="text-danger">*</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['companyAddress'].invalid) ||
+                (c['companyAddress'].invalid &&
+                  (c['companyAddress'].dirty || c['companyAddress'].touched))
+            }"
+            type="text"
+            formControlName="companyAddress"
+            placeholder="Enter Company Address"
+          />
+          @if((isSubmitted && c['companyAddress'].invalid) ||
+          (c['companyAddress'].invalid && (c['companyAddress'].dirty ||
+          c['companyAddress'].touched))){
+          <div class="text-danger">
+            @if(c['companyAddress'].hasError('required')){
+            <small>*Company Address is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="submit-section">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-1"
+        type="button"
+        (click)="submit()"
+      >
+        {{ data?.clientId ? "Update" : "Submit" }}
+      </button>
+    </div>
+  </form>
+</div>

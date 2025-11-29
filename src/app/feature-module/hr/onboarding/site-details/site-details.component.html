@@ -1,0 +1,347 @@
+<div class="content" style="transform: none">
+  <div class="row" style="transform: none">
+    <div class="col-xl-12">
+      <div class="bg-white rounded">
+        <div class="card">
+          <div class="card-body">
+            <!-- Page Header -->
+            <div class="page-header mb-2">
+              <h3 class="page-title">Employee Details</h3>
+            </div>
+
+            <form [formGroup]="appointmentForm">
+              <div class="row">
+                <!-- Emp Code -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">
+                      Emp Code <span class="text-danger">*</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      [ngClass]="{
+                        hasError:
+                          (isSubmitted && c['empCode'].invalid) ||
+                          (c['empCode'].invalid &&
+                            (c['empCode'].dirty || c['empCode'].touched))
+                      }"
+                      type="text"
+                      formControlName="empCode"
+                      placeholder="Enter Emp Code"
+                    />
+                    @if ((isSubmitted && c['empCode'].invalid) ||
+                    (c['empCode'].invalid && (c['empCode'].dirty ||
+                    c['empCode'].touched))) {
+                    <div class="text-danger">
+                      @if (c['empCode'].hasError('required')) {
+                      <small>*Emp Code is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Rejoinee -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label"
+                      >Rejoinee <span class="text-danger">*</span></label
+                    >
+                    <mat-select
+                      class="select custom-mat-select"
+                      placeholder="Select Rejoinee"
+                      [ngClass]="{
+                        hasErrorSelect:
+                          (isSubmitted && c['rejoinee'].invalid) ||
+                          (c['rejoinee'].invalid &&
+                            (c['rejoinee'].dirty || c['rejoinee'].touched))
+                      }"
+                      formControlName="rejoinee"
+                    >
+                      <mat-option value="yes">Yes</mat-option>
+                      <mat-option value="no">No</mat-option>
+                    </mat-select>
+                    @if ((isSubmitted && c['rejoinee'].invalid) ||
+                    (c['rejoinee'].invalid && (c['rejoinee'].dirty ||
+                    c['rejoinee'].touched))) {
+                    <div class="text-danger">
+                      @if (c['rejoinee'].hasError('required')) {
+                      <small>*Rejoinee is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Prev. Emp Code -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Prev. Emp Code</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="prevEmpCode"
+                      placeholder="Enter Prev. Emp Code"
+                    />
+                  </div>
+                </div>
+
+                <!-- Designation -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Designation</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="designation"
+                      placeholder="Enter Designation"
+                    />
+                  </div>
+                </div>
+
+                <!-- Process -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Process</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="process"
+                      placeholder="Enter Process"
+                    />
+                  </div>
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Department</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="department"
+                      placeholder="Enter Department"
+                    />
+                  </div>
+                </div>
+
+                <!-- Grade -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Grade</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="grade"
+                      placeholder="Enter Grade"
+                    />
+                  </div>
+                </div>
+
+                <!-- Branch -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Branch</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="branch"
+                      placeholder="Enter Branch"
+                    />
+                  </div>
+                </div>
+
+                <!-- Division -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Division</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="division"
+                      placeholder="Enter Division"
+                    />
+                  </div>
+                </div>
+
+                <!-- Date of Joining -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3 date-input2">
+                    <label class="col-form-label"
+                      >Date of Joining <span class="text-danger">*</span></label
+                    >
+                    <input
+                      class="form-control datetimepicker"
+                      [ngClass]="{
+                        hasError:
+                          (isSubmitted && c['dateOfJoining'].invalid) ||
+                          (c['dateOfJoining'].invalid &&
+                            (c['dateOfJoining'].dirty ||
+                              c['dateOfJoining'].touched))
+                      }"
+                      [matDatepicker]="picker2"
+                      (click)="picker2.open()"
+                      container=".date-input2"
+                      type="text"
+                      formControlName="dateOfJoining"
+                      placeholder="Pick Date of Joining"
+                      readonly
+                    />
+                    <mat-datepicker #picker2></mat-datepicker>
+                    @if ((isSubmitted && c['dateOfJoining'].invalid) ||
+                    (c['dateOfJoining'].invalid && (c['dateOfJoining'].dirty ||
+                    c['dateOfJoining'].touched))) {
+                    <div class="text-danger">
+                      @if (c['dateOfJoining'].hasError('required')) {
+                      <small>*Date of Joining is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Salary Calculate From -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3 date-input3">
+                    <label class="col-form-label"
+                      >Salary Calculate From
+                      <span class="text-danger">*</span></label
+                    >
+                    <input
+                      class="form-control datetimepicker"
+                      [ngClass]="{
+                        hasError:
+                          (isSubmitted && c['salaryCalculate'].invalid) ||
+                          (c['salaryCalculate'].invalid &&
+                            (c['salaryCalculate'].dirty ||
+                              c['salaryCalculate'].touched))
+                      }"
+                      [matDatepicker]="picker3"
+                      (click)="picker3.open()"
+                      container=".date-input3"
+                      type="text"
+                      formControlName="salaryCalculate"
+                      placeholder="Pick Date"
+                      readonly
+                    />
+                    <mat-datepicker #picker3></mat-datepicker>
+                    @if ((isSubmitted && c['salaryCalculate'].invalid) ||
+                    (c['salaryCalculate'].invalid && (c['salaryCalculate'].dirty
+                    || c['salaryCalculate'].touched))) {
+                    <div class="text-danger">
+                      @if (c['salaryCalculate'].hasError('required')) {
+                      <small>*Salary Calculate From is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- ESI -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label"
+                      >ESI Applicable <span class="text-danger">*</span></label
+                    >
+                    <mat-select
+                      class="custom-mat-select"
+                      [ngClass]="{
+                        'custom-disabled': c['esi'].disabled,
+                        hasErrorSelect:
+                          (isSubmitted && c['esi'].invalid) ||
+                          (c['esi'].invalid &&
+                            (c['esi'].dirty || c['esi'].touched))
+                      }"
+                      formControlName="esi"
+                      placeholder="Select ESI"
+                    >
+                      <mat-option value="yes">Yes</mat-option>
+                      <mat-option value="no">No</mat-option>
+                    </mat-select>
+                    @if ((isSubmitted && c['esi'].invalid) || (c['esi'].invalid
+                    && (c['esi'].dirty || c['esi'].touched))) {
+                    <div class="text-danger">
+                      @if (c['esi'].hasError('required')) {
+                      <small>*ESI is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- ESIC No -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">ESIC No.</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="esicNo"
+                      placeholder="Enter ESIC No."
+                    />
+                  </div>
+                </div>
+
+                <!-- PF -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label"
+                      >PF Applicable <span class="text-danger">*</span></label
+                    >
+                    <mat-select
+                      class="custom-mat-select"
+                      [ngClass]="{
+                        'custom-disabled': c['pf'].disabled,
+                        hasErrorSelect:
+                          (isSubmitted && c['pf'].invalid) ||
+                          (c['pf'].invalid &&
+                            (c['pf'].dirty || c['pf'].touched))
+                      }"
+                      formControlName="pf"
+                      placeholder="Select PF"
+                    >
+                      <mat-option value="yes">Yes</mat-option>
+                      <mat-option value="no">No</mat-option>
+                    </mat-select>
+                    @if ((isSubmitted && c['pf'].invalid) || (c['pf'].invalid &&
+                    (c['pf'].dirty || c['pf'].touched))) {
+                    <div class="text-danger">
+                      @if (c['pf'].hasError('required')) {
+                      <small>*PF is required.</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- UAN No -->
+                <div class="col-md-4">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">UAN No.</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      formControlName="uan"
+                      placeholder="Enter UAN No."
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="submit-section">
+                <button
+                  class="btn btn-primary btn-color submit-btn"
+                  type="button"
+                  (click)="submit()"
+                >
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

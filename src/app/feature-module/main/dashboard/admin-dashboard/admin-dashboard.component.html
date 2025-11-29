@@ -1,0 +1,2135 @@
+<!-- Page Content -->
+<div class="content" [ngClass]="layoutWidth === '2' ? 'container' : 'container-fluid'">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="row">
+      <div class="col-sm-12">
+        <h3 class="page-title">Welcome Admin!</h3>
+        <ul class="breadcrumb">
+          <li class="breadcrumb-item active">Dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+  <div class="row flex-fill">
+    <div class="card border-0">
+      <div class="card-body d-flex align-items-center justify-content-between flex-wrap pb-1">
+        <div class="d-flex align-items-center mb-3">
+          <!-- @if(countData){ -->
+          <span class="avatar avatar-xl flex-shrink-0">
+            <img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-31.jpg"
+              class="rounded-circle" alt="img">
+          </span>
+          <div class="ms-3">
+            <h3 class="mb-2">Welcome Back, Adrian</h3>
+            <p>You have <span class="text-primary text-decoration-underline">10</span> Pending
+              Approvals &amp; <span class="text-primary text-decoration-underline">9</span>
+              Leave Requests</p>
+          </div>
+          <!-- } -->
+        </div>
+        <div class="d-flex align-items-center flex-wrap mb-1">
+          <a href="#" class="btn btn-secondary btn-md me-2 mb-2">
+            <i class="fa-regular fa-square-plus me-1"></i> Add Project
+          </a>
+          <a href="#" class="btn btn-primary btn-md mb-2">
+            <i class="fa-regular fa-square-plus me-1"></i> Add Requests
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="card border-0">
+    <div class="card-body d-flex align-items-center justify-content-between flex-wrap pb-1">
+      @if(countData){
+      <div class="d-flex align-items-center mb-3">
+        <span class="avatar avatar-xl flex-shrink-0">
+          <img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-31.jpg" class="rounded-circle" alt="img">
+        </span>
+        <div class="ms-3">
+          <h3 class="mb-2">Welcome Back, Admin</h3>
+          <p>You have <span class="text-primary text-decoration-underline" style="font-size: 15px; font-weight: 600;">
+            {{countData.approvedCount}}</span> Pending Approvals &amp; <span class="text-primary text-decoration-underline" style="font-size: 15px;font-weight: 600;">
+            {{countData.pendingCount}}</span> Leave Requests</p>
+        </div>
+      </div>
+    }
+    </div>
+  </div> -->
+
+
+  <div class="row">
+    <div class="col-sm-8 col-md-8">
+      <div class="row flex-fill">
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-primary mb-2">
+                <i class="fa-solid fa-calendar-days fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Attendance Overview</h6>
+              <h3 class="mb-3">120/154
+                <span class="fs-12 fw-medium text-success">
+                  <i class="fa-solid fa-caret-up me-1"></i>+2.1%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-secondary mb-2">
+                <i class="fa-solid fa-globe fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Total No of Project's</h6>
+              <h3 class="mb-3">90/125
+                <span class="fs-12 fw-medium text-danger">
+                  <i class="fa-solid fa-caret-down me-1"></i>-2.1%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-info mb-2">
+                <i class="fa-solid fa-users fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Total No of Clients</h6>
+              <h3 class="mb-3">69/86
+                <span class="fs-12 fw-medium text-danger">
+                  <i class="fa-solid fa-caret-down me-1"></i>-11.2%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-pink mb-2">
+                <i class="fa-solid fa-list-check fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Total No of Tasks</h6>
+              <h3 class="mb-3">225/28
+                <span class="fs-12 fw-medium text-success">
+                  <i class="fa-solid fa-caret-up me-1"></i>+11.2%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-purple mb-2">
+                <i class="fa-solid fa-sack-dollar fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Earnings</h6>
+              <h3 class="mb-3">$21445
+                <span class="fs-12 fw-medium text-success">
+                  <i class="fa-solid fa-caret-up me-1"></i>+10.2%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-danger mb-2">
+                <i class="fa-solid fa-chart-line fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Profit This Week</h6>
+              <h3 class="mb-3">$5,544
+                <span class="fs-12 fw-medium text-success">
+                  <i class="fa-solid fa-caret-up me-1"></i>+2.1%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-success mb-2">
+                <i class="fa-solid fa-users fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">Job Applicants</h6>
+              <h3 class="mb-3">98
+                <span class="fs-12 fw-medium text-success">
+                  <i class="fa-solid fa-caret-up me-1"></i>+2.1%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 d-flex">
+          <div class="card flex-fill heightStyle">
+            <div class="card-body">
+              <span class="avatar rounded-circle bg-dark mb-2">
+                <i class="fa-solid fa-user-plus fs-16"></i>
+              </span>
+              <h6 class="fs-13 fw-medium text-default mb-1">New Hire</h6>
+              <h3 class="mb-3">45/48
+                <span class="fs-12 fw-medium text-danger">
+                  <i class="fa-solid fa-caret-down me-1"></i>-11.2%
+                </span>
+              </h3>
+              <a href="#" class="link-default">View All</a>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+      </div>
+    </div>
+    <div class="col-sm-4 col-md-4 d-flex">
+      <div class="card flex-fill">
+        <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
+          <h5 class="">Employees By Department</h5>
+          <!-- <div class="dropdown">
+            <a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center"
+              data-bs-toggle="dropdown">
+              <i class="ti ti-calendar me-1"></i>This Week
+            </a>
+            <ul class="dropdown-menu  dropdown-menu-end p-3">
+              <li>
+                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Month</a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="dropdown-item rounded-1">This Week</a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="dropdown-item rounded-1">Last Week</a>
+              </li>
+            </ul>
+          </div> -->
+        </div>
+        <div class="card-body" style="padding: 0 0 0 24px;">
+          <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart"
+            [plotOptions]="chartOptions.plotOptions" [dataLabels]="chartOptions.dataLabels" [xaxis]="chartOptions.xaxis"
+            [colors]="chartOptions.colors">
+          </apx-chart>
+          <!-- <p class="fs-13"><i class="ti ti-circle-filled me-2 fs-8 text-primary"></i>No of
+            Employees increased by <span class="text-success fw-bold">+20%</span> from last Week
+          </p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 d-flex">
+      <div class="card flex-fill">
+        <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
+          <h5 class="mb-2">Employee Status</h5>
+          <div class="dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" style="background-color: #fff;
+color: #000 !important;">
+              Select Range
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('today')">Today</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('weekly')">Weekly (Last 7
+                  Days)</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('monthly')">Monthly (Last
+                  1
+                  Month)</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('3-months')">Last 3
+                  Months</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('6-months')">Last 6
+                  Months</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusEmpCountDetail('12-months')">Last 12
+                  Months</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <p class="fs-13 mb-3">Total Employee</p>
+            <h3 class="mb-3">{{ empCountData?.total }}</h3>
+          </div>
+          <div class="progress-stacked emp-stack mb-3">
+            <div class="progress" role="progressbar" aria-label="Segment one" aria-valuenow="15" aria-valuemin="0"
+              aria-valuemax="100" style="width: 40%">
+              <div class="progress-bar bg-warning"></div>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Segment two" aria-valuenow="30" aria-valuemin="0"
+              aria-valuemax="100" style="width: 20%">
+              <div class="progress-bar bg-secondary"></div>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Segment three" aria-valuenow="20" aria-valuemin="0"
+              aria-valuemax="100" style="width: 10%">
+              <div class="progress-bar bg-danger"></div>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Segment four" aria-valuenow="20" aria-valuemin="0"
+              aria-valuemax="100" style="width: 30%">
+              <div class="progress-bar bg-pink"></div>
+            </div>
+          </div>
+          <div class="border mb-3">
+            <div class="row gx-0">
+              <div class="col-6">
+                <div class="p-2 flex-fill border-end border-bottom">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square text-primary fs-12 me-2"></i>Fulltime <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.hybrid}}</h2>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 flex-fill border-bottom text-end">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square me-2 text-secondary fs-12"></i>Contract <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.contract}}</h2>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 flex-fill border-end border-bottom">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square text-primary fs-12 me-2"></i>Consultant <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.consultant}}</h2>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 flex-fill border-bottom text-end">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square me-2 text-secondary fs-12"></i>Permanent <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.permanent}}</h2>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 flex-fill  border-bottom border-end">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square me-2 text-danger fs-12"></i>Probation <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.probation}}</h2>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 flex-fill text-end">
+                  <p class="fs-13 mb-2"><i class="fa-solid fa-square text-pink me-2 fs-12"></i>WFH <span
+                      class="text-gray-9"></span></p>
+                  <h2 class="display-1">{{ empCountData?.wfh}}</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+           
+          <!-- <a href="#" class="btn btn-light btn-md w-100">View All Employees</a> -->
+        </div>
+      </div>
+    </div>
+    <div class="col-xxl-4 col-xl-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
+          <h5 class="mb-2">Attendance Overview</h5>
+          <div class="dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" style="background-color: #fff;
+color: #000 !important;">
+              Select Range
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('today')">Today</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('weekly')">Weekly (Last 7
+                  Days)</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('monthly')">Monthly (Last
+                  1
+                  Month)</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('3-months')">Last 3
+                  Months</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('6-months')">Last 6
+                  Months</a></li>
+              <li><a class="dropdown-item" (click)="onDropdownSelectStatusAttendanceOverView('12-months')">Last 12
+                  Months</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <canvas style="max-height: 75px;" #mychart></canvas>
+          </div>
+          <div class="text-center attendance-canvas">
+            <p class="fs-13 mb-1">Total Attendance</p>
+            <h3> {{attendanceData?.totalAttendanceCount}} </h3>
+          </div>
+          <h6 class="mb-3">Status</h6>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="f-13 mb-2"><i class="ti ti-circle-filled text-success me-1"></i>Present</p>
+            <p class="f-13 fw-medium text-gray-9 mb-2">{{attendanceData?.presentCount}}%</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="f-13 mb-2"><i class="ti ti-circle-filled text-success me-1"></i>Absent</p>
+            <p class="f-13 fw-medium text-gray-9 mb-2">{{attendanceData?.absentCount}}%</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="f-13 mb-2"><i class="ti ti-circle-filled text-secondary me-1"></i>OnTime</p>
+            <p class="f-13 fw-medium text-gray-9 mb-2">{{attendanceData?.onTimeCount}}%</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="f-13 mb-2"><i class="ti ti-circle-filled text-secondary me-1"></i>Late</p>
+            <p class="f-13 fw-medium text-gray-9 mb-2">{{attendanceData?.lateCount}}%</p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between">
+            <p class="f-13 mb-2"><i class="ti ti-circle-filled text-secondary me-1"></i>Sick Leave</p>
+            <p class="f-13 fw-medium text-gray-9 mb-2">{{attendanceData?.sickLeaveCount}}%</p>
+          </div>
+          <!-- <div class="d-flex align-items-center justify-content-between">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-warning me-1"></i>Permission</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">2%</p>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-danger me-1"></i>Absent</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">15%</p>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-success me-1"></i>Present</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">{{ employeeData.present }}%</p>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-secondary me-1"></i>Late</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">{{ employeeData.late }}%</p>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-warning me-1"></i>Permission</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">{{ employeeData.permission }}%</p>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <p class="f-13 mb-2"><i class="ti ti-circle-filled text-danger me-1"></i>Absent</p>
+              <p class="f-13 fw-medium text-gray-9 mb-2">{{ employeeData.absent }}%</p>
+            </div> -->
+          <!-- <div class="bg-light br-5 box-shadow-xs p-2 pb-0 d-flex align-items-center justify-content-between flex-wrap">
+            <div class="d-flex align-items-center">
+              <p class="mb-2 me-2">Total Absenties</p>
+              <div class="avatar-list-stacked avatar-group-sm mb-2">
+                <span class="avatar avatar-rounded">
+                  <img class="border border-white"
+                    src="https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-27.jpg"
+                    alt="img">
+                </span>
+                <span class="avatar avatar-rounded">
+                  <img class="border border-white"
+                    src="	https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-27.jpg"
+                    alt="img">
+                </span>
+                <span class="avatar avatar-rounded">
+                  <img src="	https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-27.jpg"
+                    alt="img">
+                </span>
+                <span class="avatar avatar-rounded">
+                  <img src="	https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-27.jpg"
+                    alt="img">
+                </span>
+                <a class="avatar bg-primary avatar-rounded text-fixed-white fs-10" href="javascript:void(0);">
+                  +1
+                </a>
+              </div>
+            </div>
+            <a href="#" class="fs-13 link-primary text-decoration-underline mb-2">View Details</a>
+          </div> -->
+        </div>
+      </div>
+    </div>
+    <div class="col-xxl-4 col-xl-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-header pb-2 d-flex align-items-center justify-content-between flex-wrap">
+          <h5 class="mb-2">Clock-In/Out</h5>
+          <div class="d-flex align-items-center">
+            <div class="dropdown mb-2">
+              <a href="javascript:void(0);"
+                class="dropdown-toggle btn btn-white btn-sm d-inline-flex align-items-center border-0 fs-13 me-2"
+                data-bs-toggle="dropdown">
+                All Departments
+              </a>
+              <ul class="dropdown-menu  dropdown-menu-end p-3">
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">Finance</a>
+                </li>
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">Development</a>
+                </li>
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">Marketing</a>
+                </li>
+              </ul>
+            </div>
+            <div class="dropdown mb-2">
+              <a href="javascript:void(0);" class="btn btn-white border btn-sm d-inline-flex align-items-center"
+                data-bs-toggle="dropdown">
+                <i class="ti ti-calendar me-1"></i>Today
+              </a>
+              <ul class="dropdown-menu  dropdown-menu-end p-3">
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">This Month</a>
+                </li>
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">This Week</a>
+                </li>
+                <li>
+                  <a href="javascript:void(0);" class="dropdown-item rounded-1">Today</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3 p-2 border border-dashed br-5">
+              <div class="d-flex align-items-center">
+                <a href="javascript:void(0);" class="avatar flex-shrink-0">
+                  <img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-24.jpg"
+                    class="rounded-circle border border-2" alt="img">
+                </a>
+                <div class="ms-2">
+                  <h6 class="fs-14 fw-medium text-truncate">Daniel Esbella</h6>
+                  <p class="fs-13">UI/UX Designer</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <a href="javascript:void(0);" class="link-default me-2"><i class="ti ti-clock-share"></i></a>
+                <span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-success"><i
+                    class="fa-regular fa-clock fs-5 me-1"></i>
+                  09:15</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3 p-2 border br-5">
+              <div class="d-flex align-items-center">
+                <a href="javascript:void(0);" class="avatar flex-shrink-0">
+                  <img src="	https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-23.jpg"
+                    class="rounded-circle border border-2" alt="img">
+                </a>
+                <div class="ms-2">
+                  <h6 class="fs-14 fw-medium">Doglas Martini</h6>
+                  <p class="fs-13">Project Manager</p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center">
+                <a href="javascript:void(0);" class="link-default me-2"><i class="ti ti-clock-share"></i></a>
+                <span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-success"><i
+                    class="fa-regular fa-clock fs-5 me-1"></i>
+                  09:36</span>
+              </div>
+            </div>
+            <div class="mb-3 p-2 border br-5">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                  <a href="javascript:void(0);" class="avatar flex-shrink-0">
+                    <img src="	https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-27.jpg"
+                      class="rounded-circle border border-2" alt="img">
+                  </a>
+                  <div class="ms-2">
+                    <h6 class="fs-14 fw-medium text-truncate">Brian Villalobos</h6>
+                    <p class="fs-13">PHP Developer</p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <a href="javascript:void(0);" class="link-default me-2"><i class="ti ti-clock-share"></i></a>
+                  <span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-success"><i
+                      class="fa-regular fa-clock fs-5 me-1"></i>
+                    09:15</span>
+                </div>
+              </div>
+              <div class="d-flex align-items-center justify-content-between flex-wrap mt-2 border br-5 p-2 pb-0">
+                <div>
+                  <p class="mb-1 d-inline-flex align-items-center"><i
+                      class="fa-solid fa-circle text-success fs-9 me-1"></i>Clock In</p>
+                  <h6 class="fs-13 fw-normal mb-2">10:30 AM</h6>
+                </div>
+                <div>
+                  <p class="mb-1 d-inline-flex align-items-center"><i
+                      class="fa-solid fa-circle text-danger fs-9 me-1"></i>Clock Out</p>
+                  <h6 class="fs-13 fw-normal mb-2">09:45 AM</h6>
+                </div>
+                <div>
+                  <p class="mb-1 d-inline-flex align-items-center"><i
+                      class="fa-solid fa-circle text-warning fs-9 me-1"></i>Production</p>
+                  <h6 class="fs-13 fw-normal mb-2">09:21 Hrs</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <h6 class="mb-2">Late</h6>
+          <div class="d-flex align-items-center justify-content-between mb-3 p-2 border border-dashed br-5">
+            <div class="d-flex align-items-center">
+              <span class="avatar flex-shrink-0">
+                <img src="https://smarthr.dreamstechnologies.com/html/template/assets/img/profiles/avatar-29.jpg"
+                  class="rounded-circle border border-2" alt="img">
+              </span>
+              <div class="ms-2">
+                <h6 class="fs-14 fw-medium text-truncate">Anthony Lewis <span
+                    class="fs-10 fw-medium d-inline-flex align-items-center badge badge-success"><i
+                      class="fa-solid fa-clock me-1"></i>
+                    30 Min</span></h6>
+                <p class="fs-13">Marketing Head</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-center">
+              <a href="javascript:void(0);" class="link-default me-2"><i class="ti ti-clock-share"></i></a>
+              <span class="fs-10 fw-medium d-inline-flex align-items-center badge badge-danger"><i
+                  class="fa-regular fa-clock fs-5 me-1"></i>
+                08:35</span>
+            </div>
+          </div> -->
+          <!-- <a href="#" class="btn btn-light btn-md w-100">View All Attendance</a> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row">
+    <div class="col-md-6 d-flex">
+      <div class="card card-table flex-fill">
+        <div class="card-header">
+          <h3 class="card-title mb-0">Invoices</h3>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-nowrap custom-table mb-0">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Client</th>
+                  <th>Due Date</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0001</a></td>
+                  <td>
+                    <h2><a>Global Technologies</a></h2>
+                  </td>
+                  <td>11 Mar 2023</td>
+                  <td>$380</td>
+                  <td>
+                    <span class="badge bg-inverse-warning">Partially Paid</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0002</a></td>
+                  <td>
+                    <h2><a>Delta Infotech</a></h2>
+                  </td>
+                  <td>8 Feb 2023</td>
+                  <td>$500</td>
+                  <td>
+                    <span class="badge bg-inverse-success">Paid</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0003</a></td>
+                  <td>
+                    <h2><a>Cream Inc</a></h2>
+                  </td>
+                  <td>23 Jan 2023</td>
+                  <td>$60</td>
+                  <td>
+                    <span class="badge bg-inverse-danger">Unpaid</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+      </div>
+    </div>
+    <div class="col-md-6 d-flex">
+      <div class="card card-table flex-fill">
+        <div class="card-header">
+          <h3 class="card-title mb-0">Payments</h3>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table custom-table table-nowrap mb-0">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Client</th>
+                  <th>Payment Type</th>
+                  <th>Paid Date</th>
+                  <th>Paid Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0001</a></td>
+                  <td>
+                    <h2><a>Global Technologies</a></h2>
+                  </td>
+                  <td>Paypal</td>
+                  <td>11 Mar 2023</td>
+                  <td>$380</td>
+                </tr>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0002</a></td>
+                  <td>
+                    <h2><a>Delta Infotech</a></h2>
+                  </td>
+                  <td>Paypal</td>
+                  <td>8 Feb 2023</td>
+                  <td>$500</td>
+                </tr>
+                <tr>
+                  <td><a [routerLink]="'/sales/invoice-view'">#INV-0003</a></td>
+                  <td>
+                    <h2><a>Cream Inc</a></h2>
+                  </td>
+                  <td>Paypal</td>
+                  <td>23 Jan 2023</td>
+                  <td>$60</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6" *ngIf="clientsList && clientsList.length > 0">
+      <div class="card">
+        <div class="card-section">
+          <div class="section">
+            <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3">
+              <h3 class="card-title mb-0">Client</h3>
+              <div class="d-flex align-items-center">
+                <!-- <div>
+                  <a [routerLink]="['/admin/clients/client-list']" class="btn btn-sm btn-light px-3">View All</a>
+                </div> -->
+              </div>
+            </div>
+            <div class="card-body-section p-0">
+              <div class="table-responsive hide-scrollbar">
+                <table class="table custom-table table-nowrap mb-0">
+                  <thead>
+                    <tr>
+                      <th>Client Code</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Address</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let client of clientsList | slice : 0 : 4; let i = index">
+                      <td>{{ client.clientCode }}</td>
+                      <td>{{ client.companyName }}</td>
+                      <td>{{ client.email }}</td>
+                      <td>{{ client.phone }}</td>
+                      <td>{{ client.companyAddress }}</td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-6" *ngIf="projects && projects.length > 0"> 
+      <div class="card">
+        <div class="card-section">
+          <div class="section">
+            <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3">
+              <h3 class="card-title mb-0">Project</h3>
+              <div class="d-flex align-items-center">
+                <!-- <div>
+                  <a [routerLink]="['/admin/projects/project-list']" class="btn btn-sm btn-light px-3">View All</a>
+                </div> -->
+              </div>
+            </div>
+            <div class="card-body-section p-0">
+              <div class="table-responsive hide-scrollbar">
+                <table class="table custom-table table-nowrap mb-0">
+                  <thead>
+                    <tr>
+                      <th>Project Name</th>
+                      <th>Project Manager</th>
+                      <th>Team</th>
+                      <th>Status</th>
+                      <th>Priority</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let project of projects | slice : 0 : 4; let i = index">
+                      <td>{{ project.projectName }}</td>
+                      <td>{{ project.projectManagerName }}</td>
+                      <td>{{ project.accountTeamName }}</td>
+                      <td>
+                        <span [ngClass]="getBadgeClass(project.statusName)"
+                        class="badge-style d-inline-flex align-items-center">
+                        <i class="fa fa-dot-circle-o me-1" aria-hidden="true"></i>
+                        {{ project.statusName }}
+                      </span>
+                    </td>
+                      <td>
+                        <span [ngClass]="getBadgeClassPriority( project.priorityName)"
+                        class="badge-style d-inline-flex align-items-center">
+                        <i class="fa fa-dot-circle-o me-1" aria-hidden="true"></i>
+                        {{ project.priorityName }}
+                      </span>
+                       </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 d-flex">
+      <div class="card card-table flex-fill">
+        <div class="card-header">
+          <h3 class="card-title mb-0">User Login List</h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="d-flex p-3 align-items-center">
+          <h6>Note:</h6>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fas fa-star"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Holiday</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fas fa-calendar-week"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Day Off</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fa-solid fa-check text-success"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Present</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fas fa-star-half-alt"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Half Day</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fas fa-exclamation-circle"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Late</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fa fa-close text-danger"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>Absent</span>
+            </div>
+          </div>
+          <strong>|</strong>
+          <div class="d-flex align-items-center mx-3">
+            <div class="info-icon d-flex gap-2 align-items-center">
+              <i class="fas fa-plane-departure"></i>
+              <i class="fa fa-arrow-right"></i>
+              <span>On Leave</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped custom-table table-nowrap mb-0">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>1</th>
+                  <th>2</th>
+                  <th>3</th>
+                  <th>4</th>
+                  <th>5</th>
+                  <th>6</th>
+                  <th>7</th>
+                  <th>8</th>
+                  <th>9</th>
+                  <th>10</th>
+                  <th>11</th>
+                  <th>12</th>
+                  <th>13</th>
+                  <th>14</th>
+                  <th>15</th>
+                  <th>16</th>
+                  <th>17</th>
+                  <th>18</th>
+                  <th>19</th>
+                  <th>20</th>
+                  <th>22</th>
+                  <th>23</th>
+                  <th>24</th>
+                  <th>25</th>
+                  <th>26</th>
+                  <th>27</th>
+                  <th>28</th>
+                  <th>29</th>
+                  <th>30</th>
+                  <th>31</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-9.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">John Doe</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info">
+                      <i class="fas fa-star-half-alt"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info">
+                      <i class="fas fa-exclamation-circle"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info">
+                      <i class="fas fa-star-half-alt"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fas fa-plane-departure"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-9.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Richard Miles</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-10.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">John Smith</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-5.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Mike Litorus</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-11.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Wilmer Deluna</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-12.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Jeffrey Warden</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-13.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Bernardo Galaviz</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-1.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Lesley Grauer</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-16.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Jeffery Lalor</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <h2 class="table-avatar">
+                      <a class="avatar avatar-xs" [routerLink]="routes.employeeProfile"><img alt=""
+                          src="assets/img/profiles/avatar-4.jpg" /></a>
+                      <a [routerLink]="routes.employeeProfile">Loren Gatlin</a>
+                    </h2>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td><i class="fa fa-close text-danger"></i></td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                  <td>
+                    <a data-bs-toggle="modal" data-bs-target="#attendance_info"><i
+                        class="fa-solid fa-check text-success"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- <div class="card-footer">
+          <a [routerLink]="'/employees/attendance-admin'">View all employees</a>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /Page Content -->
+
+<!-- Attendance Modal -->
+<div class="modal custom-modal fade" id="attendance_info" role="dialog">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Attendance Info</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card punch-status">
+              <div class="card-body">
+                <h5 class="card-title">
+                  Timesheet <small class="text-muted">11 Mar 2023</small>
+                </h5>
+                <div class="punch-det">
+                  <h6>Punch In at</h6>
+                  <p>Wed, 11th Mar 2023 10.00 AM</p>
+                </div>
+                <div class="punch-info">
+                  <div class="punch-hours">
+                    <span>3.45 hrs</span>
+                  </div>
+                </div>
+                <div class="punch-det">
+                  <h6>Punch Out at</h6>
+                  <p>Wed, 20th Feb 2023 9.00 PM</p>
+                </div>
+                <div class="statistics">
+                  <div class="row">
+                    <div class="col-md-6 col-6 text-center">
+                      <div class="stats-box">
+                        <p>Break</p>
+                        <h6>1.21 hrs</h6>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-6 text-center">
+                      <div class="stats-box">
+                        <p>Overtime</p>
+                        <h6>3 hrs</h6>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card recent-activity">
+              <div class="card-body">
+                <h5 class="card-title">Activity</h5>
+                <ul class="res-activity-list">
+                  <li>
+                    <p class="mb-0">Punch In at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      10.00 AM.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0">Punch Out at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      11.00 AM.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0">Punch In at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      11.15 AM.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0">Punch Out at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      1.30 PM.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0">Punch In at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      2.00 PM.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="mb-0">Punch Out at</p>
+                    <p class="res-activity-time">
+                      <i class="fa-regular fa-clock"></i>
+                      7.30 PM.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /Attendance Modal -->

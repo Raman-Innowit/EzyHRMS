@@ -1,0 +1,243 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">{{ data?.leadId ? "Edit Lead" : "Add Lead" }}</h3>
+    <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+  </div>
+
+  <!-- /Page Header -->
+  <div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section">
+            <form [formGroup]="addLeadForm">
+              <label class="col-form-label" for="">
+                <div (click)="addNew()" class="addCompany">
+                  <i class="fa-regular fa-square-plus"></i> Add Company
+                </div>
+              </label>
+
+              <div class="modal-body p-0">
+                <div class="contact-input-set">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Company
+                          <span class="text-danger">*</span></label>
+                        <mat-select class="custom-mat-select" (selectionChange)="selectCompany($event)"
+                          formControlName="leadCustomerId" placeholder="Select Company">
+                          <mat-option>
+                            <input (click)="$event.stopPropagation()" matInput placeholder="Search..."
+                              [(ngModel)]="filterValue" (keyup)="applyFilter()"
+                              [ngModelOptions]="{ standalone: true }" />
+                          </mat-option>
+                          <!-- <mat-option (click)="addNew()">Add New</mat-option> -->
+                          <mat-option *ngFor="let option of companyList" [value]="option?.id">
+                            {{ option?.companyName }}
+                          </mat-option>
+                        </mat-select>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Contact Name
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" formControlName="leadContactName" />
+                        <mat-error *ngIf="
+                          addLeadForm.get('leadContactName')?.invalid &&
+                          addLeadForm.get('leadContactName')?.touched
+                        ">
+                          Please select Contact Name</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4 soource-add-col">
+                      <label class="col-form-label">Source <span class="text-danger">*</span></label>
+                      <mat-select formControlName="leadSource" class="select custom-mat-select"
+                        placeholder="Select Source">
+                        <mat-option *ngFor="let data of leadSource" [value]="data?.subLookUpId">{{ data?.subLookUpName
+                          }}</mat-option>
+                      </mat-select>
+                      <mat-error *ngIf="
+                          addLeadForm.get('leadSource')?.invalid &&
+                          addLeadForm.get('leadSource')?.touched
+                        ">
+                        Please select Source</mat-error>
+                    </div>
+                    <div class="col-md-4 lead-phno-col del-phno-col">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Phone Number
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" formControlName="leadContactMobile" />
+                        <mat-error *ngIf="
+                          addLeadForm.get('leadContactMobile')?.invalid &&
+                          addLeadForm.get('leadContactMobile')?.touched
+                        ">
+                          Please select Phone Number</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4 lead-email-col del-email-col">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Email <span class="text-danger">*</span></label>
+                        <input class="form-control" type="email" formControlName="leadContactEmail" />
+                        <mat-error *ngIf="
+                          addLeadForm.get('leadContactEmail')?.invalid &&
+                          addLeadForm.get('leadContactEmail')?.touched
+                        ">
+                          Please select Email</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Assign To <span class="text-danger">*</span></label>
+                        <mat-select class="select custom-mat-select" placeholder="Select Assign To"
+                          formControlName="assignToId">
+                          <mat-option *ngFor="let item of employeeList" [value]="item.employeeId">
+                            {{ item.employeeName | titlecase }}
+                          </mat-option>
+                        </mat-select>
+
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Lead Type <span class="text-danger">*</span></label>
+                        <mat-select formControlName="leadTypeId" class="custom-mat-select select" placeholder="Select">
+                          <mat-option *ngFor="let lead of leadType" [value]="lead?.subLookUpId">{{ lead?.subLookUpName
+                            }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="
+                            addLeadForm.get('leadTypeId')?.invalid &&
+                            addLeadForm.get('leadTypeId')?.touched
+                          ">
+                          Please select Lead Name</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Priority <span class="text-danger">*</span></label>
+                        <mat-select formControlName="priorityId" class="custom-mat-select select" placeholder="Select">
+                          <mat-option *ngFor="let data of leadPriority" [value]="data?.subLookUpId">{{ data?.subLookUpName
+                            }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="
+                          addLeadForm.get('priorityId')?.invalid &&
+                          addLeadForm.get('priorityId')?.touched
+                        ">
+                          Please select Priority</mat-error>
+
+                      </div>
+                    </div>
+                    <!-- <div class="col-sm-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label"
+                        >Status <span class="text-danger">*</span></label
+                      >
+                        <mat-select
+                          class="custom-mat-select"
+                          placeholder="Select Status"
+                          formControlName="leadStatusId"
+                          
+                        >
+                          @for(item of status; track item){
+                          @if(item.subLookUpName === 'Lead'){
+                          <mat-option [value]="item.id">{{
+                            item.name
+                          }}</mat-option>
+                          } }
+                        </mat-select>
+                      </div>
+                    </div>   -->
+
+                    <div class="col-sm-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Tags <span class="text-danger">*</span></label>
+                        <mat-form-field class="example-form-field mt-0" style="height: 40px;
+                        display: flex">
+                          <mat-chip-grid #chipGrid aria-label="Enter keywords" formControlName="tag">
+                            @for (keyword of keywords(); track keyword) {
+                            <mat-chip-row (removed)="removeKeyword(keyword)">
+                              {{ keyword }}
+                              <button matChipRemove aria-label="'remove ' + keyword">
+                                <mat-icon>cancel</mat-icon>
+                              </button>
+                            </mat-chip-row>
+                            }
+                          </mat-chip-grid>
+                          <input placeholder="New keyword..." [matChipInputFor]="chipGrid"
+                            (matChipInputTokenEnd)="add($event)" />
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="radio-wrap form-wrap">
+                        <div class="input-block mb-3">
+                        <label for="reason" class="col-form-label">Visibility</label>
+                        <div class="d-flex flex-wrap">
+                          <div class="radio-btn">
+                            <input type="radio" id="public1" [value]="'public'" class="status-radio" formControlName="visibility">
+                            <label for="public1">Public</label>
+                          </div>
+                          <div class="radio-btn">
+                            <input type="radio" id="private1" [value]="'private'" class="status-radio" formControlName="visibility">
+                            <label for="private1">Private</label>
+                          </div>
+                          <div class="radio-btn" (click)="openEmployeeDialog()">
+                            <input type="radio" [value]="'selectedPeople'" id="people1" class="status-radio" formControlName="visibility">
+                            <label for="people1">Select People</label>
+                          </div>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    <!-- <div *ngIf="addLeadForm.value?.visibility=='selectedPeople'">
+                      <span *ngFor="let data of selectedPeople;let i=index">{{data?.employeeName}} <span *ngIf="(selectedPeople.length-1)!=i">,</span></span>
+                    </div> -->
+                    <div class="col-sm-12">
+                      <div class="input-block mb-1">
+                        <label class="col-form-label">Subject <span class="text-danger">*</span></label>
+                        <input class="form-control" formControlName="leadSubject" />
+                        <mat-error *ngIf="
+                          addLeadForm.get('leadSubject')?.invalid &&
+                          addLeadForm.get('leadSubject')?.touched
+                        ">
+                          Please select Subject</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <div class="input-block">
+                        <label class="col-form-label">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" rows="2" formControlName="leadDescription"></textarea>
+                        <mat-error *ngIf="
+                          addLeadForm.get('leadDescription')?.invalid &&
+                          addLeadForm.get('leadDescription')?.touched
+                        ">
+                          Please select Description</mat-error>
+                      </div>
+                    </div>
+                   
+                    
+                    <div *ngIf="this.addLeadForm.get('leadStatusId')?.value == '15'" class="col-sm-12">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">
+                          Remarks <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" placeholder="Please enter your remarks" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="submit-section m-0">
+                <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,434 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+  <app-breadcrumbs
+  [heading]="'Leads'"
+  [subHeading]="'Leads'"
+  [currentPage]="'Lead-List'"
+  >
+  </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-2" *hasClaim="'LED_ADD'">
+        <a 
+          class="btn add-btn d-flex align-items-center"
+          (click)="openLeadModal()"
+          ><i class="la la-plus-circle me-2"></i>Add Lead</a
+        >
+      </div>
+      <div class="mb-2" *hasClaim="'LED_BULK'" >
+        <a (click)="openBulkUpload()" class="btn add-btn btn-primary"
+          ><i class="la la-plus-circle"></i> Bulk Upload</a
+        >
+      </div>
+    </div>
+  </div>
+  <!-- Page Header -->
+
+  <!-- /Page Header -->
+
+  <!-- cards -->
+  <div>
+    @if(leadCount){
+      <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+    }
+  </div>
+  <!-- /Page Header -->
+
+   
+  <hr />
+  <!-- /Search Filter -->
+
+  <div class="row">
+    <div class="table-responsive">
+      <table
+        mat-table
+        [dataSource]="leadList"
+        matSort
+        multiTemplateDataRows
+        class="d-table table table-bordered table-hover"
+      >
+        <ng-container matColumnDef="action">
+          <th
+            class="table-column-100"
+            style="width: 10%"
+            mat-header-cell
+            *matHeaderCellDef
+          >
+            Action
+          </th>
+          <td
+            class="table-column-100"
+            style="width: 10%"
+            *matCellDef="let leadList"
+          >
+            <div class="dropdown dropdown-action">
+              <a
+                
+                class="action-icon dropdown-toggle"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                ><i class="material-icons">more_vert</i></a
+              >
+              <div class="dropdown-menu dropdown-menu-right">
+                <a *hasClaim="'LED_VIEW'"
+                  class="dropdown-item"
+                  [routerLink]="[
+                    '/admin/crm/leads/leads-details',
+                    leadList?.leadId
+                  ]"
+                  ><i class="fa-solid fa-eye m-r-5"></i>Preview</a
+                >
+                <!-- <a (click)="EditLead(leadList)" class="dropdown-item"
+                ><i class="fa-regular fa-trash-can m-r-5"></i>Edit</a
+              > -->
+                <a *hasClaim="'LED_EDIT'" (click)="openLeadModal(leadList)" class="dropdown-item"
+                  ><i class="fa-solid fa-pencil m-r-5"></i>Edit</a
+                >
+                <a *hasClaim="'LEAD_DEL'" (click)="deleteLead(leadList)" class="dropdown-item"
+                  ><i class="fa-regular fa-trash-can m-r-5"></i>Delete</a
+                >
+              </div>
+            </div>
+          </td>
+        </ng-container>
+        <!-- <ng-container matColumnDef="leadStatusName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Status
+          </th>
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            <span
+                        
+              >{{ leadList.leadStatusName }}</span
+            >
+          </td>
+        </ng-container> -->
+        <ng-container matColumnDef="contactName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Contact Name
+          </th>
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            <span
+              class="hyperLink"
+              [routerLink]="[
+                '/admin/crm/leads/leads-details',
+                leadList?.leadId
+              ]"
+              >{{ leadList.leadContactName }}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="assignToName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Assign To
+          </th>
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            <span
+                        
+              >{{ leadList.assignToName }}</span
+            >
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="leadCode">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Lead ID
+          </th>
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            <span
+              class="hyperLink"
+              [routerLink]="[
+                '/admin/crm/leads/leads-details',
+                leadList?.leadId
+              ]"
+              >{{ leadList.leadCode }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="createdDate">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Created Date
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.createdDate | date : "dd-MM-yyyy hh:mm a" }}
+          </td>
+        </ng-container>
+       
+        <ng-container matColumnDef="accountName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Company
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.accountName }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="contactEmail">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Email
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.leadContactEmail }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="ownerName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Lead Owner
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.ownerName }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="sourceValue">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Source
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.leadSourceValue }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="leadSubject">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+           Subject
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.leadSubject }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="leadStatusName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+              Status 
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+           
+          >
+          <span [ngClass]="getBadgeClass(leadList.leadStatusName)" class="badge d-inline-flex align-items-center">
+            <i class="ti ti-point-filled me-1"></i>
+            {{ leadList.leadStatusName }}
+          </span>
+          </td>
+        </ng-container>
+        
+        
+        <ng-container matColumnDef="priorityId">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Priority
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.priorityName }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="contactMobile">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Phone
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.leadContactMobile }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="tag">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Tags
+          </th>
+          <td
+            class="table-column-200 colorStyle tag"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.tag }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Description
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let leadList"
+          >
+            {{ leadList.leadDescription }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="footer">
+          <td
+            mat-footer-cell
+            [attr.colspan]="columnsToDisplay.length"
+            *matFooterCellDef
+          >
+            <mat-paginator
+              [length]="totalCount"
+              [pageSize]="pageSize"
+              [pageSizeOptions]="[10, 20, 30]"
+            >
+            </mat-paginator>
+          </td>
+        </ng-container>
+        <tr *matNoDataRow>
+          <td colspan="9">
+            <span class="p-4 mt-4">
+              <b> No Data Found</b>
+            </span>
+          </td>
+        </tr>
+        <tr
+          mat-header-row
+          *matHeaderRowDef="columnsToDisplay; sticky: true"
+        ></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayColumns; sticky: true"></tr>
+      </table>
+    </div>
+  </div>
+</div>

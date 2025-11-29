@@ -1,0 +1,74 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">{{ data?.id ? "Edit Role" : "Add Role" }}</h3>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="dialogRef.close(false)"
+    ></button>
+  </div>
+
+  <!-- /Page Header -->
+
+  <div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section">
+            <form [formGroup]="addRoleForm">
+              <div class="row">
+                <div class="col-12">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for=""
+                      >Role Name <span class="text-danger">*</span></label
+                    >
+                    <input
+                      class="form-control"
+                      type="text"
+                      [class.invalid]="
+                        addRoleForm.get('roleName')?.invalid &&
+                        addRoleForm.get('roleName')?.touched
+                      "
+                      formControlName="roleName"
+                      placeholder="Enter Role Name"
+                    />
+                    @if (addRoleForm.get('roleName')?.invalid &&
+                    addRoleForm.get('roleName')?.touched) {
+                    <div>
+                      @if (addRoleForm.get('roleName')?.invalid &&
+                      addRoleForm.get('roleName')?.touched) {
+                      <small class="text-danger"> *roleName is required</small>
+                      }
+                    </div>
+                    }
+                  </div>
+                  <div class="mb-3">
+                    <div class="form-group">
+                      <p>
+                        <span class="mx-2">In-Active</span><mat-slide-toggle color="primary"
+                            formControlName="isActive">
+                        </mat-slide-toggle>
+                        <span>Active</span>
+                    </p>
+                    </div>
+                  </div>
+    
+                  <div class="submit-section">
+                    <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                      <i class="fas" [class.fa-edit]="data?.id" [class.fa-plus]="!data?.id"></i>
+                      {{ data?.id ? 'Update' : 'Submit' }}
+                    </button>
+                  </div>
+                </div>
+                </div>
+                
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 

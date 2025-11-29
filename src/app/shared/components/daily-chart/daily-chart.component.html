@@ -1,0 +1,322 @@
+<div class="Section">
+  <div class="row">
+    @if(employeeList.data.length > 0){
+    <div class="table-responsive">
+      <table
+        mat-table
+        [dataSource]="employeeList"
+        matSort
+        multiTemplateDataRows
+        matSortActive="name"
+        class="table table-bordered table-hover grid-height"
+      >
+        <!-- Action Column -->
+        <ng-container matColumnDef="edit">
+          <th
+            class="table-column-100"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Edit
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <i
+              class="fa-solid fa-pencil m-r-5"
+              matTooltip="Edit"
+              (click)="editDayChart(element)"
+            ></i>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="action">
+          <th
+            class="table-column-200"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Action
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="d-flex align-items-center justify-content-center gap-2">
+              @if(showIcon(element?.workingDate, 'Timesheet')){
+              <img
+                class="actionIcon"
+                src="assets/img/timesheet.png"
+                alt=""
+                (click)="createTimesheet()"
+                matTooltip="Timesheet"
+              />
+              } @if(showIcon(element?.workingDate, 'OD')){
+              <img
+                (click)="createOutOfDuty()"
+                class="actionIcon"
+                src="assets/img/od.png"
+                alt=""
+                matTooltip="OD"
+              />
+              } @if(showIcon(element?.workingDate, 'Outstation')){
+              <img
+                (click)="createOutStation()"
+                class="actionIcon"
+                src="assets/img/outstation.png"
+                alt=""
+                matTooltip="Outstation"
+              />
+              } @if(showIcon(element?.workingDate, 'Leave')){
+              <img
+                (click)="addLeave()"
+                class="actionIcon"
+                src="assets/img/leave.png"
+                alt=""
+                matTooltip="Leave"
+              />
+              } @if(showIcon(element?.workingDate, 'Expense')){
+              <img
+                (click)="createExpense()"
+                class="actionIcon"
+                src="assets/img/expense.png"
+                alt=""
+                matTooltip="Expense"
+              />
+              }
+            </div>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="date">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Date
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.workingDate | date }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="chartDateType">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Date Type
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="badge d-flex align-items-center"
+              [ngClass]="{
+                'badge-success-transparent':
+                  element.chartDateRemarks === 'Present',
+                'badge-danger-transparent':
+                  element.chartDateRemarks === 'Absent',
+                'badge-primary-transparent':
+                  element.chartDateRemarks === 'Working',
+                'badge-warning-transparent':
+                  element.chartDateRemarks === 'Holiday',
+                'badge-info-transparent': element.chartDateType === 'H'
+              }"
+            >
+              <i class="fa-solid fa-circle fs-6 me-1 mt-0"></i>
+              {{ element.chartDateRemarks }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="inTime">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            In-Time
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="badge d-inline-flex align-items-center badge-primary">
+              {{ commonService.formatTime(element.inTime) }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="outTime">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Out-Time
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="badge d-inline-flex align-items-center badge-primary">
+              {{ commonService.formatTime(element.outTime) }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="timeDiff">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Time-Diff
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="badge d-inline-flex align-items-center"
+              [ngClass]="{
+                'badge-success': element.chartDateRemarks === 'Present',
+                'badge-danger': element.chartDateRemarks === 'Absent',
+                'badge-primary': element.chartDateRemarks === 'Working',
+                'badge-warning': element.chartDateRemarks === 'Holiday',
+                'badge-info': element.chartDateType === 'H'
+              }"
+              ><i class="fa-regular fa-clock me-1"></i>
+              {{ commonService.formatTimeDiff(element.timeDiff) }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="odCount">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Od-Count
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.odCount }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="odDuration">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Od-Duration
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="badge d-inline-flex align-items-center"
+              [ngClass]="{
+                'badge-success': element.chartDateRemarks === 'Present',
+                'badge-danger': element.chartDateRemarks === 'Absent',
+                'badge-primary': element.chartDateRemarks === 'Working',
+                'badge-warning': element.chartDateRemarks === 'Holiday',
+                'badge-info': element.chartDateType === 'H'
+              }"
+              ><i class="fa-regular fa-clock me-1"></i>
+              {{ commonService.formatTimeDiff(element.odDuration) }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="tsCount">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Ts-Count
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.tsCount }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="extraDuration">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Ts-Duration
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <span
+              class="badge d-inline-flex align-items-center"
+              [ngClass]="{
+                'badge-success': element.chartDateRemarks === 'Present',
+                'badge-danger': element.chartDateRemarks === 'Absent',
+                'badge-primary': element.chartDateRemarks === 'Working',
+                'badge-warning': element.chartDateRemarks === 'Holiday',
+                'badge-info': element.chartDateType === 'H'
+              }"
+              ><i class="fa-regular fa-clock me-1"></i>
+              {{ commonService.formatTimeDiff(element.extraDuration) }}</span
+            >
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="expClaimed">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Exp-Claimed
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.expClaimed }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="expApproved">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Exp-Approved
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.expApproved }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="footer">
+          <td
+            mat-footer-cell
+            [attr.colspan]="columnsToDisplay.length"
+            *matFooterCellDef
+          >
+            <mat-paginator
+              [length]="totalData"
+              [pageSize]="pageSize"
+              [pageSizeOptions]="[10, 20, 50, 100]"
+              (page)="onPageChange($event)"
+            >
+            </mat-paginator>
+          </td>
+        </ng-container>
+
+        <tr *matNoDataRow>
+          <td colspan="9">
+            <span class="p-4 mt-4">
+              <b> No Data Found</b>
+            </span>
+          </td>
+        </tr>
+
+        <tr
+          mat-header-row
+          *matHeaderRowDef="columnsToDisplay; sticky: true"
+        ></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayColumns; sticky: true"></tr>
+      </table>
+    </div>
+    }@else {
+    <div class="list-group list-group-flush mb-3 text-center">
+      <p>No Monthly Chart Found.</p>
+    </div>
+    }
+  </div>
+</div>

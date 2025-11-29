@@ -1,0 +1,42 @@
+/* Custom styling for table */
+table th,
+table td {
+  vertical-align: middle;
+  border: none !important;
+}
+
+/* Custom styling for form input fields */
+input.form-control {
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive table styling */
+@media (max-width: 768px) {
+  .table-responsive {
+    margin-bottom: 15px;
+  }
+  .table th,
+  .table td {
+    font-size: 14px;
+  }
+}
+
+/* Custom hover effect for delete icon */
+.deleteButton:hover {
+  cursor: pointer;
+  color: red;
+  transform: scale(1.1);
+}
+.btnDisabled {
+  pointer-events: none;
+  cursor: not-allowed !important;
+  opacity: 0.5;
+}
+::ng-deep .datepicker-below .mat-datepicker-content {
+  transform: translateY(0) !important;
+}
+
+::ng-deep .datepicker-below .mat-datepicker-popup {
+  top: 100% !important;
+}

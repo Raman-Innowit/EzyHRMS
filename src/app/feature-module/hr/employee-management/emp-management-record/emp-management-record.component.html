@@ -1,0 +1,561 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h3 class="page-title">Employee Management Records</h3>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a [routerLink]="routes.adminDashboard">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active">Employee Management Records</li>
+                </ul>
+            </div>
+            <!-- <div class="col-auto float-end ms-auto">
+                <a class="btn add-btn" data-bs-toggle="modal" data-bs-target="#add_document"><i
+                        class="la la-plus-circle"></i> Add Employee Management Records</a>
+            </div> -->
+            <div class="d-flex justify-content-end mb-2">
+                <div class="search-set">
+                  <div class="search-input me-2 mb-2">
+                    <a href="javascript:void(0);" class="btn btn-searchset"
+                      ><i class="las la-search"></i
+                    ></a>
+                    <div class="dataTables_filter">
+                      <label>
+                        <input
+                          [(ngModel)]="searchDataValue"
+                          [ngModelOptions]="{ standalone: true }"
+                          (ngModelChange)="searchData(searchDataValue)"
+                          type="search"
+                          class="form-control"
+                          placeholder="Search..."
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="mb-2">
+                  <!-- <a href="javascript:void(0);" class="btn add-btn" data-bs-toggle="modal" data-bs-target="#add_contact"><i
+                    class="la la-plus-circle"></i> Add Contact</a> -->
+                    <a class="btn add-btn" data-bs-toggle="modal" data-bs-target="#add_document"><i
+                        class="la la-plus-circle"></i> Add Employee Management Records</a>
+                </div>
+                
+              </div>
+               
+            </div>
+          </div>
+          <!-- /Page Header -->
+          
+          <!-- cards -->
+          <div class="row">
+          <div class="col-xl-3 col-md-6 d-flex">
+            <div class="card flex-fill">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 me-2">
+                      <span
+                        class="p-2 br-10 bg-pink-transparent border border-pink d-flex align-items-center justify-content-center"
+                      >
+                        <i class="fa-solid fa-users text-pink fs-18"></i>
+                      </span>
+                    </div>
+                    <div>
+                      <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">
+                        Overtime  Employee
+                      </p>
+                      <h4>300  </h4>
+                    </div>
+                  </div>
+                  <span
+                    class="badge bg-transparent-purple d-inline-flex align-items-center fw-normal"
+                  >
+                    <i class="fa-solid fa-wave-square me-1"></i>
+                    +19.01%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 d-flex">
+            <div class="card flex-fill">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 me-2">
+                      <span
+                      class="p-2 br-10 bg-success-transparent border border-success d-flex align-items-center justify-content-center"
+                      >
+                        <i class="fa-solid fa-user-check fs-18"></i>
+                      </span>
+                    </div>
+                    <div>
+                      <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">
+                        Overtime  Employee
+                      </p>
+                      <h4>118  </h4>
+                    </div>
+                  </div>
+                  <span
+                    class="badge bg-transparent-primary text-primary d-inline-flex align-items-center fw-normal"
+                  >
+                    <i class="fa-solid fa-wave-square me-1"></i>
+                    +19.01%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 d-flex">
+            <div class="card flex-fill">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 me-2">
+                      <span
+                        class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center"
+                      >
+                      <i class="fa-solid fa-user-clock fs-18"></i>
+                    </span>
+                    </div>
+                    <div>
+                      <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">
+                         Request  Employee
+                      </p>
+                      <h4>3</h4>
+                    </div>
+                  </div>
+                  <span
+                    class="badge bg-transparent-dark text-dark d-inline-flex align-items-center fw-normal"
+                  >
+                  <i class="fa-solid fa-wave-square me-1"></i>
+                    +19.01%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 d-flex">
+            <div class="card flex-fill">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 me-2">
+                      <span
+                        class="p-2 br-10 bg-info-transparent border border-info d-flex align-items-center justify-content-center"
+                      >
+                        <i class="fa-solid fa-user-plus fs-18"></i>
+                      </span>
+                    </div>
+                    <div>
+                      <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">
+                        Rejected  Employee
+                      </p>
+                      <h4>1</h4>
+                    </div>
+                  </div>
+                  <span
+                    class="badge bg-transparent-secondary text-dark d-inline-flex align-items-center fw-normal"
+                  >
+                    <i class="fa-solid fa-wave-square me-1"></i>
+                    +19.01%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+    <!-- /Page Header -->
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table_header">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6">
+                        <div class="dataTables_length">
+                            <label class="col-form-label" for="">
+                                Show
+                                <select [(ngModel)]="pageSize" (ngModelChange)="changePageSize()"
+                                    class="form-control form-control-sm">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                Entries
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive table-newdatatable">
+                <table class="table table-new custom-table mb-0 datatable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Job Title</th>
+                            <th>Department</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let employee of employees; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ employee.firstName }}</td>
+                            <td>{{ employee.lastName }}</td>
+                            <td>{{ employee.email }}</td>
+                            <td>{{ employee.jobTitle }}</td>
+                            <td>{{ employee.department }}</td>
+                            <td>
+                                <div class="dropdown dropdown-action">
+                                    <a class="action-icon dropdown-toggle" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        <i class="material-icons">more_vert</i>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a (click)="populateEditForm(employee)" class="dropdown-item"
+                                            data-bs-toggle="modal" data-bs-target="#edit_document">
+                                            <i class="fa-solid fa-pencil m-r-5"></i> Edit
+                                        </a>
+                                        <a (click)="deleteemployee(employee)" class="dropdown-item"
+                                            data-bs-toggle="modal" data-bs-target="#delete_document">
+                                            <i class="fa-regular fa-trash-can m-r-5"></i> Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table_footer">
+                <div class="col-sm-12 col-md-5">
+                    <div class="dataTables_info">
+                        Showing {{ serialNumberArray[0] }} to
+                        {{ serialNumberArray[serialNumberArray.length - 1] }} of
+                        {{ totalData }} entries
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-7">
+                    <div class="pagination_section">
+                        <ul class="pagination">
+                            <li class="page-item" [ngClass]="{
+                  disabled: currentPage === 1
+                }">
+                                <a (click)="getMoreData('previous')" class="page-link" href="javascript:void(0);"
+                                    tabindex="-1"><i class="fa fa-angle-double-left"></i></a>
+                            </li>
+
+                            @for (item of pageNumberArray; track item; let i = $index) {
+                            <li class="page-item" [class.active]="item === currentPage" [ngClass]="
+                  (pageNumberArray[currentPage - 2] > item &&
+                    item !== 1 &&
+                    pageNumberArray.length > 6) ||
+                  (pageNumberArray[currentPage] < item &&
+                    item !== 1 &&
+                    pageNumberArray.length > 6 &&
+                    pageNumberArray.length !== item)
+                    ? 'hide-page-no'
+                    : 'show-page-no'
+                ">
+                                <a (click)="moveToPage(item)" class="page-link" href="javascript:void(0);">
+                                    {{ item }}
+                                </a>
+                            </li>
+                            @if ( i === 0 && pageNumberArray.length > 6 && currentPage > 2 ) {
+                            <li class="page-item" [hidden]="currentPage === 1" (click)="moveToPage(currentPage - 2)"
+                                (keydown.enter)="moveToPage(currentPage - 2)" tabindex="0">
+                                <a class="page-link" href="javascript:void(0);"> ... </a>
+                            </li>
+                            } @if ( i === pageNumberArray.length - 2 && pageNumberArray.length
+                            > 6 ) {
+                            <li [hidden]="
+                  currentPage >= pageNumberArray[pageNumberArray.length - 2] ||
+                  totalData < serialNumberArray[serialNumberArray.length - 1]
+                " class="page-item" (click)="moveToPage(currentPage + 2)" (keydown.enter)="moveToPage(currentPage + 2)"
+                                tabindex="0">
+                                <a class="page-link" href="javascript:void(0);"> ... </a>
+                            </li>
+                            } }
+
+                            <li class="page-item" [ngClass]="{
+                  disabled:
+                    currentPage ===
+                      pageNumberArray[pageNumberArray.length - 1] ||
+                    allemployee.length === 0
+                }">
+                                <a (click)="getMoreData('next')" class="page-link" href="javascript:void(0);"><i
+                                        class="fa fa-angle-double-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add  Schedule Onboarding employee Modal -->
+<div class="modal custom-modal fade" id="add_document" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Schedule Onboarding employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sectionHeading">
+                    <form [formGroup]="employeeForm" (ngSubmit)="addemployee()">
+                        <div class="row">
+                            <div class="col-6">
+                                <!-- Candidate Name -->
+                                <div class="form-group mb-3">
+                                    <label>First Name:</label>
+                                    <input formControlName="firstName" class="form-control" />
+                                    <div *ngIf="employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched">
+                                      First name is required.
+                                    </div>
+                                  </div>
+                                  </div>
+                            <div class="col-6">
+                                <!-- Email -->
+                                <div class="form-group mb-3">
+                                    <label>Last Name:</label>
+                                    <input formControlName="lastName" class="form-control" />
+                                    <div *ngIf="employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched">
+                                      Last name is required.
+                                    </div>
+                                  </div>
+                            </div>
+                         
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <!-- employee Date -->
+                                <div class="form-group mb-3">
+                                    <label>Email:</label>
+                                    <input formControlName="email" class="form-control" />
+                                    <div *ngIf="employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched">
+                                      <div *ngIf="employeeForm.get('email')?.errors?.['required']">Email is required.</div>
+                                      <div *ngIf="employeeForm.get('email')?.errors?.['email']">Invalid email format.</div>
+                                    </div>
+                                  </div>
+                      
+                            </div>
+                            <div class="col-6">
+                                <!-- employee Time -->
+                                <div class="form-group mb-3">
+                                    <label>Job Title:</label>
+                                    <input formControlName="jobTitle" class="form-control" />
+                                    <div *ngIf="employeeForm.get('jobTitle')?.invalid && employeeForm.get('jobTitle')?.touched">
+                                      Job title is required.
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <!-- Preferred Onboarding Method -->
+                                <div class="form-group mb-3">
+                                    <label>Department:</label>
+                                    <input formControlName="department" class="form-control" />
+                                    <div *ngIf="employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched">
+                                      Department is required.
+                                    </div>
+                                  </div>
+                            </div>
+                             
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-group mb-3">
+                            <button type="submit" class="btn btn-primary btn-color" [disabled]="employeeForm.invalid">
+                                Schedule employee
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit employee Modal -->
+  <div class="modal custom-modal fade" id="edit_document" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit employee</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="editForm" (ngSubmit)="updateemployee()">
+                    <div class="row">
+                        <div class="col-6">
+                            <!-- Candidate Name -->
+                            <div class="form-group mb-3">
+                                <label>First Name:</label>
+                                <input formControlName="firstName" class="form-control" />
+                                <div *ngIf="employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched">
+                                  First name is required.
+                                </div>
+                              </div>
+                              </div>
+                        <div class="col-6">
+                            <!-- Email -->
+                            <div class="form-group mb-3">
+                                <label>Last Name:</label>
+                                <input formControlName="lastName" class="form-control" />
+                                <div *ngIf="employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched">
+                                  Last name is required.
+                                </div>
+                              </div>
+                        </div>
+                     
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <!-- employee Date -->
+                            <div class="form-group mb-3">
+                                <label>Email:</label>
+                                <input formControlName="email" class="form-control" />
+                                <div *ngIf="employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched">
+                                  <div *ngIf="employeeForm.get('email')?.errors?.['required']">Email is required.</div>
+                                  <div *ngIf="employeeForm.get('email')?.errors?.['email']">Invalid email format.</div>
+                                </div>
+                              </div>
+                  
+                        </div>
+                        <div class="col-6">
+                            <!-- employee Time -->
+                            <div class="form-group mb-3">
+                                <label>Job Title:</label>
+                                <input formControlName="jobTitle" class="form-control" />
+                                <div *ngIf="employeeForm.get('jobTitle')?.invalid && employeeForm.get('jobTitle')?.touched">
+                                  Job title is required.
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <!-- Preferred Onboarding Method -->
+                            <div class="form-group mb-3">
+                                <label>Department:</label>
+                                <input formControlName="department" class="form-control" />
+                                <div *ngIf="employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched">
+                                  Department is required.
+                                </div>
+                              </div>
+                        </div>
+                         
+                    </div>
+                    <div class="submit-section">
+                        <button class="btn btn-primary btn-color submit-btn">Update</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete employee Modal -->
+ <div #deleteModal class="modal custom-modal fade" id="delete_document" role="dialog">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="form-header">
+                    <h3>Delete employee</h3>
+                    <p>Are you sure you want to delete this employee?</p>
+                </div>
+                <div class="modal-btn delete-action">
+                    <div class="row">
+                        <div class="col-6">
+                            <a href="javascript:void(0);" class="btn btn-primary btn-color continue-btn"
+                                (click)="confirmDelete()">
+                                Delete
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="javascript:void(0);" data-bs-dismiss="modal" class="btn btn-primary btn-color cancel-btn">
+                                Cancel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+<!-- /Delete employee Modal -->
+<!-- <div class="container">
+    <h2>employee Reminders</h2> -->
+
+<!-- Reminder Form -->
+<!-- <form [formGroup]="reminderForm" (ngSubmit)="addReminder()">
+      <div class="row mb-3">
+        <label for="name" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-10">
+          <input type="text" formControlName="name" class="form-control" id="name" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label for="date" class="col-sm-2 col-form-label">Date</label>
+        <div class="col-sm-10">
+          <input type="date" formControlName="date" class="form-control" id="date" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label for="time" class="col-sm-2 col-form-label">Time</label>
+        <div class="col-sm-10">
+          <input type="time" formControlName="time" class="form-control" id="time" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-sm-10 offset-sm-2">
+          <button type="submit" class="btn btn-primary btn-color">Add Reminder</button>
+        </div>
+      </div>
+    </form>
+  
+ 
+    <div class="table-responsive mt-4">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let reminder of reminders; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ reminder.name }}</td>
+            <td>{{ reminder.date | date }}</td>
+            <td>{{ reminder.time }}</td>
+            <td>
+              <button (click)="editReminder(reminder)" class="btn btn-warning btn-sm">Edit</button>
+              <button (click)="deleteReminder(reminder)" class="btn btn-danger btn-sm">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div> -->

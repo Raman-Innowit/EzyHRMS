@@ -1,0 +1,23 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h4 class="modal-title">Access For</h4>
+    <button (click)="closeDialog()" class="btn-close">x</button>
+  </div>
+
+  <div class="modal-body mt-2">
+    <div class="employee-list">
+      <div *ngFor="let employee of employees">
+        <div class="employee-item" (click)="toggleSelection(employee)">
+          <img [src]="employee.profileImage || 'assets/img/user.jpg'" class="profile-img" />
+          <span class="employee-name">{{ employee.employeeName }}</span>
+          <input type="checkbox" [checked]="isSelected(employee?.employeeId)" class="checkbox">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn btn-light" (click)="closeDialog()">Cancel</button>
+    <button class="btn btn-danger" (click)="saveSelection()">Confirm</button>
+  </div>
+</div>

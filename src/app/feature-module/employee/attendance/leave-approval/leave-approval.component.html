@@ -1,0 +1,326 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Leaves'"
+      [subHeading]="'Attendance'"
+      [currentPage]="'Leave Approval'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2">
+        <div class="dropdown">
+          <a
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+  <!-- cards -->
+  <div class="section-field">
+    <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+  </div>
+  <!-- /Search Filter -->
+
+  <div class="Section my-3">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="projects"
+          matSort
+          multiTemplateDataRows
+          matSortActive="projectName"
+          class="table table-bordered table-hover grid-height"
+        >
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100 text-center"
+              style="width: 10%"
+              *matCellDef="let projects"
+            >
+              @if(projects.leavE_STATUS === 'Pending'){
+              <div class="actionBtn">
+                <i
+                  class="fa-solid fa-circle-check text-success me-3"
+                  matTooltip="Approve"
+                  (click)="openDialog('Approve', projects)"
+                ></i>
+                <i
+                  class="fa-solid fa-circle-xmark text-danger"
+                  matTooltip="Reject"
+                  (click)="openDialog('Reject', projects)"
+                ></i>
+              </div>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="employee">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Employee Name
+            </th>
+            <td
+              [routerLink]="[
+                '/admin/employees/employee-details',
+                projects.leavE_EMP_ID
+              ]"
+              class="table-column-200 hyperLink colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.employeeName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="department">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Department
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.departmentName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="leaveType">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Leave Type
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.leaveTypeName | titlecase }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="mgrStatus">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Manager Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.leaveTypeName | titlecase }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="hrStatus">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              HR Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.leaveTypeName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="noOfDays">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Days
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{
+                dateDiff(
+                  projects.leavE_FROM_DATETIME,
+                  projects.leavE_TO_DATETIME
+                )
+              }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              <span
+                class="badge d-flex align-items-center"
+                [ngClass]="{
+              'badge-success-transparent':
+                projects.leavE_STATUS === 'Approved',
+              'badge-danger-transparent':
+                projects.leavE_STATUS === 'Rejected',
+              'badge-warning-transparent':
+                projects.leavE_STATUS === 'Pending',
+            }"
+              >
+                <i class="fa-solid fa-circle fs-6 me-1 mt-0"></i>
+                {{ projects.leavE_STATUS }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Description
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.leavE_REMARK }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="approver">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Approver
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.approverName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                (page)="loadMore($event)"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /Page Content -->

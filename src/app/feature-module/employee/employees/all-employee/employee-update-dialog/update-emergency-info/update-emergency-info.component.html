@@ -1,0 +1,109 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content>
+  <form [formGroup]="emergencyInfoForm">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Contact Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['contactName'].invalid) ||
+                (c['contactName'].invalid &&
+                  (c['contactName'].dirty || c['contactName'].touched))
+            }"
+            type="text"
+            formControlName="contactName"
+            placeholder="Enter Contact Name"
+          />
+          @if((isSubmitted && c['contactName'].invalid) ||
+          (c['contactName'].invalid && (c['contactName'].dirty ||
+          c['contactName'].touched))){
+          <div class="text-danger">
+            @if(c['contactName'].hasError('required')){
+            <small>*Contact Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Contact No. <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['emergencyContactNo'].invalid) ||
+                (c['emergencyContactNo'].invalid &&
+                  (c['emergencyContactNo'].dirty ||
+                    c['emergencyContactNo'].touched))
+            }"
+            type="text"
+            formControlName="emergencyContactNo"
+            placeholder="Enter Contact No."
+          />
+          @if((isSubmitted && c['emergencyContactNo'].invalid) ||
+          (c['emergencyContactNo'].invalid && (c['emergencyContactNo'].dirty ||
+          c['emergencyContactNo'].touched))){
+          <div class="text-danger">
+            @if(c['emergencyContactNo'].hasError('required')){
+            <small>*Contact No. is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Relationship Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['relationshipName'].invalid) ||
+                (c['relationshipName'].invalid &&
+                  (c['relationshipName'].dirty ||
+                    c['relationshipName'].touched))
+            }"
+            type="text"
+            formControlName="relationshipName"
+            placeholder="Enter Relationship Name"
+          />
+          @if((isSubmitted && c['relationshipName'].invalid) ||
+          (c['relationshipName'].invalid && (c['relationshipName'].dirty ||
+          c['relationshipName'].touched))){
+          <div class="text-danger">
+            @if(c['relationshipName'].hasError('required')){
+            <small>*Relationship Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="modal-btn delete-action">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a class="btn-submit" (click)="submit()">
+            {{ data.submitBtn }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

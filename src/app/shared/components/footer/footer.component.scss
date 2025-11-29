@@ -1,0 +1,23 @@
+.border-top {
+  border-top: 1px solid #e5e7eb !important;
+}
+@media (min-width: 576px) {
+  .d-sm-flex {
+    display: flex !important
+;
+  }
+}
+.bg-white {
+  --bs-bg-opacity: 1;
+  background-color: rgba(255, 255, 255, 1) !important;
+}
+.text-primary {
+  color: #f26522 !important;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0px;
+  width: -webkit-fill-available;
+  z-index: 99;
+}

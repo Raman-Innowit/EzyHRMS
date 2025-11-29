@@ -1,0 +1,268 @@
+<section class="task-section">
+  <div class="container">
+    <div class="row">
+      <div
+        [ngClass]="openActivities ? 'col-md-9 scrollable-content' : 'col-md-12'"
+      >
+        <div class="row">
+          <div
+            class="col-md-12 d-flex align-items-center justify-content-between"
+          >
+            <ul class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a
+                  class="hyperLink"
+                  [routerLink]="'/admin/projects/project-list'"
+                  >Projects</a
+                >
+              </li>
+              <li class="breadcrumb-item">
+                <a class="hyperLink" (click)="close()"> Tasks</a>
+              </li>
+              <li class="breadcrumb-item">Task-details</li>
+            </ul>
+            <div class="d-flex align-items-center">
+              <i
+                class="far fa-comment icon"
+                matTooltip="Activities"
+                (click)="openActivites()"
+              ></i>
+              <div (click)="close()" class="mx-3">
+                <i class="fas fa-times icon" matTooltip="Close Window"></i>
+              </div>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+        </div>
+        <div class="row task-heading">
+          <div class="col-md-12">
+            <div class="d-flex justify-content-between">
+              <h2>
+                {{ taskRecordData ? taskRecordData.transactionNumber : "" }}
+              </h2>
+              <div class="d-flex">
+                <div class="add-task-btn-wrapper me-3">
+                  <span
+                    class="add-task-btn btn btn-white btn-sm"
+                    (click)="getBreaks()"
+                  >
+                    <i class="fas fa-list"></i> Breaks
+                  </span>
+                </div>
+                <div class="add-task-btn-wrapper me-3">
+                  <span
+                    class="add-task-btn btn btn-white btn-sm"
+                    (click)="shareAndInvite()"
+                  >
+                    <i class="fas fa-share"></i> Share
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          @if(taskRecordData){
+          <div class="col-md-6 mt-3">
+            <ul class="task-list">
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="far fa-dot-circle"></i>
+                  <span class="mx-1"> Status </span>
+                </div>
+                <div class="w-100">
+                  <p>{{ taskRecordData.taskStatusDesc }}</p>
+                </div>
+              </li>
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fas fa-hourglass"></i>
+                  <span class="mx-1"> Sub Status </span>
+                </div>
+                <div class="w-100">
+                  <p>{{ taskRecordData.taskStatusReasonDesc }}</p>
+                </div>
+              </li>
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fas fa-calendar"></i>
+                  <span class="mx-1">Target End Date</span>
+                </div>
+                <div class="w-100">
+                  <p>{{ taskRecordData.targetEndTime | date }}</p>
+                </div>
+              </li>
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fas fa-user"></i>
+                  <span class="mx-1"> Assignees </span>
+                </div>
+                <div class="w-100">
+                  <p>{{ taskRecordData.assignToName || "-" }}</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-6 mt-3">
+            <ul class="task-list">
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fas fa-user"></i>
+                  <span class="mx-1"> Description </span>
+                </div>
+                <div class="w-100">
+                  <p>{{ taskRecordData.taskDescription || "-" }}</p>
+                </div>
+              </li>
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fas fa-stopwatch"></i>
+                  <span class="mx-1"> Track Time </span>
+                </div>
+                <div class="w-100">
+                  @if(!isRunning){
+                  <i class="fas fa-play-circle" (click)="startTimer()"></i>
+                  }@else {
+
+                  <i
+                    class="fas fa-pause-circle me-2"
+                    (click)="pauseTimer()"
+                  ></i>
+                  <i class="fas fa-stop-circle" (click)="stopTimer()"></i>
+                  }
+                  <!-- <input type="text" [value]="formattedTime" readonly /> -->
+                </div>
+              </li>
+              @if(isBreakRunning){
+              <li class="task-list-item">
+                <div class="list-item-label">
+                  <i class="fa-solid fa-mug-hot"></i>
+                  <span class="mx-1"> Break Time </span>
+                </div>
+                <div class="w-100">
+                  <i class="fas fa-stop-circle" (click)="endBreak()"></i>
+
+                  <!-- <input type="text" [value]="formattedBreakTime" readonly /> -->
+                </div>
+              </li>
+              }
+            </ul>
+          </div>
+          }
+          <div class="input-block my-3">
+            <label class="col-form-label">
+              Attachment <span class="text-danger"> *</span>
+            </label>
+            <div class="drag-upload">
+              <input
+                type="file"
+                multiple
+                [accept]="'image/jpeg, image/png, image/jpg, application/pdf'"
+                (change)="onMultipleSelect($event)"
+              />
+              <div class="img-upload">
+                <i class="las la-file-import"></i>
+                <p>Drag & Drop your files</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-block mb-3">
+            <label class="col-form-label">Uploaded Files</label>
+            @if(taskDocuments.length > 0){
+
+            <div
+              *ngFor="let f of taskDocuments; let i = index"
+              class="upload-file upload-list"
+            >
+              <div>
+                <h6>{{ f.documentFileName }}</h6>
+                <p>
+                  {{
+                    (convertIntoNumber(f.documentSize) / (1024 * 1024)).toFixed(
+                      2
+                    )
+                  }}
+                  MB
+                </p>
+              </div>
+              <div class="d-flex gap-3">
+                <a
+                  matTooltip="Download"
+                  class="text-secondary"
+                  (click)="previewDoc(f, 'download')"
+                >
+                  <i class="fa-solid fa-download"></i>
+                </a>
+
+                <a
+                  matTooltip="Preview"
+                  class="text-secondary"
+                  (click)="previewDoc(f, 'preview')"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </a>
+
+                <a
+                  matTooltip="Delete"
+                  class="text-danger"
+                  (click)="openDeleteDialog(f.id)"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </a>
+              </div>
+            </div>
+            }@else {
+            <p class="text-center">No documents found</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    @if(openActivities){
+    <div class="col-md-3">
+      <div class="row">
+        <div
+          class="col-md-12 d-flex align-items-center justify-content-between"
+        >
+          <div class="breadcrumb">
+            <p class="breadcrumb-item">Activity</p>
+          </div>
+          <i
+            class="fas fa-times icon"
+            matTooltip="Close Activity"
+            (click)="openActivities = false"
+          ></i>
+        </div>
+        <mat-divider></mat-divider>
+      </div>
+      <div class="row">
+        <div class="col-md-12 activity-body">
+          <ul class="tasks-list">
+            <li>mention task <span>Time and Date</span></li>
+            <li>mention task <span>Time and Date</span></li>
+          </ul>
+        </div>
+        <div class="chat-footer">
+          <div class="message-bar">
+            <div class="message-inner">
+              <a href="javascript:void(0);" class="link attach-icon"
+                ><img src="assets/img/attachment.png" alt="Attachment Icon"
+              /></a>
+              <div class="message-area">
+                <div class="input-group">
+                  <textarea
+                    placeholder="Write a comment..."
+                    class="form-control"
+                  ></textarea
+                  ><button type="button" class="btn btn-custom">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>

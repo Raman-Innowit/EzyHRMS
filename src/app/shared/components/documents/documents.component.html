@@ -1,0 +1,61 @@
+<div class="input-block mb-3">
+  <label class="col-form-label">
+    Attachment <span class="text-danger"> *</span>
+  </label>
+  <div class="drag-upload">
+    <input
+      type="file"
+      multiple
+      [accept]="'image/jpeg, image/png, image/jpg, application/pdf'"
+      (change)="onMultipleSelect($event)"
+    />
+    <div class="img-upload">
+      <i class="las la-file-import"></i>
+      <p>Drag & Drop your files</p>
+    </div>
+  </div>
+</div>
+
+<div class="input-block mb-3">
+  <label class="col-form-label">Uploaded Files</label>
+  <div *ngIf="projectDocuments.length > 0">
+    <div
+      *ngFor="let f of projectDocuments; let i = index"
+      class="upload-file upload-list"
+    >
+      <div>
+        <h6>{{ f.documentFileName }}</h6>
+        <p>
+          {{ (convertIntoNumber(f.documentSize) / (1024 * 1024)).toFixed(2) }}
+          MB
+        </p>
+      </div>
+      <div class="d-flex gap-3">
+        <a
+          matTooltip="Download"
+          class="text-secondary"
+          (click)="previewDoc(f, 'download')"
+        >
+          <i class="fa-solid fa-download"></i>
+        </a>
+        <a
+          matTooltip="Preview"
+          class="text-secondary"
+          (click)="previewDoc(f, 'preview')"
+        >
+          <i class="fa-solid fa-eye"></i>
+        </a>
+        <a
+          matTooltip="Delete"
+          class="text-danger"
+          (click)="openDeleteDialog(f.id)"
+        >
+          <i class="fa-solid fa-trash"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="projectDocuments.length === 0">
+    <p class="text-center">No documents found</p>
+  </div>
+</div>

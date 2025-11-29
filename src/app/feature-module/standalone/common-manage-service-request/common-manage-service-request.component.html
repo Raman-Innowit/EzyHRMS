@@ -1,0 +1,214 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">Manage Service Request</h3>
+    <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+  </div>
+
+  <!-- /Page Header -->
+  <div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section">
+            <form [formGroup]="requestForm">
+              <div class="modal-body p-0">
+                <div class="contact-input-set">
+                  <div class="row">
+                    @if(data.type == 'ForMultipleClients'){
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Client <span class="text-danger">*</span></label>
+                        <mat-select formControlName="relatedToId" (selectionChange)="onClientSelect($event.value)" class="custom-mat-select select" placeholder="Select">
+                          <mat-option *ngFor="let data of clientList" [value]="data?.clientId">{{ data?.clientName
+                            }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="
+                              requestForm.get('relatedToId')?.invalid &&
+                              requestForm.get('relatedToId')?.touched
+                            ">
+                          Please select client</mat-error>
+
+                      </div>
+                    </div>
+                    }@else {
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Client Name
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" [readOnly]="true" type="text" [value]="this.data?.clientData?.relatedToName || this.data?.clientData?.clientName"/>
+                      </div>
+                    </div>
+                    }
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Contact Name
+                          <span class="text-danger">*</span></label>
+                          <mat-select formControlName="contactName" (selectionChange)="setContactValue($event.value)" class="custom-mat-select select" placeholder="Select">
+                            <mat-option *ngFor="let data of contactDetail" [value]="data?.id">{{ data?.name
+                              }}</mat-option>
+
+                              <mat-option *ngIf="contactDetail.length==0 && this.requestForm.value?.relatedToId ">No contact detail</mat-option>
+                          </mat-select>
+                        <mat-error *ngIf="
+                            requestForm.get('contactName')?.invalid &&
+                            requestForm.get('contactName')?.touched
+                          ">
+                          Please select contact name</mat-error>
+                      </div>
+                    </div>
+                    <!-- <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Contact Name
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" formControlName="contactName" />
+                        <mat-error *ngIf="
+                            requestForm.get('contactName')?.invalid &&
+                            requestForm.get('contactName')?.touched
+                          ">
+                          Please enter contact name</mat-error>
+                      </div>
+                    </div> -->
+                    <div class="col-md-4 soource-add-col">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Contact Email
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" readonly formControlName="contactEmail" />
+                        <mat-error *ngIf="
+                            requestForm.get('contactEmail')?.touched &&
+                            requestForm.get('contactEmail')?.hasError('required')
+                          ">
+                          Please enter email</mat-error>
+                        <mat-error *ngIf="
+                            requestForm.get('contactEmail')?.touched &&
+                            requestForm.get('contactEmail')?.hasError('email')
+                          ">
+                          Please enter valid email</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4 lead-phno-col del-phno-col">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Phone Number
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" readonly formControlName="contactMobile" />
+                        <mat-error *ngIf="
+                            requestForm.get('contactMobile')?.invalid &&
+                            requestForm.get('contactMobile')?.touched
+                          ">
+                          Please Enter Phone Number</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Skill
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" formControlName="skills" />
+                        <mat-error *ngIf="
+                            requestForm.get('skills')?.invalid &&
+                            requestForm.get('skills')?.touched
+                          ">
+                          Please enter skill</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label" for="">Skill Count
+                          <span class="text-danger">*</span></label>
+                        <input class="form-control" type="text" formControlName="skillsCount" />
+                        <mat-error *ngIf="
+                            requestForm.get('skillsCount')?.invalid &&
+                            requestForm.get('skillsCount')?.touched
+                          ">
+                          Please enter skill count</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Consultants</label>
+                        <mat-select formControlName="venderIds" class="custom-mat-select select" placeholder="Select"
+                          multiple>
+                          <mat-option *ngFor="let data of venderList" [value]="data?.venderId">{{ data?.venderName
+                            }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="
+                            requestForm.get('venderIds')?.invalid &&
+                            requestForm.get('venderIds')?.touched
+                          ">
+                          Please select consultant</mat-error>
+
+                      </div>
+                    </div>
+                    <!-- <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Priority <span class="text-danger">*</span></label>
+                        <mat-select formControlName="priorityId" class="custom-mat-select select" placeholder="Select">
+                          <mat-option *ngFor="let data of servicePriority" [value]="data?.subLookUpId">{{
+                            data?.lookUpName }}</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="
+                            requestForm.get('priorityId')?.invalid &&
+                            requestForm.get('priorityId')?.touched
+                          ">
+                          Please select Priority</mat-error>
+
+                      </div>
+                    </div> -->
+                    <div class="col-md-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label"
+                          >Priority <span class="text-danger"> *</span></label
+                        >
+                        <mat-select
+                          class="custom-mat-select"
+                          placeholder="Select Priority"
+                          formControlName="priorityId"
+                        >
+                          <mat-option
+                            *ngFor="let data of servicePriority"
+                            [value]="data.subLookUpId"
+                          >
+                            {{ data.subLookUpName | titlecase }}
+                          </mat-option>
+                        </mat-select>
+                     
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="input-block mb-3">
+                        <label class="col-form-label">Status <span class="text-danger">*</span></label>
+                        <mat-select class="custom-mat-select" placeholder="Select Status" formControlName="statusId">
+                          <mat-option *ngFor="let item of statusList" [value]="item?.id">
+                            {{ item.name }}
+                          </mat-option>
+                        </mat-select>
+                      </div>
+                    </div>
+                    <div class="col-sm-8">
+                      <div class="input-block mb-1">
+                        <label class="col-form-label">Subject <span class="text-danger">*</span></label>
+                        <input class="form-control" formControlName="subject" />
+                        <mat-error *ngIf="
+                            requestForm.get('subject')?.invalid &&
+                            requestForm.get('subject')?.touched
+                          ">
+                          Please select Subject</mat-error>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="submit-section">
+                        <button class="btn btn-primary btn-color submit-btn btnMargin" type="button" (click)="submit()">
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

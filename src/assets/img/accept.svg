@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" id="accept">
+  <defs>
+    <linearGradient id="a" x1="256" x2="256" y1="507.946" y2="4.054" gradientTransform="rotate(45 256 256)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5cffaf"></stop>
+      <stop offset="1" stop-color="#d3ffd0"></stop>
+    </linearGradient>
+    <linearGradient id="b" x1="256" x2="256" y1="-85.165" y2="596.964" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#009481"></stop>
+      <stop offset="1" stop-color="#00db8a"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="251.946" fill="url(#a)" transform="rotate(-45 256 256)"></circle>
+  <path fill="url(#b)" fill-rule="evenodd" d="M109.006,241.955l23.805-23.811c3.681-3.684,8.424-5.297,13.599-4.611,5.166,.677,9.331,3.46,11.938,7.978l43.496,75.34,163.101-163.108c3.379-3.379,7.727-4.855,12.467-4.232,4.742,.632,8.555,3.178,10.944,7.314l17.453,30.231c4.348,7.532,3.136,16.722-3.007,22.862l-182.177,182.18c-8.148,8.145-18.61,11.701-30.029,10.197-11.422-1.51-20.605-7.644-26.37-17.62l-58.124-100.677c-4.194-7.26-3.027-16.116,2.905-22.042Z"></path>
+</svg>

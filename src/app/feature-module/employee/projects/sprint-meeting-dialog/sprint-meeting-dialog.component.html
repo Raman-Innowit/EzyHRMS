@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="teamForm">
+    <div class="contact-input-set">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label"
+              >Select Team <span class="text-danger">*</span></label
+            >
+            <mat-select
+              class="select custom-mat-select"
+              placeholder="Select Team"
+              [ngClass]="{
+                'custom-disabled': teamForm.controls['teamName'].disabled
+              }"
+              formControlName="teamName"
+            >
+              @for (team of masterTeamList; track team) {
+              <mat-option [value]="team.teamId">{{
+                team.teamName | titlecase
+              }}</mat-option>
+              }
+            </mat-select>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label"
+              >Select Status <span class="text-danger">*</span></label
+            >
+            <mat-select
+              class="select custom-mat-select"
+              placeholder="Select Status"
+              formControlName="isActive"
+            >
+              <mat-option [value]="true">Active</mat-option>
+              <mat-option [value]="false">In-Active</mat-option>
+            </mat-select>
+          </div>
+        </div>
+
+        <div class="modal-btn delete-action">
+          <div class="row">
+            <div class="col-12 text-center">
+              <a class="btn-submit" (click)="submit()">
+                {{ data.submitBtn }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

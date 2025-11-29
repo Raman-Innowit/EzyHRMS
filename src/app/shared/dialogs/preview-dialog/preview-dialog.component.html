@@ -1,0 +1,16 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content class="doc-viewer">
+  @if(data.file.documentType === 'image'){
+  <img class="previewImg" [src]="filePrefix + data.file.fileData" alt="" />
+  }@else {
+  <ngx-doc-viewer
+    [url]="filePrefix + data.file.fileData"
+    viewer="pdf"
+    style="width: 100%; height: 100%"
+  ></ngx-doc-viewer>
+  }
+</div>

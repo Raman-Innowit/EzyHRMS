@@ -1,0 +1,180 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+/>
+<div class="content container-fluid">
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <h3 class="page-title">Look-Up</h3>
+      </div>
+      <div class="col-auto float-end ms-auto">
+        <a class="btn add-btn" (click)="openPageModal()">
+          <i class="la la-plus-circle"></i> Add Lookup
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="companyAddressForm mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div
+            class="section mb-3"
+            *ngFor="let section of listData; let i = index"
+          >
+            <div class="containerBar">
+              <div class="custom-toggle">
+                <i
+                  class="bi me-2"
+                  (click)="
+                    toggleContent(section?.lookUpId); $event.stopPropagation()
+                  "
+                  [ngClass]="
+                    section?.lookUpId != lookUpId
+                      ? 'bi-chevron-right'
+                      : 'bi-chevron-down'
+                  "
+                ></i>
+                <span>{{ section.lookUpName }}</span>
+                <div
+                  [id]="section.name"
+                  [ngClass]="
+                    section?.lookUpId != lookUpId ? 'collapse' : 'show'
+                  "
+                  class="custom-content"
+                >
+                  <button
+                    class="btn btn-warning btn-sm mb-2"
+                    (click)="openAddAction({}, section?.lookUpId)"
+                  >
+                    Add lookup Action Name
+                  </button>
+                  <div class="table-responsive">
+                    <table
+                      mat-table
+                      [dataSource]="actionData"
+                      matSort
+                      multiTemplateDataRows
+                      matSortActive="name"
+                      class="d-table table table-bordered table-hover"
+                    >
+                      <ng-container matColumnDef="action">
+                        <th
+                          class="table-column-100"
+                          style="width: 10%"
+                          mat-header-cell
+                          *matHeaderCellDef
+                        >
+                          Action
+                        </th>
+                        <td
+                          class="table-column-100"
+                          style="width: 10%"
+                          *matCellDef="let element"
+                        >
+                          <div class="dropdown dropdown-action">
+                            <a
+                              href="javascript:void(0);"
+                              class="action-icon dropdown-toggle"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                              ><i class="material-icons">more_vert</i></a
+                            >
+                            <div class="dropdown-menu dropdown-menu-right">
+                              <a
+                                (click)="
+                                  openAddAction(element, section?.lookUpId)
+                                "
+                                class="dropdown-item"
+                              >
+                                <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                              >
+                              <a
+                                (click)="deletePage(element)"
+                                class="dropdown-item"
+                                href="javascript:void(0);"
+                                data-bs-toggle="modal"
+                                data-bs-target="#delete_company"
+                                ><i class="fa-regular fa-trash-can m-r-5"></i>
+                                Delete</a
+                              >
+                            </div>
+                          </div>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="name">
+                        <th
+                          class="table-column-150"
+                          mat-header-cell
+                          mat-sort-header
+                          *matHeaderCellDef
+                        >
+                          Name
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                          {{ element.lookUpName }}
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="active">
+                        <th
+                          class="table-column-150"
+                          mat-header-cell
+                          *matHeaderCellDef
+                        >
+                          Active
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                          {{ element.isActive ? "Yes" : "No" }}
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="footer">
+                        <td
+                          mat-footer-cell
+                          [attr.colspan]="columnsToDisplay.length"
+                          *matFooterCellDef
+                        >
+                          <!-- <mat-paginator [length]="totalRecords" [pageSize]="20"
+                                      [pageSizeOptions]="[10, 20, 30]">
+                                  </mat-paginator> -->
+                        </td>
+                      </ng-container>
+                      <tr *matNoDataRow>
+                        <td colspan="9">
+                          <span class="p-4 mt-4">
+                            <b> No Data Found</b>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr
+                        mat-header-row
+                        *matHeaderRowDef="columnsToDisplay; sticky: true"
+                      ></tr>
+                      <tr
+                        mat-row
+                        *matRowDef="let row; columns: columnsToDisplay"
+                      ></tr>
+                      <!-- <tr mat-footer-row *matFooterRowDef="displayColumns;sticky: true"></tr> -->
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="bg-pagination">
+            <mat-paginator
+              [length]="totalRecords"
+              (page)="pageChange($event)"
+              [pageSize]="pageSize"
+              [pageSizeOptions]="[10, 20, 30]"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+<div class="row">
+  <div class="table-responsive">
+    <table mat-table [dataSource]="listData" matSort multiTemplateDataRows
+      class="d-table table table-bordered table-hover">
+      <ng-container matColumnDef="action">
+        <th class="table-column-100" style="width: 10%" mat-header-cell *matHeaderCellDef>
+          Action
+        </th>
+        <td class="table-column-100" style="width: 10%" *matCellDef="let data">
+          <div class="dropdown dropdown-action">
+            <a class="action-icon dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i
+                class="material-icons">more_vert</i></a>
+            <div class="dropdown-menu dropdown-menu-right">
+              <a (click)="openManageServiceModal(data)" class="dropdown-item"><i
+                  class="fa-solid fa-pencil m-r-5"></i>Edit</a>
+              <a (click)="deleteLead(data)" class="dropdown-item"><i
+                  class="fa-regular fa-trash-can m-r-5"></i>Delete</a>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="transactionNumber">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          SR No
+        </th>
+        <td class="table-column-200 linkColorStyle" mat-cell *matCellDef="let data">
+          <span [routerLink]="['/admin/service-request/detail',data?.id]" class="hyperLink">{{ data.transactionNumber }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="clientName">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Client
+        </th>
+        <td class="table-column-200 linkColorStyle" mat-cell *matCellDef="let data">
+          <span>{{ data.relatedToName || data?.contactName }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="skill">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Skill
+        </th>
+        <td class="table-column-200 linkColorStyle" mat-cell *matCellDef="let data">
+          <span>{{ data.skills }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="skillCount">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Count
+        </th>
+        <td class="table-column-200 linkColorStyle" mat-cell *matCellDef="let data">
+          <span>{{ data.skillsCount }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="contactName">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Contact Name
+        </th>
+        <td class="table-column-200 linkColorStyle" mat-cell *matCellDef="let data">
+          <span class="">{{ data.contactName }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="contactMobile">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Phone
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">{{ data.contactMobile }}</td>
+      </ng-container>
+      <ng-container matColumnDef="contactEmail">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Email
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">{{ data.contactEmail }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="ownerName">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Owner
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">{{ data.ownerName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Status
+        </th> 
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">{{ data.statusName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="priority">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Priority
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">{{ data.priorityName }}</td>
+      </ng-container>
+      <ng-container matColumnDef="createdDate">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Created Date
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">
+          {{ data.createdDate | date : "dd-MM-yyyy hh:mm a" }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="description">
+        <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+          Description
+        </th>
+        <td class="table-column-200 colorStyle" mat-cell *matCellDef="let data">
+          {{data.subject}}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="footer">
+        <td mat-footer-cell [attr.colspan]="columnsToDisplay.length" *matFooterCellDef>
+          <mat-paginator [length]="totalCount" [pageSize]="pageSize" (page)="pageChange($event)"
+            [pageSizeOptions]="[1, 2, 10, 20, 30]">
+          </mat-paginator>
+        </td>
+      </ng-container>
+      <tr *matNoDataRow>
+        <td colspan="9">
+          <span class="p-4 mt-4">
+            <b> No Data Found</b>
+          </span>
+        </td>
+      </tr>
+      <tr mat-header-row *matHeaderRowDef="columnsToDisplay; sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+      <tr mat-footer-row *matFooterRowDef="displayColumns; sticky: true"></tr>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="
+https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
+<div class="content container-fluid">
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <h3 class="page-title">Pages</h3>
+      </div>
+      <div class="col-auto float-end ms-auto" *hasClaim="'PAGE_ADD'">
+        <a class="btn add-btn" (click)="openPageModal()">
+          <i class="la la-plus-circle"></i> Add
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="companyAddressForm mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section mb-3" *ngFor="let section of listData; let i = index">
+            <div class="containerBar">
+              <div class="custom-toggle">
+                <span class="hoverHand" (click)="toggleContent(section?.id); $event.stopPropagation();">
+                  <i class="bi"
+                    [ngClass]="section?.id!=pageID ? 'bi-chevron-right' : 'bi-chevron-down'"></i>
+                  <span>{{
+                    section.name }}</span>
+                </span>
+                <div [id]="section.name" [ngClass]="section?.id!=pageID ?'collapse':'show'" class="custom-content">
+                  <button class="btn btn-warning btn-sm mb-2" (click)="openAddAction({},section?.id)">Add New Action
+                    Name</button>
+                  <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th class="no-sort">Action</th>
+                        <th>Name</th>
+                        <th>Code</th>
+                        <th>Order</th>
+                        <th>Active</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let row of actionData; let i = index">
+                        <td>
+                          <div class="dropdown dropdown-action">
+                            <a class="action-icon dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                              <i class="material-icons">more_vert</i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                              <a class="dropdown-item" *hasClaim="'ACTION_EDIT'" (click)="openAddAction(row,section?.id)">
+                                <i class="fa-solid fa-edit m-r-5"></i> Edit
+                              </a>
+                              <a *hasClaim="'ACTION_DELETE'" class="dropdown-item" (click)="deletePage(row)">
+                                <i class="fa-regular fa-trash-can m-r-5"></i> Delete
+                              </a>
+                            </div>
+                          </div>
+                        </td>
+                        <td>{{ row.name }}</td>
+                        <td>{{ row.code }}</td>
+                        <td>{{ row.order }}</td>
+                        <td>{{ row.isActive ? 'Yes' : 'No' }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- </div> -->
+              <!-- </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

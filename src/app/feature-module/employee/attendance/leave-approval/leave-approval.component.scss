@@ -1,0 +1,52 @@
+.actionBtn {
+  cursor: pointer;
+  i {
+    font-size: 24px;
+  }
+}
+.badge {
+  padding: 0.45rem 0.45rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.badge.badge-danger-transparent {
+  background: #fae7e7;
+  color: #e70d0d;
+  width: fit-content;
+  margin: auto;
+}
+.badge.badge-success-transparent {
+  background: #d2f5e1;
+  color: #03c95a;
+  width: fit-content;
+  margin: auto;
+}
+.badge.badge-info-transparent {
+  background-color: rgba(27, 132, 255, 0.3);
+  color: #1b84ff;
+  width: fit-content;
+  margin: auto;
+}
+.badge.badge-warning-transparent {
+  background-color: #ffe9a6;
+  color: #ffc107;
+  width: fit-content;
+  margin: auto;
+}
+.badge.badge-primary-transparent {
+  background-color: #fef0e9;
+  color: #f26522;
+  width: fit-content;
+  margin: auto;
+}
+
+.fa-solid {
+  cursor: pointer;
+}
+
+.actionIcon {
+  cursor: pointer;
+  height: 20px;
+}

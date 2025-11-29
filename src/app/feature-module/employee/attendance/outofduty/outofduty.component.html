@@ -1,0 +1,317 @@
+<div class="content container-fluid">
+  <div class="page-header">
+    <div class="row align-items-center">
+      <div class="col">
+        <h3 class="page-title">Out of Duty</h3>
+      </div>
+      <!-- <div class="col-auto float-end ms-auto">
+        <a class="btn add-btn me-2" (click)="createOutofDuty()"
+          ><i class="la la-plus-circle"></i> Add Out of Duty</a
+        >
+        <div class="view-icons d-none d-none">
+          <a class="grid-view btn btn-link"><i class="fa fa-th"></i></a>
+          <a class="list-view btn btn-link active"
+            ><i class="fa-solid fa-bars"></i
+          ></a>
+        </div>
+      </div> -->
+      <div class="d-flex justify-content-end mb-2">
+        <div class="search-set">
+          <div class="search-input me-2 mb-2">
+            <a href="javascript:void(0);" class="btn btn-searchset"
+              ><i class="las la-search"></i
+            ></a>
+            <div class="dataTables_filter">
+              <label>
+                <input
+                  [(ngModel)]="searchDataValue"
+                  [ngModelOptions]="{ standalone: true }"
+                  (ngModelChange)="searchData(searchDataValue)"
+                  type="search"
+                  class="form-control"
+                  placeholder="Search..."
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <a class="btn add-btn me-2" (click)="createOutofDuty()"
+            ><i class="la la-plus-circle"></i> Add Out of Duty</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+
+  <!-- cards -->
+  <div>
+    @if(countData){
+      <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+    }
+  </div>
+  <!-- /Page Header -->
+
+  <div class="Section">
+    <!-- @if(countData){
+    <div class="row">
+      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+        <div class="card dash-widget">
+          <div class="card-body">
+            <span class="dash-widget-icon"
+              ><i class="fa-solid fa-user"></i
+            ></span>
+            <div class="dash-widget-info">
+              <h3>{{ countData.totalCount }}</h3>
+              <span>Monthly Count</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+        <div class="card dash-widget">
+          <div class="card-body">
+            <span class="dash-widget-icon"
+              ><i class="fa-solid fa-cubes"></i
+            ></span>
+            <div class="dash-widget-info">
+              <h3>{{ countData.pendingCount }}</h3>
+              <span>Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+        <div class="card dash-widget">
+          <div class="card-body">
+            <span class="dash-widget-icon"
+              ><i class="fa-solid fa-dollar-sign"></i
+            ></span>
+            <div class="dash-widget-info">
+              <h3>{{ countData.rejectedCount }}</h3>
+              <span>Rejected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-sm-6 col-lg-6 col-xl-3">
+        <div class="card dash-widget">
+          <div class="card-body">
+            <span class="dash-widget-icon"
+              ><i class="fa-regular fa-gem"></i
+            ></span>
+            <div class="dash-widget-info">
+              <h3>{{ countData.approvedCount }}</h3>
+              <span>Approved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    } -->
+
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="outOfDuties"
+          matSort
+          multiTemplateDataRows
+          matSortActive="name"
+          class="d-table table table-bordered table-hover"
+        >
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100"
+              style="width: 10%"
+              *matCellDef="let outOfDuties"
+            >
+              <div class="dropdown dropdown-action">
+                <a
+                  href="javascript:void(0);"
+                  class="action-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  ><i class="material-icons">more_vert</i></a
+                >
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a (click)="editOutOfDuty(outOfDuties)" class="dropdown-item">
+                    <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="employeeName">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Employee Name
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.employeeName }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="taskNumber">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Task Number
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.taskNumber }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="date">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Date
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.date | date }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="from">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              From
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.fromDateTime | date : "hh:mm a" : "UTC" }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="to">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              To
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.toDateTime | date : "hh:mm a" : "UTC" }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="duration">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Duration
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{
+                commonService.convertMinutesToHours(outOfDuties.durationMins)
+              }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="fromLocation">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              From Location
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.fromLocationName }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="toLocation">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              To Location
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.toLocationName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="remark">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Remarks
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.remarks }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th class="table-column-150" mat-header-cell *matHeaderCellDef>
+              Status
+            </th>
+            <td mat-cell *matCellDef="let outOfDuties">
+              {{ outOfDuties.status }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+          <tr *matNoDataRow>
+            <td colspan="10">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

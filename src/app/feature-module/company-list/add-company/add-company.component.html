@@ -1,0 +1,295 @@
+<div class="m-3">
+  <div class="modal-content">
+    <div class="modal-header d-flex justify-content-between">
+      <h3 class="modal-title">Add Company</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+    <div class="modal-body mt-3">
+      <form [formGroup]="companyForm">
+
+        <div class="section">
+          <h5 class="section-title">Company Details</h5>
+          <div class="row mt-2">
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Company Name <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyName" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyName')?.invalid &&
+                companyForm.get('companyName')?.touched
+              ">
+                Please select Company Name</mat-error>
+            </div>
+
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Company Domain <span class="text-danger">*</span></label>
+                <mat-select formControlName="companyDomain" class="custom-mat-select select" placeholder="Select">
+                  <mat-option *ngFor="let data of companyDomain" [value]="data?.subLookUpId">{{ data?.subLookUpName
+                    }}</mat-option>
+                </mat-select>
+                <mat-error *ngIf="
+                  companyForm.get('companyDomain')?.invalid &&
+                  companyForm.get('companyDomain')?.touched
+                ">Please select Leave Type</mat-error>
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyDomain')?.invalid &&
+                companyForm.get('companyDomain')?.touched
+              ">
+              </mat-error>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="col-form-label" for="">Category <span class="text-danger"> *</span></label>
+                <mat-select formControlName="categoryId" class="custom-mat-select select" placeholder="Select">
+                  <mat-option *ngFor="let category of categoryList" [value]="category?.subLookUpId">{{
+                    category?.subLookUpName }}</mat-option>
+                </mat-select>
+                <mat-error *ngIf="
+                  companyForm.get('categoryId')?.invalid &&
+                  companyForm.get('categoryId')?.touched
+                ">
+                  Please select category</mat-error>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section mt-2">
+          <h5 class="section-title">Contact Information</h5>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Contact Name <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="contactPersonName" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('contactPersonName')?.invalid &&
+                companyForm.get('contactPersonName')?.touched
+              ">
+                Please select Contact Person Name</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Phone <span class="text-danger"> *</span></label>
+                <input type="text" maxlength="15" formControlName="phone" NumberInput class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('phone')?.invalid &&
+                companyForm.get('phone')?.touched
+              ">
+                Please select Phone</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Email <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="email" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('email')?.invalid &&
+                companyForm.get('email')?.touched
+              ">
+                Please select Email</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Company Address <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyAddress" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyAddress')?.invalid &&
+                companyForm.get('companyAddress')?.touched
+              ">
+                Please select Company Address</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">
+                  Country <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" placeholder="Select country" formControlName="country"
+                  [matAutocomplete]="auto" (focus)="onCountryFocus()" />
+                <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
+                  (optionSelected)="onCountrySelected($event.option.value)">
+                  <mat-option *ngFor="let option of filteredCountries | async" [value]="option.countryName">
+                    {{ option.countryName }}
+                  </mat-option>
+                </mat-autocomplete>
+
+                <mat-error *ngIf="
+                  companyForm.get('country')?.invalid &&
+                  companyForm.get('country')?.touched
+                ">
+                  Please select Country</mat-error>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">State / Province <span class="text-danger"> *</span></label>
+                <input type="text" class="form-control" placeholder="Select state" formControlName="state"
+                  [matAutocomplete]="auto1" (focus)="onStateFocus()" />
+                <mat-autocomplete #auto1="matAutocomplete" (optionSelected)="onStateSelected($event.option.value)">
+                  <mat-option *ngFor="let option of filteredStates | async" [value]="option.stateName">
+                    {{ option.stateName }}
+                  </mat-option>
+                  <mat-option *ngIf="(filteredStates| async)?.length==0" value="" disabled>
+                    No state found
+                  </mat-option>
+
+                </mat-autocomplete>
+                <mat-error *ngIf="
+                  companyForm.get('state')?.invalid &&
+                  companyForm.get('state')?.touched
+                ">
+                  Please select State</mat-error>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">City <span class="text-danger"> *</span></label>
+                <input type="text" class="form-control" placeholder="Select city" formControlName="city"
+                  [matAutocomplete]="auto2" (focus)="onCityFocus()" />
+                <mat-autocomplete autoActiveFirstOption #auto2="matAutocomplete">
+                  <mat-option *ngFor="let option of filteredCities | async" [value]="option.cityName">
+                    {{ option.cityName }}
+                  </mat-option>
+                  <mat-option *ngIf="(filteredCities| async)?.length==0" value="" disabled>
+                    No city found
+                  </mat-option>
+                </mat-autocomplete>
+                <mat-error *ngIf="
+                  companyForm.get('city')?.invalid &&
+                  companyForm.get('city')?.touched
+                ">
+                  Please select City</mat-error>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section mt-2">
+          <h5 class="section-title">Company Information</h5>
+          <div class="row mt-3">
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Company Website <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyWebsite" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyWebsite')?.invalid &&
+                companyForm.get('companyWebsite')?.touched
+              ">
+                Please select Company Website</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Company Rating <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="rating" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('rating')?.invalid &&
+                companyForm.get('rating')?.touched
+              ">
+                Please select Company Rating</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Google Maps URL <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="googleMapsURL" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('googleMapsURL')?.invalid &&
+                companyForm.get('googleMapsURL')?.touched
+              ">
+                Please select Google Maps URL</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">LinkedIn <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companylinkedin" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companylinkedin')?.invalid &&
+                companyForm.get('companylinkedin')?.touched
+              ">
+                Please select Company LinkedIn</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Instagram <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyinstagram" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyinstagram')?.invalid &&
+                companyForm.get('companyinstagram')?.touched
+              ">
+                Please select Company Instagram</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Facebook <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyfacebook" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyfacebook')?.invalid &&
+                companyForm.get('companyfacebook')?.touched
+              ">
+                Please select Company Facebook</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Youtube <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companyyoutube" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companyyoutube')?.invalid &&
+                companyForm.get('companyyoutube')?.touched
+              ">
+                Please select Company Youtube</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Twitter <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companytwitter" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companytwitter')?.invalid &&
+                companyForm.get('companytwitter')?.touched
+              ">
+                Please select Company Twitter</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Whatsapp <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="companywhatsapp" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('companywhatsapp')?.invalid &&
+                companyForm.get('companywhatsapp')?.touched
+              ">
+                Please select Company What's App</mat-error>
+            </div>
+            <div class="col-md-4">
+              <div class="input-block mb-3">
+                <label class="col-form-label">Pinterest <span class="text-danger"> *</span></label>
+                <input type="text" formControlName="pinterest" class="form-control" />
+              </div>
+              <mat-error *ngIf="
+                companyForm.get('pinterest')?.invalid &&
+                companyForm.get('pinterest')?.touched
+              ">
+                Please select Pinter set</mat-error>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-section my-3">
+          <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

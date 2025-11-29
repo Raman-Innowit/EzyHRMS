@@ -1,0 +1,524 @@
+<!-- Header -->
+<div class="header">
+  <!-- Logo -->
+  <div class="header-left">
+    <a
+      [routerLink]="
+        role === 'SUPER_ADMIN' ? routes.adminDashboard : routes.employee
+      "
+      class="logo"
+    >
+      <img src="assets/img/logos/logo.png" width="150" />
+    </a>
+    <a
+      [routerLink]="
+        role === 'SUPER_ADMIN' ? routes.adminDashboard : routes.employee
+      "
+      class="logo collapse-logo"
+    >
+      <img src="assets/img/logos/image.png" alt="Logo" />
+    </a>
+    <a
+      [routerLink]="
+        role === 'SUPER_ADMIN' ? routes.adminDashboard : routes.employee
+      "
+      class="logo2"
+    >
+      <img src="assets/img/logos/image.png" width="40" height="40" alt="" />
+    </a>
+  </div>
+  <!-- /Logo -->
+
+  <a id="toggle_btn">
+    <span class="bar-icon" [hidden]="!baricon" (click)="toggleSideBar()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </a>
+
+  <a
+    id="mobile_btn"
+    (click)="togglesMobileSideBar()"
+    (keydown.enter)="togglesMobileSideBar()"
+    tabindex="0"
+    class="mobile_btn"
+    ><i class="fa-solid fa-bars"></i
+  ></a>
+
+  @if(role !== 'SUPER_ADMIN'){
+  <div class="punch-timer d-flex align-items-center gap-4">
+    <h4 class="text-white">
+      Hi,
+      {{
+        (userData.employeeName
+          ? userData.employeeName
+          : userData.firstName + " " + userData.lastName
+        ) | titlecase
+      }}
+    </h4>
+    <!-- <div class="d-flex gap-4">
+      <ng-container *ngIf="!isClockedIn">
+        <div class="d-flex gap-2">
+          <button class="btn breakBtn" (click)="IsCheckIn('CheckIn')">
+            <i class="fa-solid fa-arrow-right-to-bracket mt-1 me-2"></i>Punch In
+          </button>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="isClockedIn">
+        <div class="d-flex gap-2">
+          <i class="iconStyle fa-solid fa-arrow-right-to-bracket mt-1"></i>
+          <div>
+            <span class="text-white">In Time</span>
+            <p class="timeText">{{ startTime | date : "hh:mm a" }}</p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <i class="iconStyle fa-solid fa-stopwatch mt-1"></i>
+          <div>
+            <span class="text-white">Duration</span>
+            <p class="timeText">
+              @if(hours > 0){ {{ hours }} Hrs {{ minutes }} Min } @else {
+
+              {{ minutes }} Min {{ seconds }} Sec }
+            </p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn breakBtn" (click)="IsCheckIn('CheckOut')">
+            <i class="fa-solid fa-arrow-right-to-bracket punchOut mt-1 me-1"></i
+            >Punch Out
+          </button>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="isBreakStart">
+        <div class="d-flex gap-2">
+          <i class="iconStyle fa-solid fa-stopwatch mt-1"></i>
+          <div>
+            <span class="text-white">Break Timer</span>
+            <p class="text-white">
+              @if(breakHours > 0){ {{ breakHours }} Hrs {{ breakMinutes }} Min }
+              @else {
+
+              {{ breakMinutes }} Min {{ breakSeconds }} Sec }
+            </p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn breakBtn" (click)="stopBreak()">
+            <i class="fa-solid fa-face-smile mt-1 me-2"></i>Stop Break
+          </button>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="!isBreakStart">
+        <div class="d-flex gap-2">
+          <button
+            class="btn breakBtn"
+            [disabled]="!isClockedIn"
+            (click)="startBreak()"
+          >
+            <i class="fa-solid fa-face-smile mt-1 me-2"></i>Take a Break
+          </button>
+        </div>
+      </ng-container>
+    </div> -->
+  </div>
+  }
+
+  <!-- Header Menu -->
+  <ul class="nav user-menu">
+    <!-- Notifications -->
+    <li class="nav-item dropdown">
+      <a class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-bell me-1"></i>
+        <span class="badge rounded-pill">3</span>
+      </a>
+      <div class="dropdown-menu notifications">
+        <div class="topnav-dropdown-header">
+          <span class="notification-title">Notifications</span>
+          <a class="clear-noti"> Clear All </a>
+        </div>
+        <div class="noti-content">
+          <ul class="notification-list">
+            <li class="notification-message">
+              <a [routerLink]="routes.activities">
+                <div class="chat-block d-flex">
+                  <span class="avatar flex-shrink-0">
+                    <img alt="" src="assets/img/profiles/avatar-2.jpg" />
+                  </span>
+                  <div class="media-body flex-grow-1">
+                    <p class="noti-details">
+                      <span class="noti-title">John Doe</span> added new task
+                      <span class="noti-title"
+                        >Patient appointment booking</span
+                      >
+                    </p>
+                    <p class="noti-time">
+                      <span class="notification-time">4 mins ago</span>
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.activities">
+                <div class="chat-block d-flex">
+                  <span class="avatar flex-shrink-0">
+                    <img alt="" src="assets/img/profiles/avatar-3.jpg" />
+                  </span>
+                  <div class="media-body flex-grow-1">
+                    <p class="noti-details">
+                      <span class="noti-title">Tarah Shropshire</span> changed
+                      the task name
+                      <span class="noti-title"
+                        >Appointment booking with payment gateway</span
+                      >
+                    </p>
+                    <p class="noti-time">
+                      <span class="notification-time">6 mins ago</span>
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.activities">
+                <div class="chat-block d-flex">
+                  <span class="avatar flex-shrink-0">
+                    <img alt="" src="assets/img/profiles/avatar-6.jpg" />
+                  </span>
+                  <div class="media-body flex-grow-1">
+                    <p class="noti-details">
+                      <span class="noti-title">Misty Tison</span> added
+                      <span class="noti-title">Domenic Houston</span> and
+                      <span class="noti-title">Claire Mapes</span> to project
+                      <span class="noti-title">Doctor available module</span>
+                    </p>
+                    <p class="noti-time">
+                      <span class="notification-time">8 mins ago</span>
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.activities">
+                <div class="chat-block d-flex">
+                  <span class="avatar flex-shrink-0">
+                    <img alt="" src="assets/img/profiles/avatar-17.jpg" />
+                  </span>
+                  <div class="media-body flex-grow-1">
+                    <p class="noti-details">
+                      <span class="noti-title">Rolland Webber</span> completed
+                      task
+                      <span class="noti-title"
+                        >Patient and Doctor video conferencing</span
+                      >
+                    </p>
+                    <p class="noti-time">
+                      <span class="notification-time">12 mins ago</span>
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.activities">
+                <div class="chat-block d-flex">
+                  <span class="avatar flex-shrink-0">
+                    <img alt="" src="assets/img/profiles/avatar-13.jpg" />
+                  </span>
+                  <div class="media-body flex-grow-1">
+                    <p class="noti-details">
+                      <span class="noti-title">Bernardo Galaviz</span> added new
+                      task <span class="noti-title">Private chat module</span>
+                    </p>
+                    <p class="noti-time">
+                      <span class="notification-time">2 days ago</span>
+                    </p>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="topnav-dropdown-footer">
+          <a [routerLink]="routes.activities">View all Notifications</a>
+        </div>
+      </div>
+    </li>
+    <!-- /Notifications -->
+
+    <!-- Message Notifications -->
+    <li class="nav-item dropdown">
+      <a class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-comment me-1"></i>
+        <span class="badge rounded-pill">8</span>
+      </a>
+      <div class="dropdown-menu notifications">
+        <div class="topnav-dropdown-header">
+          <span class="notification-title">Messages</span>
+          <a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+        </div>
+        <div class="noti-content">
+          <ul class="notification-list">
+            <li class="notification-message">
+              <a [routerLink]="routes.chat">
+                <div class="list-item">
+                  <div class="list-left">
+                    <span class="avatar">
+                      <img alt="" src="assets/img/profiles/avatar-9.jpg" />
+                    </span>
+                  </div>
+                  <div class="list-body">
+                    <span class="message-author">Richard Miles </span>
+                    <span class="message-time">12:28 AM</span>
+                    <div class="clearfix"></div>
+                    <span class="message-content"
+                      >Lorem ipsum dolor sit amet, consectetur adipiscing</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.chat">
+                <div class="list-item">
+                  <div class="list-left">
+                    <span class="avatar">
+                      <img alt="" src="assets/img/profiles/avatar-2.jpg" />
+                    </span>
+                  </div>
+                  <div class="list-body">
+                    <span class="message-author">John Doe</span>
+                    <span class="message-time">6 Mar</span>
+                    <div class="clearfix"></div>
+                    <span class="message-content"
+                      >Lorem ipsum dolor sit amet, consectetur adipiscing</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.chat">
+                <div class="list-item">
+                  <div class="list-left">
+                    <span class="avatar">
+                      <img alt="" src="assets/img/profiles/avatar-3.jpg" />
+                    </span>
+                  </div>
+                  <div class="list-body">
+                    <span class="message-author"> Tarah Shropshire </span>
+                    <span class="message-time">5 Mar</span>
+                    <div class="clearfix"></div>
+                    <span class="message-content"
+                      >Lorem ipsum dolor sit amet, consectetur adipiscing</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.chat">
+                <div class="list-item">
+                  <div class="list-left">
+                    <span class="avatar">
+                      <img alt="" src="assets/img/profiles/avatar-5.jpg" />
+                    </span>
+                  </div>
+                  <div class="list-body">
+                    <span class="message-author">Mike Litorus</span>
+                    <span class="message-time">3 Mar</span>
+                    <div class="clearfix"></div>
+                    <span class="message-content"
+                      >Lorem ipsum dolor sit amet, consectetur adipiscing</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li class="notification-message">
+              <a [routerLink]="routes.chat">
+                <div class="list-item">
+                  <div class="list-left">
+                    <span class="avatar">
+                      <img alt="" src="assets/img/profiles/avatar-8.jpg" />
+                    </span>
+                  </div>
+                  <div class="list-body">
+                    <span class="message-author"> Catherine Manseau </span>
+                    <span class="message-time">27 Feb</span>
+                    <div class="clearfix"></div>
+                    <span class="message-content"
+                      >Lorem ipsum dolor sit amet, consectetur adipiscing</span
+                    >
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="topnav-dropdown-footer">
+          <a [routerLink]="routes.chat">View all Messages</a>
+        </div>
+      </div>
+    </li>
+    <!-- /Message Notifications -->
+
+    <li class="nav-item dropdown has-arrow main-drop">
+      <a class="dropdown-toggle nav-link" data-bs-toggle="dropdown">
+        <span class="user-img me-2"
+          ><img src="assets/img/avatar/avatar-27.jpg" alt="" />
+          <span class="status online"></span
+        ></span>
+        <span>{{ transformToTitleCase(userData.userType) | titlecase }}</span>
+      </a>
+      <div class="dropdown-menu">
+        @if(userData.userType !== 'CANDIDATE'){
+        <a
+          class="dropdown-item"
+          [routerLink]="[routes.employeeProfile, employeeId]"
+          >My Profile</a
+        >
+        }
+        <!-- Change Password Trigger -->
+        <a class="dropdown-item" (click)="openChangePasswordModal()"
+          >Change Password</a
+        >
+
+        <!-- Change Password Modal -->
+
+        <!-- @if(role === 'SUPER_ADMIN'){
+        <a class="dropdown-item" [routerLink]="'/settings/company-settings'"
+          >Settings</a
+        >
+        } -->
+        <a class="dropdown-item" (click)="logout()">Logout</a>
+      </div>
+    </li>
+  </ul>
+  <!-- /Header Menu -->
+
+  <!-- Mobile Menu -->
+  <div class="dropdown mobile-user-menu">
+    <a
+      class="nav-link dropdown-toggle"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+      ><i class="fa-solid fa-ellipsis-vertical"></i
+    ></a>
+    <div class="dropdown-menu dropdown-menu-right">
+      <a class="dropdown-item" [routerLink]="routes.employeeProfile"
+        >My Profile</a
+      >
+      <a class="dropdown-item" [routerLink]="'/settings/company-settings'"
+        >Settings</a
+      >
+      <a [routerLink]="routes.login" class="dropdown-item">Logout</a>
+    </div>
+  </div>
+  <!-- /Mobile Menu -->
+</div>
+<!-- /Header -->
+<div
+  class="modal"
+  tabindex="-1"
+  [ngClass]="{ show: isChangePasswordModalOpen }"
+  style="display: block"
+  *ngIf="isChangePasswordModalOpen"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 *ngIf="!this.userData?.isStaticPassword" class="modal-title">
+          Change Password
+        </h5>
+        <h5 *ngIf="this.userData?.isStaticPassword" class="modal-title">
+          Please Change Your Password for security
+        </h5>
+        <button
+          *ngIf="!this.userData?.isStaticPassword"
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          (click)="closeChangePasswordModal()"
+        >
+          x
+        </button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePassword()">
+          <div class="mb-3">
+            <label for="newPassword" class="form-label">New Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="newPassword"
+              formControlName="newPassword"
+              [ngClass]="{
+                'is-invalid':
+                  changePasswordForm.get('newPassword')?.invalid &&
+                  changePasswordForm.get('newPassword')?.touched
+              }"
+            />
+            <div
+              *ngIf="
+                changePasswordForm.get('newPassword')?.hasError('required') &&
+                changePasswordForm.get('newPassword')?.touched
+              "
+              class="invalid-feedback"
+            >
+              New password is required.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label"
+              >Confirm Password</label
+            >
+            <input
+              type="password"
+              class="form-control"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              [ngClass]="{
+                'is-invalid':
+                  changePasswordForm.get('confirmPassword')?.invalid &&
+                  changePasswordForm.get('confirmPassword')?.touched
+              }"
+            />
+            <div
+              *ngIf="
+                changePasswordForm
+                  .get('confirmPassword')
+                  ?.hasError('required') &&
+                changePasswordForm.get('confirmPassword')?.touched
+              "
+              class="invalid-feedback"
+            >
+              Confirm password is required.
+            </div>
+            <div
+              *ngIf="
+                changePasswordForm
+                  .get('confirmPassword')
+                  ?.hasError('passwordMismatch') &&
+                changePasswordForm.get('confirmPassword')?.touched
+              "
+              class="invalid-feedback"
+            >
+              Passwords do not match.
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary btn-color account-btn"
+            [disabled]="changePasswordForm.invalid"
+          >
+            Change Password
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

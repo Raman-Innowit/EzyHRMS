@@ -1,0 +1,284 @@
+<div class="content container-fluid">
+    <div class="page-header">
+        <div class="row align-items-center">
+            <div class="col">
+                <h3 class="page-title">Country </h3>
+            </div>
+            <div class="col-md-auto col-sm-auto col-auto">
+                <button class="btn add-btn me-2" (click)="manageCountry({},'country')">
+                    <i class="fas fa-plus"></i>
+                    Add Country
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table mat-table [dataSource]="country" multiTemplateDataRows
+            class="table table-bordered table-hover grid-height">
+            <ng-container matColumnDef="subcategory">
+                <th mat-header-cell *matHeaderCellDef> </th>
+                <td mat-cell *matCellDef="let element">
+                    <mat-icon class="cursor-pointer" *ngIf="element != expandedElement" (click)="toggleRow(element)">
+                        chevron_right</mat-icon>
+                    <mat-icon class="cursor-pointer" *ngIf="element == expandedElement" (click)="toggleRow(element)">
+                        expand_more</mat-icon>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="action">
+                <th class="table-column-100" style="width:10%" mat-header-cell *matHeaderCellDef>Action </th>
+                <td class="table-column-100" style="width:10%"   *matCellDef="let element">
+                    <div class="dropdown dropdown-action">
+                        <a
+                          href="javascript:void(0);"
+                          class="action-icon dropdown-toggle"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          ><i class="material-icons">more_vert</i></a
+                        >
+                        <div class="dropdown-menu dropdown-menu-right">
+                          <a  (click)="manageCountry(element,'country')"
+                            class="dropdown-item">
+                            <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                          >
+                          <a (click)="deleteCategory(element)"
+                            class="dropdown-item"
+                            href="javascript:void(0);"
+                            data-bs-toggle="modal"
+                            data-bs-target="#delete_company"
+                            ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                          >
+                        </div>
+                      </div>
+                    <!-- <button (click)="manageCountry(element,'country')" class="btn btn-success btn-sm m-right-10" type="button">
+                        <i class="las la-pen"></i>
+                        Edit
+                    </button>
+                    <button (click)="deleteCategory(element)" class="btn btn-danger btn-sm deleteStyle" type="button">
+                        <i class="las la-trash"></i>
+                        Delete
+                    </button> -->
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> Name</th>
+                <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+            </ng-container>
+            <ng-container matColumnDef="description">
+                <th mat-header-cell *matHeaderCellDef> Status </th>
+                <td mat-cell *matCellDef="let element"> {{element.isEnabled?'Active':'InActive' }} </td>
+            </ng-container>
+            
+
+            <ng-container matColumnDef="expandedDetail">
+                <td mat-cell *matCellDef="let categoryObject" [attr.colspan]="columnsToDisplay.length">
+                    <ng-container *ngIf="categoryObject == expandedElement">
+                    <div class="example-element-detail"
+                        [@detailExpand]="categoryObject == expandedElement ? 'expanded' : 'collapsed'">
+                        <div class="inner-table mat-elevation-z8">
+                            <div class="row mb-3 align-items-center justify-content-between">
+                                <div class="col-md-auto col-sm-auto">
+                                    <div class="section-title">
+                                        <h2 class="subStyle">State</h2>
+                                    </div>
+                                </div>
+                                <div class="col-md-auto col-sm-auto">
+                                    <h4 class="widget-title">
+                                        <button class="btn add-btn me-2"
+                                            (click)="addState(categoryObject,'state')">
+                                            <i class="las la-plus"></i>
+                                            Add State
+                                        </button>
+                                    </h4>
+                                </div>
+                            </div>
+                            <table mat-table [dataSource]="state" multiTemplateDataRows class="table">
+                                <ng-container matColumnDef="subcat">
+                                    <th mat-header-cell *matHeaderCellDef> </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <mat-icon class="cursor-pointer" *ngIf="element != expandedElementInner"
+                                            (click)="toggleInnerRow(element)">
+                                            chevron_right</mat-icon>
+                                        <mat-icon class="cursor-pointer" *ngIf="element == expandedElementInner"
+                                            (click)="toggleInnerRow(element)">
+                                            expand_more</mat-icon>
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="nIndex">
+                                    <th mat-header-cell *matHeaderCellDef> NIndex </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.nIndex}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="action">
+                                    <th style="width:10%" mat-header-cell *matHeaderCellDef>Action
+                                    </th>
+                                    <td style="width:10%"   *matCellDef="let element">
+                                        <div class="dropdown dropdown-action">
+                                            <a
+                                              href="javascript:void(0);"
+                                              class="action-icon dropdown-toggle"
+                                              data-bs-toggle="dropdown"
+                                              aria-expanded="false"
+                                              ><i class="material-icons">more_vert</i></a
+                                            >
+                                            <div class="dropdown-menu dropdown-menu-right">
+                                              <a  (click)="addState(element,'state')"
+                                                class="dropdown-item">
+                                                <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                                              >
+                                              <a (click)="deleteCategory(element)"
+                                                class="dropdown-item"
+                                                href="javascript:void(0);"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#delete_company"
+                                                ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                                              >
+                                            </div>
+                                          </div>
+                                        <!-- <button (click)="addState(element,'state')"
+                                            class="btn btn-success btn-sm m-right-10" type="button">
+                                            <i class="las la-pen"></i>
+                                            Edit
+                                        </button>
+                                        <button (click)="deleteCategory(element)"
+                                            class="btn btn-danger btn-sm deleteStyle" type="button">
+                                            <i class="las la-trash"></i>
+                                            Delete
+                                        </button> -->
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="name">
+                                    <th mat-header-cell *matHeaderCellDef> Name</th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="description">
+                                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.isEnabled?'Active':'InActive' }}
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="expandedDetail2">
+                                    <td mat-cell *matCellDef="let categoryObject2"
+                                        [attr.colspan]="stateColumnToDisplay.length">
+                                        <div class="example-element-detail"
+                                            [@detailExpand]="categoryObject2 == expandedElementInner ? 'expanded' : 'collapsed'">
+                                            <div class="inner-table mat-elevation-z8">
+                                                <div class="row mb-3 align-items-center justify-content-between">
+                                                    <div class="col-md-auto col-sm-auto">
+                                                        <div class="section-title">
+                                                            <h2 class="subStyle">City</h2>
+                                                            <!-- <h2 class="subStyle"> subCAt</h2> -->
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-auto col-sm-auto">
+                                                        <h4 class="widget-title">
+                                                            <button class="btn add-btn me-2"
+                                                                (click)="addState(categoryObject2,'city')">
+                                                                <i class="las la-plus"></i>
+                                                                Add City
+                                                            </button>
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                                <table mat-table [dataSource]="city" multiTemplateDataRows
+                                                    class="table">
+                                                    <ng-container matColumnDef="action">
+                                                        <th class="table-column-50" mat-header-cell *matHeaderCellDef>
+                                                            Action
+                                                        </th>
+                                                        <td class="table-column-50"   *matCellDef="let element">
+                                                            <div class="dropdown dropdown-action">
+                                                                <a
+                                                                  href="javascript:void(0);"
+                                                                  class="action-icon dropdown-toggle"
+                                                                  data-bs-toggle="dropdown"
+                                                                  aria-expanded="false"
+                                                                  ><i class="material-icons">more_vert</i></a
+                                                                >
+                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                  <a  (click)="addState(categoryObject2,'city')"
+                                                                    class="dropdown-item">
+                                                                    <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                                                                  >
+                                                                  <a (click)="deleteCategory(element)"
+                                                                    class="dropdown-item"
+                                                                    href="javascript:void(0);"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#delete_company"
+                                                                    ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                                                                  >
+                                                                </div>
+                                                              </div>
+                                                            <!-- <button (click)="addState(categoryObject2,'city')"
+                                                                class="btn btn-success btn-sm m-right-10" type="button">
+                                                                <i class="las la-pen"></i>
+                                                                Edit
+                                                            </button>
+                                                            <button (click)="deleteCategory(element)"
+                                                                class="btn btn-danger btn-sm deleteStyle" type="button">
+                                                                <i class="las la-trash"></i>
+                                                                Delete
+                                                            </button> -->
+                                                        </td>
+                                                    </ng-container>
+                                                    <ng-container matColumnDef="nIndex">
+                                                        <th mat-header-cell *matHeaderCellDef>NIndex </th>
+                                                        <td mat-cell *matCellDef="let element"> {{element.nIndex}} </td>
+                                                    </ng-container>
+                                                    <ng-container matColumnDef="name">
+                                                        <th class="table-column-200" mat-header-cell *matHeaderCellDef>
+                                                            Name</th>
+                                                        <td class="table-column-200" mat-cell *matCellDef="let element">
+                                                            {{element.name}} </td>
+                                                    </ng-container>
+                                                    <ng-container matColumnDef="description">
+                                                        <th class="table-column-200" mat-header-cell *matHeaderCellDef>
+                                                            Status </th>
+                                                        <td class="table-column-200" mat-cell *matCellDef="let element">
+                                                            {{element.isEnabled?'Active':'InActive' }} </td>
+                                                    </ng-container>
+
+                                                    <tr mat-header-row
+                                                        *matHeaderRowDef="cityColumnToDisplayInner;sticky: true">
+                                                    </tr>
+                                                    <tr mat-row
+                                                        *matRowDef="let row; columns: cityColumnToDisplayInner;">
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <tr mat-header-row *matHeaderRowDef="stateColumnToDisplay;sticky: true"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: stateColumnToDisplay;"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: ['expandedDetail2']"  
+                                       class="example-detail-row"></tr>
+                                </ng-container>
+                            </table>
+                        </div>
+                    </div>
+                    </ng-container>
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="footer">
+                <td mat-footer-cell [attr.colspan]="columnsToDisplay.length" *matFooterCellDef>
+                    <mat-paginator [length]="totalCount" [pageSize]="pageSize"
+                        [pageSizeOptions]="[10, 20, 30]">
+                    </mat-paginator>
+                </td>
+            </ng-container>
+            <tr *matNoDataRow>
+                <td colspan="9">
+                    <span class="p-4 mt-4">
+                        <b> No Data Found</b>
+                    </span>
+                </td>
+            </tr>
+         
+            <tr mat-header-row *matHeaderRowDef="columnsToDisplay;sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+            <tr mat-footer-row *matFooterRowDef="displayColumns;sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+        </table>
+    </div>
+    
+</div>
+<!-- [ngClass]="expandedElementInner? 'd-content':'d-none'"
+[ngClass]="expandedDetail? 'd-content':'d-none'" -->

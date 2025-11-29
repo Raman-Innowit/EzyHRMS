@@ -1,0 +1,167 @@
+<div class="m-3">
+    <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between">
+            <h5 class="modal-title">Notifications</h5>
+            <button type="button" class="btn-close" (click)="dialogRef.close(false)">
+            </button>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="px-3">
+            <mat-tab-group mat-stretch-tabs="false" [(selectedIndex)]="tabIndex" mat-align-tabs="start">
+                <mat-tab label="Email">
+                    <form>
+                        <div class="row g-0">
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Select Template</label>
+                                    <mat-select class="user-assets select custom-mat-select" placeholder="Select template">
+                                        <mat-option value="1">1</mat-option>
+                                        <mat-option value="2">2</mat-option>
+                                        <mat-option value="3">3</mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">To</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">CC</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">BCC</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Subject</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Body</label>
+                                    <!-- <textarea class="form-control" rows="4"></textarea> formControlName="body" -->
+                                    <angular-editor  [config]="editorConfig"></angular-editor>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-group">
+                                  <label class="font-weight-bold">Attachments </label>
+                                  <div class="dropzone" appDragDrop (onFileDropped)="onFileDropped($event)">
+                                    <input type="file" #fileDropRef id="fileDropRef" multiple (change)="fileBrowseHandler($event.target)" />
+                                    <i class="text-danger fas fa-download fa-lg" aria-hidden="true"></i>
+                                    <h3>Drag And Drop file Here</h3>
+                                    <h3>OR</h3>
+                                    <label for="fileDropRef">Browse for file</label>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-md-12 mt-2">
+                                <ul class="list-group">
+                                  <li class="list-group-item d-flex justify-content-between align-items-center"
+                                    *ngFor="let file of files; let i = index">
+                                    <h4 class="name">
+                                      {{ file?.name }} -- {{ formatBytes(file?.size) }}
+                                    </h4>
+                                    <span class="badge badge-pill">
+                                      <button class="btn btn-danger" (click)="onDeleteFile(i)">
+                                        <i class="text-light fas fa-trash"></i>
+                                      </button>
+                                    </span>
+                                  </li>
+                                </ul>
+                              </div>
+                            <div class="col-12 mt-3">
+                                <button class="btn btn-success btn-md">Send Email</button>
+                            </div>
+                        </div>
+                    </form>
+                </mat-tab>
+                <mat-tab label="SMS">
+                    <form>
+                        <div class="row g-0">
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Select Template</label>
+                                    <mat-select class="user-assets select custom-mat-select" placeholder="Select template">
+                                        <mat-option value="1">1</mat-option>
+                                        <mat-option value="2">2</mat-option>
+                                        <mat-option value="3">3</mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Phone No</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Subject</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Body</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button class="btn btn-success btn-md">Send SMS</button>
+                            </div>
+                        </div>
+                    </form>
+                </mat-tab>
+                <mat-tab label="WhatsApp">
+                    <form>
+                        <div class="row g-0">
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Select Template</label>
+                                    <mat-select class="user-assets select custom-mat-select" placeholder="Select template">
+                                        <mat-option value="1">1</mat-option>
+                                        <mat-option value="2">2</mat-option>
+                                        <mat-option value="3">3</mat-option>
+                                    </mat-select>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Phone No</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Subject</label>
+                                    <input class="form-control" type="text" />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-block mb-3">
+                                    <label class="col-form-label">Body</label>
+                                    <!-- <textarea class="form-control" rows="4"></textarea>  formControlName="body"-->
+                                    <angular-editor  [config]="editorConfig"></angular-editor>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button class="btn btn-success btn-md">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,130 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title">{{data?.departmentId? 'Edit IMap/Pop':'Add IMap/Pop' }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+  
+    <!-- /Page Header -->
+  
+    <div class="card mb-0">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section">
+              <form [formGroup]="addEmailForm">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="input-block mb-3">
+                          <label class="col-form-label" for="">Host <span class="text-danger">*</span></label>
+                          <input class="form-control" type="text" [class.invalid]="
+                                addEmailForm.get('host')?.invalid &&
+                                addEmailForm.get('host')?.touched
+                              " formControlName="host" />
+                          @if (addEmailForm.get('host')?.invalid &&
+                          addEmailForm.get('host')?.touched) {
+                          <div>
+                            @if (addEmailForm.get('host')?.invalid &&
+                            addEmailForm.get('host')?.touched) {
+                            <small class="text-danger"> *Host Name is required</small>
+                            }
+      
+                          </div>
+                          }
+                        </div>
+                      </div>
+    
+                      <div class="col-12">
+                        <div class="input-block mb-3">
+                          <label class="col-form-label" for="">Port <span class="text-danger">*</span></label>
+                          <input class="form-control" type="text" [class.invalid]="
+                                addEmailForm.get('port')?.invalid &&
+                                addEmailForm.get('port')?.touched
+                              " formControlName="port" />
+                          @if (addEmailForm.get('port')?.invalid &&
+                          addEmailForm.get('port')?.touched) {
+                          <div>
+                            @if (addEmailForm.get('port')?.invalid &&
+                            addEmailForm.get('port')?.touched) {
+                            <small class="text-danger"> *Port is required</small>
+                            }
+      
+                          </div>
+                          }
+                        </div>
+                      </div>
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">User Name <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addEmailForm.get('userName')?.invalid &&
+                            addEmailForm.get('userName')?.touched
+                          " formControlName="userName" />
+                      @if (addEmailForm.get('userName')?.invalid &&
+                      addEmailForm.get('userName')?.touched) {
+                      <div>
+                        @if (addEmailForm.get('userName')?.invalid &&
+                        addEmailForm.get('userName')?.touched) {
+                        <small class="text-danger"> *Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+
+                  
+
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Password <span class="text-danger">*</span></label>
+                      <input class="form-control" type="password" [class.invalid]="
+                            addEmailForm.get('password')?.invalid &&
+                            addEmailForm.get('password')?.touched
+                          " formControlName="password" />
+                      @if (addEmailForm.get('password')?.invalid &&
+                      addEmailForm.get('password')?.touched) {
+                      <div>
+                        @if (addEmailForm.get('password')?.invalid &&
+                        addEmailForm.get('password')?.touched) {
+                        <small class="text-danger"> *Password is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="form-group col-md-6 status-switch">
+                    <mat-slide-toggle> 
+                      <span>
+                        Enable SSL 
+                      </span>
+                       
+                    </mat-slide-toggle>
+                  </div>
+                  <div class="form-group col-md-6 status-switch">
+                    <mat-slide-toggle>
+                      <span>
+                        Is Default 
+                      </span>
+                       
+                    </mat-slide-toggle>
+                  </div>
+
+
+  
+                </div>
+  
+                <div class="submit-section">
+                  <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                    Submit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

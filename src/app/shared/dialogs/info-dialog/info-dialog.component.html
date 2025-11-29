@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title | titlecase }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <div class="modal-content">
+    <div class="modal-body">
+      <div class="form-header">
+        <p>Your temporary password is</p>
+        <div class="passField">
+          {{ data.data.password }}
+          <i
+            class="ms-2 text-dark"
+            [class.fa-copy]="!copied"
+            [class.fa-circle-check]="copied"
+            class="fa-regular"
+            [cdkCopyToClipboard]="data.data.password"
+            (click)="handleCopy()"
+            [matTooltip]="copied ? 'Copied!' : 'Copy'"
+          ></i>
+        </div>
+        <div>Are you want to login ?</div>
+      </div>
+      <div class="modal-btn delete-action">
+        <div class="row">
+          <div class="col-12 text-center">
+            <a class="btn-submit" (click)="delete()">
+              {{ data.submitBtn | titlecase }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title">{{data?.parentId?('Add Sub Status'):(data?.id?'Edit status':'Add status') }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+  
+    <!-- /Page Header -->
+  
+    <div class="card mb-0">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section">
+              <form [formGroup]="addStatusForm">
+                <div class="row">
+                  <div class="col-12" *ngIf="!data?.parentId">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Module Name <span class="text-danger">*</span></label>
+                      <mat-select formControlName="subLookupId" class="select custom-mat-select floating-mat-select"
+                      placeholder="Select Module">
+                        <mat-option [value]="data?.subLookUpId" *ngFor="let data of subLookupList">{{data?.lookUpName}}</mat-option>
+                      </mat-select>
+                      @if (addStatusForm.get('subLookupId')?.invalid &&
+                      addStatusForm.get('subLookupId')?.touched) {
+                      <div>
+                        <small class="text-danger">Please select module</small>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Status Name <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addStatusForm.get('statusName')?.invalid &&
+                            addStatusForm.get('statusName')?.touched
+                          " formControlName="statusName" />
+                      @if (addStatusForm.get('statusName')?.invalid &&
+                      addStatusForm.get('statusName')?.touched) {
+                      <div>
+                        @if (addStatusForm.get('statusName')?.invalid &&
+                        addStatusForm.get('statusName')?.touched) {
+                        <small class="text-danger"> *Status is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+  
+                  <div class="mb-3">
+                    <div class="form-group">
+                      <p>
+                        <span class="mx-2">In-Active</span><mat-slide-toggle color="primary" formControlName="isActive">
+                        </mat-slide-toggle>
+                        <span>Active</span>
+                      </p>
+                    </div>
+                  </div>
+  
+                </div>
+  
+                <div class="submit-section">
+                  <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                    <i class="fas" [class.fa-edit]="data?.subLookupId" [class.fa-plus]="!data?.subLookupId"></i>
+                    {{ data?.subLookupId ? 'Update' : 'Submit' }}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,537 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    @if(projectData){
+    <h1 mat-dialog-title class="modal-header">
+      {{ data.title + " | " + projectData.projectCode }}
+    </h1>
+    }@else {
+    <h1 mat-dialog-title class="modal-header">
+      {{ data.title }}
+    </h1>
+    }
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="projectForm">
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Project Name</label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['projectName'].invalid) ||
+                (c['projectName'].invalid &&
+                  (c['projectName'].dirty || c['projectName'].touched))
+            }"
+            type="text"
+            placeholder="Enter project name"
+            formControlName="projectName"
+          />
+          @if((isSubmitted && c['projectName'].invalid) ||
+          (c['projectName'].invalid && (c['projectName'].dirty ||
+          c['projectName'].touched))){
+          <div class="text-danger">
+            @if(c['projectName'].hasError('required')){
+            <small>*Project Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Client</label>
+          <mat-select
+            *ngIf="!data?.clientId"
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['client'].invalid) ||
+                (c['client'].invalid &&
+                  (c['client'].dirty || c['client'].touched))
+            }"
+            placeholder="Select Client"
+            formControlName="client"
+          >
+            @for(client of clients; track client){
+            <mat-option [value]="client.clientId">{{
+              client.clientName
+                ? (client.clientName | titlecase | mask : "*" : 5)
+                : ""
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['client'].invalid) || (c['client'].invalid &&
+          (c['client'].dirty || c['client'].touched))){
+          <div class="text-danger">
+            @if(c['client'].hasError('required')){
+            <small>*Client is required.</small>
+            }
+          </div>
+          }
+          <input
+            *ngIf="data?.clientId"
+            class="form-control"
+            [readonly]="true"
+            type="text"
+            placeholder="Enter project name"
+            [value]="data?.clientName"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3 date-input1">
+          <label class="col-form-label" for="">Start Date</label>
+          <div class="cal-icon">
+            <input
+              class="form-control datetimepicker"
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['startDate'].invalid) ||
+                  (c['startDate'].invalid &&
+                    (c['startDate'].dirty || c['startDate'].touched))
+              }"
+              bsDatepicker
+              container=".date-input1"
+              type="text"
+              formControlName="startDate"
+              placeholder="Select start date"
+            />
+            @if((isSubmitted && c['startDate'].invalid) ||
+            (c['startDate'].invalid && (c['startDate'].dirty ||
+            c['startDate'].touched))){
+            <div class="text-danger">
+              @if(c['startDate'].hasError('required')){
+              <small>*Start Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3 date-input2">
+          <label class="col-form-label" for="">Target Date</label>
+          <div class="cal-icon">
+            <input
+              class="form-control datetimepicker"
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['endDate'].invalid) ||
+                  (c['endDate'].invalid &&
+                    (c['endDate'].dirty || c['endDate'].touched))
+              }"
+              bsDatepicker
+              container=".date-input2"
+              type="text"
+              formControlName="endDate"
+              placeholder="Select end date"
+            />
+            @if((isSubmitted && c['endDate'].invalid) || (c['endDate'].invalid
+            && (c['endDate'].dirty || c['endDate'].touched))){
+            <div class="text-danger">
+              @if(c['endDate'].hasError('required')){
+              <small>*Target Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Project Value</label>
+          <input
+            placeholder="₹50"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['rate'].invalid) ||
+                (c['rate'].invalid && (c['rate'].dirty || c['rate'].touched))
+            }"
+            class="form-control"
+            NumberInput
+            type="text"
+            formControlName="rate"
+          />
+          @if((isSubmitted && c['rate'].invalid) || (c['rate'].invalid &&
+          (c['rate'].dirty || c['rate'].touched))){
+          <div class="text-danger">
+            @if(c['rate'].hasError('required')){
+            <small>*Project Value is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Priority <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            formControlName="priority"
+            class="custom-mat-select select"
+            placeholder="Select"
+          >
+            <mat-option
+              *ngFor="let data of projectPriority"
+              [value]="data?.subLookUpId"
+              >{{ data?.subLookUpName }}</mat-option
+            >
+          </mat-select>
+          @if((isSubmitted && c['priority'].invalid) || (c['priority'].invalid
+          && (c['priority'].dirty || c['priority'].touched))){
+          <div class="text-danger">
+            @if(c['priority'].hasError('required')){
+            <small>*Priority is required.</small>
+            }
+          </div>
+          }
+        </div>
+        <!-- <div class="input-block mb-3">
+          <label class="col-form-label" for="">Priority</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['priority'].invalid) ||
+                (c['priority'].invalid &&
+                  (c['priority'].dirty || c['priority'].touched))
+            }"
+            placeholder="Select Priority"
+            formControlName="priority"
+          >
+            <mat-option value="high">High</mat-option>
+            <mat-option value="medium">Medium</mat-option>
+            <mat-option value="low">Low</mat-option>
+          </mat-select>
+          @if((isSubmitted && c['priority'].invalid) || (c['priority'].invalid
+          && (c['priority'].dirty || c['priority'].touched))){
+          <div class="text-danger">
+            @if(c['priority'].hasError('required')){
+            <small>*Priority is required.</small>
+            }
+          </div>
+          }
+        </div> -->
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Product Owner</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['productOwner'].invalid) ||
+                (c['productOwner'].invalid &&
+                  (c['productOwner'].dirty || c['productOwner'].touched))
+            }"
+            placeholder="Select Product Owner"
+            formControlName="productOwner"
+            (selectionChange)="getAccount($event.value)"
+          >
+            @for(account of accounts; track account){
+
+            <mat-option [value]="account.accountId">{{
+              account.accountName | titlecase
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['productOwner'].invalid) ||
+          (c['productOwner'].invalid && (c['productOwner'].dirty ||
+          c['productOwner'].touched))){
+          <div class="text-danger">
+            @if(c['productOwner'].hasError('required')){
+            <small>*Product Owner is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Location</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['location'].invalid) ||
+                (c['location'].invalid &&
+                  (c['location'].dirty || c['location'].touched))
+            }"
+            placeholder="Select Location"
+            formControlName="location"
+            (selectionChange)="getLocation($event.value)"
+          >
+            @for(location of locations; track location){
+
+            <mat-option [value]="location.locationId">{{
+              location.locationName | titlecase
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['location'].invalid) || (c['location'].invalid
+          && (c['location'].dirty || c['location'].touched))){
+          <div class="text-danger">
+            @if(c['location'].hasError('required')){
+            <small>*Location is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Project Manager</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['projectManager'].invalid) ||
+                (c['projectManager'].invalid &&
+                  (c['projectManager'].dirty || c['projectManager'].touched))
+            }"
+            placeholder="Select Project Manager"
+            formControlName="projectManager"
+            (selectionChange)="getManagerName($event.value)"
+          >
+            @for(employee of employees; track employee){
+
+            <mat-option [value]="employee.employeeId">{{
+              employee.employeeName +
+                " | " +
+                employee?.employeeCode +
+                " | " +
+                employee?.designationName | titlecase
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['projectManager'].invalid) ||
+          (c['projectManager'].invalid && (c['projectManager'].dirty ||
+          c['projectManager'].touched))){
+          <div class="text-danger">
+            @if(c['projectManager'].hasError('required')){
+            <small>*Project Manager is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Scrum Master Name</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['scrumMaster'].invalid) ||
+                (c['scrumMaster'].invalid &&
+                  (c['scrumMaster'].dirty || c['scrumMaster'].touched))
+            }"
+            placeholder="Select Scrum Master"
+            formControlName="scrumMaster"
+            (selectionChange)="getMasterName($event.value)"
+          >
+            @for(employee of employees; track employee){
+
+            <mat-option [value]="employee.employeeId">{{
+              employee.employeeName +
+                " | " +
+                employee?.employeeCode +
+                " | " +
+                employee?.designationName | titlecase
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['scrumMaster'].invalid) ||
+          (c['scrumMaster'].invalid && (c['scrumMaster'].dirty ||
+          c['scrumMaster'].touched))){
+          <div class="text-danger">
+            @if(c['scrumMaster'].hasError('required')){
+            <small>*Scrum Master is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Team <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['team'].invalid) ||
+                (c['team'].invalid && (c['team'].dirty || c['team'].touched))
+            }"
+            placeholder="Select Team"
+            formControlName="team"
+            (selectionChange)="getTeamName($event.value)"
+          >
+            @for(item of teams; track item){
+            <mat-option [value]="item.accountTeamId">{{
+              item.accountTeamName
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['team'].invalid) || (c['team'].invalid &&
+          (c['team'].dirty || c['team'].touched))){
+          <div class="text-danger">
+            @if(c['team'].hasError('required')){
+            <small>*Team is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Team Members</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['teamMember'].invalid) ||
+                (c['teamMember'].invalid &&
+                  (c['teamMember'].dirty || c['teamMember'].touched))
+            }"
+            placeholder="Select Team Member"
+            formControlName="teamMember"
+            multiple
+          >
+            @for(member of teamMembers; track member){
+            <mat-option [value]="member.teamMemberId">{{
+              member.teamMemberName | titlecase
+            }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['teamMember'].invalid) ||
+          (c['teamMember'].invalid && (c['teamMember'].dirty ||
+          c['teamMember'].touched))){
+          <div class="text-danger">
+            @if(c['teamMember'].hasError('required')){
+            <small>*Team Member is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Status</label>
+          <mat-select
+            class="custom-mat-select"
+            placeholder="Select Status"
+            formControlName="status"
+            (selectionChange)="getSubStatus($event.value)"
+          >
+            <mat-option *ngFor="let item of status" [value]="item?.id">
+              {{ item.name }}
+            </mat-option>
+          </mat-select>
+          <!-- <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['status'].invalid) ||
+                (c['status'].invalid &&
+                  (c['status'].dirty || c['status'].touched))
+            }"
+            placeholder="Select Status"
+           
+          >
+            @for(item of status; track item){ @if(item.subLookUpName ===
+            'Project'){
+            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            } }
+          </mat-select> -->
+          @if((isSubmitted && c['status'].invalid) || (c['status'].invalid &&
+          (c['status'].dirty || c['status'].touched))){
+          <div class="text-danger">
+            @if(c['status'].hasError('required')){
+            <small>*Status is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label" for="">Sub Status</label>
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['subStatus'].invalid) ||
+                (c['subStatus'].invalid &&
+                  (c['subStatus'].dirty || c['subStatus'].touched))
+            }"
+            placeholder="Select Sub Status"
+            formControlName="subStatus"
+          >
+            @for(item of subStatus; track item){
+            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+          </mat-select>
+          @if((isSubmitted && c['subStatus'].invalid) || (c['subStatus'].invalid
+          && (c['subStatus'].dirty || c['subStatus'].touched))){
+          <div class="text-danger">
+            @if(c['subStatus'].hasError('required')){
+            <small>*Sub Status is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="input-block mb-3">
+      <label class="col-form-label" for="">Description</label>
+      <textarea
+        rows="4"
+        class="form-control summernote"
+        [ngClass]="{
+          hasError:
+            (isSubmitted && c['description'].invalid) ||
+            (c['description'].invalid &&
+              (c['description'].dirty || c['description'].touched))
+        }"
+        placeholder="Enter your message here"
+        formControlName="description"
+      ></textarea>
+      @if((isSubmitted && c['description'].invalid) || (c['description'].invalid
+      && (c['description'].dirty || c['description'].touched))){
+      <div class="text-danger">
+        @if(c['description'].hasError('required')){
+        <small>*Description is required.</small>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="submit-section text-end">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-5"
+        (click)="submit()"
+      >
+        {{ isEdit ? "Update" : "Submit" }}
+      </button>
+    </div>
+  </form>
+</div>

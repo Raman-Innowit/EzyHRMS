@@ -1,0 +1,324 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content>
+  @if(isEdit){
+  <form [formGroup]="infoForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Company Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['companyName'].invalid) ||
+                (c['companyName'].invalid &&
+                  (c['companyName'].dirty || c['companyName'].touched))
+            }"
+            type="text"
+            formControlName="companyName"
+            placeholder="Enter Company Name"
+          />
+          @if((isSubmitted && c['companyName'].invalid) ||
+          (c['companyName'].invalid && (c['companyName'].dirty ||
+          c['companyName'].touched))){
+          <div class="text-danger">
+            @if(c['companyName'].hasError('required')){
+            <small>*Company Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Designation Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['designationName'].invalid) ||
+                (c['designationName'].invalid &&
+                  (c['designationName'].dirty || c['designationName'].touched))
+            }"
+            type="text"
+            formControlName="designationName"
+            placeholder="Enter Designation Name"
+          />
+          @if((isSubmitted && c['designationName'].invalid) ||
+          (c['designationName'].invalid && (c['designationName'].dirty ||
+          c['designationName'].touched))){
+          <div class="text-danger">
+            @if(c['designationName'].hasError('required')){
+            <small>*Designation Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Skills<span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['skills'].invalid) ||
+                (c['skills'].invalid &&
+                  (c['skills'].dirty || c['skills'].touched))
+            }"
+            type="text"
+            formControlName="skills"
+            placeholder="Enter skills"
+          />
+          @if((isSubmitted && c['skills'].invalid) ||
+          (c['skills'].invalid && (c['skills'].dirty ||
+          c['skills'].touched))){
+          <div class="text-danger">
+            @if(c['skills'].hasError('required')){
+            <small>*skill is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3 date-input1">
+          <label class="col-form-label">
+            Start Date <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['startDate'].invalid) ||
+                (c['startDate'].invalid &&
+                  (c['startDate'].dirty || c['startDate'].touched))
+            }"
+            [max]="todayDate"
+            [matDatepicker]="picker3"
+            (click)="picker3.open()"
+            container=".date-input1"
+            type="text"
+            formControlName="startDate"
+            placeholder="Pick Start Date"
+            readonly
+          />
+          <mat-datepicker #picker3></mat-datepicker>
+          @if((isSubmitted && c['startDate'].invalid) || (c['startDate'].invalid
+          && (c['startDate'].dirty || c['startDate'].touched))){
+          <div class="text-danger">
+            @if(c['startDate'].hasError('required')){
+            <small>*Start Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3 date-input2">
+          <label class="col-form-label">
+            End Date <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['endDate'].invalid) ||
+                (c['endDate'].invalid &&
+                  (c['endDate'].dirty || c['endDate'].touched))
+            }"
+            [max]="todayDate"
+            [matDatepicker]="picker4"
+            (click)="picker4.open()"
+            container=".date-input2"
+            type="text"
+            formControlName="endDate"
+            placeholder="Pick End Date"
+            readonly
+          /> 
+          <mat-datepicker #picker4></mat-datepicker>
+          @if((isSubmitted && c['endDate'].invalid) || (c['endDate'].invalid &&
+          (c['endDate'].dirty || c['endDate'].touched))){
+          <div class="text-danger">
+            @if(c['endDate'].hasError('required')){
+            <small>*End Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="modal-btn delete-action mt-3">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a class="btn-submit" (click)="submit(1)">
+            {{ data.submitBtn }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+  } @else {
+  <form [formGroup]="experienceInfoForm" class="p-3">
+    <div formArrayName="experiences">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>Designation Name</th>
+            <th>Skills</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let data of experienceArray.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <td>
+              <input
+                class="form-control"
+                [ngClass]="{
+                  hasError:
+                    (isSubmitted &&
+                      getExperienceControl(i)['companyName'].invalid) ||
+                    (getExperienceControl(i)['companyName'].invalid &&
+                      (getExperienceControl(i)['companyName'].dirty ||
+                        getExperienceControl(i)['companyName'].touched))
+                }"
+                type="text"
+                formControlName="companyName"
+                placeholder="Enter Company Name"
+              />
+            </td>
+            <td>
+              <input
+                class="form-control"
+                [ngClass]="{
+                  hasError:
+                    (isSubmitted &&
+                      getExperienceControl(i)['designationName'].invalid) ||
+                    (getExperienceControl(i)['designationName'].invalid &&
+                      (getExperienceControl(i)['designationName'].dirty ||
+                        getExperienceControl(i)['designationName'].touched))
+                }"
+                type="text"
+                formControlName="designationName"
+                placeholder="Enter Designation Name"
+              />
+            </td>
+            <td>
+              <input
+                class="form-control"
+                [ngClass]="{
+                  hasError:
+                    (isSubmitted &&
+                      getExperienceControl(i)['skills'].invalid) ||
+                    (getExperienceControl(i)['skills'].invalid &&
+                      (getExperienceControl(i)['skills'].dirty ||
+                        getExperienceControl(i)['skills'].touched))
+                }"
+                type="text"
+                formControlName="skills"
+                placeholder="Enter skills"
+              />
+            </td>
+            <td>
+              <input
+                class="form-control datetimepicker"
+                [ngClass]="{
+                  hasError:
+                    (isSubmitted &&
+                      getExperienceControl(i)['startDate'].invalid) ||
+                    (getExperienceControl(i)['startDate'].invalid &&
+                      (getExperienceControl(i)['startDate'].dirty ||
+                        getExperienceControl(i)['startDate'].touched))
+                }"
+                [max]="todayDate"
+                [matDatepicker]="picker1"
+                (click)="picker1.open()"
+                type="text"
+                formControlName="startDate"
+                placeholder="Pick Start Date"
+                readonly
+              />
+              <mat-datepicker #picker1></mat-datepicker>
+            </td>
+            <td>
+              <input
+                class="form-control datetimepicker"
+                [ngClass]="{
+                  hasError:
+                    (isSubmitted &&
+                      getExperienceControl(i)['endDate'].invalid) ||
+                    (getExperienceControl(i)['endDate'].invalid &&
+                      (getExperienceControl(i)['endDate'].dirty ||
+                        getExperienceControl(i)['endDate'].touched))
+                }"
+                [max]="todayDate"
+                [matDatepicker]="picker2"
+                (click)="picker2.open()"
+                type="text"
+                formControlName="endDate"
+                placeholder="Pick End Date"
+                readonly
+              />
+              <mat-datepicker #picker2></mat-datepicker>
+            </td>
+            <td class="d-flex align-items-center justify-content-center mt-3">
+              <i
+                class="fa-solid fa-trash-can text-danger"
+                [ngClass]="{
+                  btnDisabled: experienceArray.controls.length<2
+                }"
+                (click)="removeExperience(i)"
+                [attr.disabled]="
+                  experienceArray.controls[i].invalid ? true : null
+                "
+              ></i>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <span class="d-block my-3">
+        <button
+          class="btn btn-sm"
+          type="button"
+          (click)="addExperienceArray()"
+          [ngClass]="{
+            btnDisabled: experienceArray.invalid
+          }"
+        >
+          <i class="fa-solid fa-circle-plus"></i> Add More
+        </button>
+      </span>
+    </div>
+
+    <div class="modal-btn delete-action">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a class="btn-submit" (click)="submit(0)">
+            {{ data.submitBtn }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+  }
+</div>

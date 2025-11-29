@@ -1,0 +1,278 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+
+<div mat-dialog-content>
+  <form [formGroup]="bankInfoForm">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Bank Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['bankName'].invalid) ||
+                (c['bankName'].invalid &&
+                  (c['bankName'].dirty || c['bankName'].touched))
+            }"
+            type="text"
+            formControlName="bankName"
+            placeholder="Enter Bank Name"
+          />
+          @if((isSubmitted && c['bankName'].invalid) || (c['bankName'].invalid
+          && (c['bankName'].dirty || c['bankName'].touched))){
+          <div class="text-danger">
+            @if(c['bankName'].hasError('required')){
+            <small>*Bank Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Bank Account Number <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['bankAccountNumber'].invalid) ||
+                (c['bankAccountNumber'].invalid &&
+                  (c['bankAccountNumber'].dirty ||
+                    c['bankAccountNumber'].touched))
+            }"
+            NumberInput
+            type="text"
+            formControlName="bankAccountNumber"
+            placeholder="Enter Bank Account Number"
+          />
+          @if((isSubmitted && c['bankAccountNumber'].invalid) ||
+          (c['bankAccountNumber'].invalid && (c['bankAccountNumber'].dirty ||
+          c['bankAccountNumber'].touched))){
+          <div class="text-danger">
+            @if(c['bankAccountNumber'].hasError('required')){
+            <small>*Bank Account Number is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            IFSC Code <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['ifscCode'].invalid) ||
+                (c['ifscCode'].invalid &&
+                  (c['ifscCode'].dirty || c['ifscCode'].touched))
+            }"
+            type="text"
+            formControlName="ifscCode"
+            placeholder="Enter IFSC Code"
+          />
+          @if((isSubmitted && c['ifscCode'].invalid) || (c['ifscCode'].invalid
+          && (c['ifscCode'].dirty || c['ifscCode'].touched))){
+          <div class="text-danger">
+            @if(c['ifscCode'].hasError('required')){
+            <small>*IFSC Code is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            UAN Number <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['uanNumber'].invalid) ||
+                (c['uanNumber'].invalid &&
+                  (c['uanNumber'].dirty || c['uanNumber'].touched))
+            }"
+            type="text"
+            NumberInput
+            formControlName="uanNumber"
+            placeholder="Enter UAN Number"
+          />
+          @if((isSubmitted && c['uanNumber'].invalid) || (c['uanNumber'].invalid
+          && (c['uanNumber'].dirty || c['uanNumber'].touched))){
+          <div class="text-danger">
+            @if(c['uanNumber'].hasError('required')){
+            <small>*UAN Number is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            PAN Number <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['panNumber'].invalid) ||
+                (c['panNumber'].invalid &&
+                  (c['panNumber'].dirty || c['panNumber'].touched))
+            }"
+            type="text"
+            formControlName="panNumber"
+            placeholder="Enter PAN Number"
+          />
+          @if((isSubmitted && c['panNumber'].invalid) || (c['panNumber'].invalid
+          && (c['panNumber'].dirty || c['panNumber'].touched))){
+          <div class="text-danger">
+            @if(c['panNumber'].hasError('required')){
+            <small>*PAN Number is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Aadhaar Card Number <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['adharCardNumber'].invalid) ||
+                (c['adharCardNumber'].invalid &&
+                  (c['adharCardNumber'].dirty || c['adharCardNumber'].touched))
+            }"
+            type="text"
+            NumberInput
+            formControlName="adharCardNumber"
+            placeholder="Enter Aadhaar Card Number"
+          />
+          @if((isSubmitted && c['adharCardNumber'].invalid) ||
+          (c['adharCardNumber'].invalid && (c['adharCardNumber'].dirty ||
+          c['adharCardNumber'].touched))){
+          <div class="text-danger">
+            @if(c['adharCardNumber'].hasError('required')){
+            <small>*Aadhaar Card Number is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-12">
+        <h1 mat-dialog-title class="modal-header p-0">Reimbursement Bank Detail</h1>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Bank Name 
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['reBankName'].invalid) ||
+                (c['reBankName'].invalid &&
+                  (c['reBankName'].dirty || c['reBankName'].touched))
+            }"
+            type="text"
+            formControlName="reBankName"
+            placeholder="Enter Bank Name"
+          />
+          @if((isSubmitted && c['reBankName'].invalid) || (c['reBankName'].invalid
+          && (c['reBankName'].dirty || c['reBankName'].touched))){
+          <div class="text-danger">
+            @if(c['reBankName'].hasError('required')){
+            <small>*Bank Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Bank Account Number
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['reBankAccountNumber'].invalid) ||
+                (c['reBankAccountNumber'].invalid &&
+                  (c['reBankAccountNumber'].dirty ||
+                    c['reBankAccountNumber'].touched))
+            }"
+            NumberInput
+            type="text"
+            formControlName="reBankAccountNumber"
+            placeholder="Enter Bank Account Number"
+          />
+          @if((isSubmitted && c['reBankAccountNumber'].invalid) ||
+          (c['reBankAccountNumber'].invalid && (c['reBankAccountNumber'].dirty ||
+          c['reBankAccountNumber'].touched))){
+          <div class="text-danger">
+            @if(c['reBankAccountNumber'].hasError('required')){
+            <small>*Bank Account Number is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            IFSC Code
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['reIfscCode'].invalid) ||
+                (c['reIfscCode'].invalid &&
+                  (c['reIfscCode'].dirty || c['reIfscCode'].touched))
+            }"
+            type="text"
+            formControlName="reIfscCode"
+            placeholder="Enter IFSC Code"
+          />
+          @if((isSubmitted && c['reIfscCode'].invalid) || (c['reIfscCode'].invalid
+          && (c['reIfscCode'].dirty || c['reIfscCode'].touched))){
+          <div class="text-danger">
+            @if(c['reIfscCode'].hasError('required')){
+            <small>*IFSC Code is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="modal-btn delete-action">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a class="btn-submit" (click)="submit()">
+            {{ data.submitBtn }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

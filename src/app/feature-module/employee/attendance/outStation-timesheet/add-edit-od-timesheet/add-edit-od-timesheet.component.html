@@ -1,0 +1,201 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="outStationForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >From Date <span class="text-danger">*</span></label
+          >
+          <div class="cal-icon">
+            <input
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['fromDate'].invalid) ||
+                  (c['fromDate'].invalid &&
+                    (c['fromDate'].dirty || c['fromDate'].touched))
+              }"
+              class="form-control floating datetimepicker"
+              bsDatepicker
+              [maxDate]="minDate"
+              type="text"
+              formControlName="fromDate"
+            />
+            @if((isSubmitted && c['fromDate'].invalid) || (c['fromDate'].invalid
+            && (c['fromDate'].dirty || c['fromDate'].touched))){
+            <div class="text-danger">
+              @if(c['fromDate'].hasError('required')){
+              <small>*From Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >To Date <span class="text-danger"> *</span></label
+          >
+          <div class="cal-icon">
+            <input
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['toDate'].invalid) ||
+                  (c['toDate'].invalid &&
+                    (c['toDate'].dirty || c['toDate'].touched))
+              }"
+              class="form-control floating datetimepicker"
+              bsDatepicker
+              [minDate]="c['fromDate'].value"
+              type="text"
+              formControlName="toDate"
+              placeholder="Select To Date"
+            />
+            @if((isSubmitted && c['toDate'].invalid) || (c['toDate'].invalid &&
+            (c['toDate'].dirty || c['toDate'].touched))){
+            <div class="text-danger">
+              @if(c['toDate'].hasError('required')){
+              <small>*To Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >From Location <span class="text-danger"> *</span></label
+          ><mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['fromLocation'].invalid) ||
+                (c['fromLocation'].invalid &&
+                  (c['fromLocation'].dirty || c['fromLocation'].touched))
+            }"
+            placeholder="Select From Location"
+            formControlName="fromLocation"
+            (selectionChange)="getLocationName($event.value)"
+          >
+            <mat-option
+              *ngFor="let location of LocationList"
+              [value]="location.locationId"
+            >
+              {{ location.locationName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['fromLocation'].invalid) ||
+          (c['fromLocation'].invalid && (c['fromLocation'].dirty ||
+          c['fromLocation'].touched))){
+          <div class="text-danger">
+            @if(c['fromLocation'].hasError('required')){
+            <small>*From Location is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >To Location <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['toLocation'].invalid) ||
+                (c['toLocation'].invalid &&
+                  (c['toLocation'].dirty || c['toLocation'].touched))
+            }"
+            class="form-control"
+            type="text"
+            formControlName="toLocation"
+            placeholder="Enter To Location"
+          />
+          @if((isSubmitted && c['toLocation'].invalid) ||
+          (c['toLocation'].invalid && (c['toLocation'].dirty ||
+          c['toLocation'].touched))){
+          <div class="text-danger">
+            @if(c['toLocation'].hasError('required')){
+            <small>*To Location is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Advance (amount) <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['advance'].invalid) ||
+                (c['advance'].invalid &&
+                  (c['advance'].dirty || c['advance'].touched))
+            }"
+            class="form-control"
+            type="text"
+            formControlName="advance"
+            NumberInput
+            placeholder="Enter Advance"
+          />
+          @if((isSubmitted && c['advance'].invalid) || (c['advance'].invalid &&
+          (c['advance'].dirty || c['advance'].touched))){
+          <div class="text-danger">
+            @if(c['advance'].hasError('required')){
+            <small>*Advance is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-lg-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Remark <span class="text-danger">*</span></label
+          >
+          <textarea
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['remark'].invalid) ||
+                (c['remark'].invalid &&
+                  (c['remark'].dirty || c['remark'].touched))
+            }"
+            rows="3"
+            formControlName="remark"
+            placeholder="Type here..."
+          ></textarea>
+          @if((isSubmitted && c['remark'].invalid) || (c['remark'].invalid &&
+          (c['remark'].dirty || c['remark'].touched))){
+          <div class="text-danger">
+            @if(c['remark'].hasError('required')){
+            <small>*Remark is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="submit-section text-end">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-3"
+        type="button"
+        (click)="submit()"
+      >
+        {{ outStationId ? "Update" : "Submit" }}
+      </button>
+    </div>
+  </form>
+</div>

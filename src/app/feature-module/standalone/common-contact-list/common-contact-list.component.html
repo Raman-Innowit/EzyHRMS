@@ -1,0 +1,25 @@
+<div class="" *ngIf="clientContactsDetail && clientContactsDetail.length">
+    <div class="" *ngFor="let item of clientContactsDetail">
+        <div class="d-flex justify-content-end">
+            <a class="btn btn-icon btn-sm" (click)="openUpdateClientContact('Update',item)"><i
+                    class="fa-regular fa-pen-to-square me-2"></i></a>
+            <a class="btn btn-icon btn-sm" (click)="deleteContact(item)"><i
+                    class="fa-regular fa-trash-can me-2"></i></a>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6>Name</h6>
+            <span>{{item?.name}}</span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6>Phone</h6>
+            <span>{{item?.phone}}</span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6>Email</h6>
+            <span>{{item?.email}}</span>
+        </div>
+    </div>
+</div>
+<div class="text-center" *ngIf="!clientContactsDetail.length">
+    No contact found
+</div>

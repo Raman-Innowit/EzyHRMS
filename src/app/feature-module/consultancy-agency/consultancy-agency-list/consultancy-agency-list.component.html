@@ -1,0 +1,158 @@
+<div class="content container-fluid">
+
+    <!-- Page Header -->
+    <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+  <app-breadcrumbs
+  [heading]="'Consultant'"
+  [subHeading]="'Consultant'"
+  [currentPage]="'Consultant-List'"
+ >
+ </app-breadcrumbs>
+ 
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+     <div class="search-set">
+       <div class="search-input">
+         <div class="me-2 mb-2">
+           <label>
+             <input
+               [(ngModel)]="searchDataValue"
+               [ngModelOptions]="{ standalone: true }"
+               (ngModelChange)="searchData(searchDataValue)"
+               type="search"
+               class="form-control"
+               placeholder="Search..."
+             />
+           </label>
+         </div>
+       </div>
+     </div>
+     
+      
+      <div class="mb-2">
+              <a *hasClaim="'CONSULT_ADD'"
+          class="btn add-btn d-flex align-items-center"
+          (click)="openConsultantModal()"
+          ><i class="la la-plus-circle me-2"></i>Add Consultant</a
+        >
+      </div>
+      
+    </div>
+  </div>
+
+   
+  <!-- /Page Header -->
+
+  <!-- cards -->
+  <div class="section-field" *ngIf="consultantData">
+    <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+    </div>
+   
+
+  <div class="Section">
+    <div class="row">
+      <div class="table-responsive">
+        <table mat-table [dataSource]="listData" matSort multiTemplateDataRows matSortActive="name"
+          class="d-table table table-bordered table-hover">
+          <ng-container matColumnDef="action">
+            <th class="table-column-100" style="width: 10%" mat-header-cell *matHeaderCellDef>
+              Action
+            </th>
+            <td class="table-column-100" style="width: 10%" *matCellDef="let listData">
+              <div class="dropdown dropdown-action">
+                <a class="action-icon dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i
+                    class="material-icons">more_vert</i></a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a *hasClaim="'CONSULT_EDIT'" (click)="openConsultantModal(listData)" class="dropdown-item">
+                    <i class="fa-solid fa-pencil m-r-5"></i> Edit</a>
+                  <a *hasClaim="'CONSULT_DEL'" (click)="deleteConsultant(listData.venderId)" class="dropdown-item"><i
+                      class="fa-regular fa-trash-can m-r-5"></i> Delete</a>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="personName">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Consultancy Name
+            </th>
+            <td mat-cell *matCellDef="let listData"><span class="hyperLink"
+                [routerLink]="['/admin/consultant/detail',listData?.venderId]">{{listData.contactPersonName}}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Status
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.status || 'Active' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Contact Name
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.venderName }}</td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="email">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Email
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.email }}</td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="phone">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Phone
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.phone }}</td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="country">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              Country
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.countryName }}</td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="state">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              State
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.stateName }}</td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="city">
+            <th class="table-column-150" mat-header-cell mat-sort-header *matHeaderCellDef>
+              City
+            </th>
+            <td mat-cell *matCellDef="let listData">{{ listData.cityName }}</td>
+          </ng-container>
+          <ng-container matColumnDef="footer">
+            <td mat-footer-cell [attr.colspan]="columnsToDisplay.length" *matFooterCellDef>
+              <mat-paginator (page)="pageChange($event)" [length]="totalCount"
+              [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 30]">
+              </mat-paginator>
+            </td>
+          </ng-container>
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+          <tr mat-header-row *matHeaderRowDef="columnsToDisplay; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr mat-footer-row *matFooterRowDef="displayColumns; sticky: true"></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+ 

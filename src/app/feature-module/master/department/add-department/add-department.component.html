@@ -1,0 +1,76 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">
+      {{ data?.departmentId ? "Edit Department" : "Add Department" }}
+    </h3>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="dialogRef.close(false)"
+    ></button>
+  </div>
+
+  <!-- /Page Header -->
+
+  <div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section">
+            <form [formGroup]="addDepartmentForm">
+              <div class="row">
+                <div class="col-12">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label"
+                      >Department Name <span class="text-danger">*</span></label
+                    >
+                    <input
+                      class="form-control"
+                      type="text"
+                      [class.invalid]="
+                        addDepartmentForm.get('departmentName')?.invalid &&
+                        addDepartmentForm.get('departmentName')?.touched
+                      "
+                      formControlName="departmentName"
+                      placeholder="Enter Department Name"
+                    />
+                    @if (addDepartmentForm.get('departmentName')?.invalid &&
+                    addDepartmentForm.get('departmentName')?.touched) {
+                    <div>
+                      @if (addDepartmentForm.get('departmentName')?.invalid &&
+                      addDepartmentForm.get('departmentName')?.touched) {
+                      <small class="text-danger">
+                        *Department Name is required</small
+                      >
+                      }
+                    </div>
+                    }
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <div class="form-group">
+                    <p>
+                      <span class="mx-2">In-Active</span><mat-slide-toggle color="primary"
+                          formControlName="isActive">
+                      </mat-slide-toggle>
+                      <span>Active</span>
+                  </p>
+                  </div>
+                </div>
+              </div>
+              <div class="submit-section">
+                <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                <i class="fas" [class.fa-edit]="data?.departmentId" [class.fa-plus]="!data?.departmentId"></i>
+                {{ data?.departmentId ? 'Update' : 'Submit' }}
+              </button>
+              </div>
+               
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

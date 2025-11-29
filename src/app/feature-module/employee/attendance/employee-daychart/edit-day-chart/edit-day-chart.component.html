@@ -1,0 +1,100 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="dailyChartForm">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="input-block mb-3 date-input1">
+          <label class="col-form-label">
+            Date <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['date'].invalid) ||
+                (c['date'].invalid && (c['date'].dirty || c['date'].touched))
+            }"
+            readonly
+            [matDatepicker]="picker1"
+            (click)="picker1.open()"
+            container=".date-input1"
+            type="text"
+            formControlName="date"
+            placeholder="Pick Date"
+          />
+          <mat-datepicker #picker1></mat-datepicker>
+          @if((isSubmitted && c['date'].invalid) || (c['date'].invalid &&
+          (c['date'].dirty || c['date'].touched))){
+          <div class="text-danger">
+            @if(c['date'].hasError('required')){
+            <small>*Joining Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Check In <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['checkIn'].invalid) ||
+                (c['checkIn'].invalid &&
+                  (c['checkIn'].dirty || c['checkIn'].touched))
+            }"
+            class="form-control"
+            placeholder="Pick Checkin Time"
+            formControlName="checkIn"
+            [ngxMatTimepicker]="fPicker"
+          />
+          <ngx-mat-timepicker #fPicker></ngx-mat-timepicker>
+          <div *ngIf="isSubmitted && c['checkIn'].invalid" class="text-danger">
+            <small>*Check In is required.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Check Out <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['checkOut'].invalid) ||
+                (c['checkOut'].invalid &&
+                  (c['checkOut'].dirty || c['checkOut'].touched))
+            }"
+            class="form-control"
+            placeholder="Pick Checkout Time"
+            formControlName="checkOut"
+            [ngxMatTimepicker]="tPicker"
+          />
+          <ngx-mat-timepicker #tPicker></ngx-mat-timepicker>
+          <div *ngIf="isSubmitted && c['checkOut'].invalid" class="text-danger">
+            <small>*Check Out is required.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-section text-end">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-3"
+        type="button"
+        (click)="submit()"
+      >
+        {{ data.submitBtn }}
+      </button>
+    </div>
+  </form>
+</div>

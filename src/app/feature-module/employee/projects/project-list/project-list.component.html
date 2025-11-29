@@ -1,0 +1,338 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Projects'"
+      [subHeading]="'Projects'"
+      [currentPage]="'Project List'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2" *hasClaim="'PROJECT_EXPORT'">
+        <div class="dropdown">
+          <a
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mb-2" *hasClaim="'PROJECT_ADD'">
+        <a
+          class="btn add-btn d-flex align-items-center"
+          (click)="createProject()"
+          ><i class="la la-plus-circle me-2"></i>Add Project</a
+        >
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+  <!-- cards -->
+  <div *ngIf="projectCount" class="section-field">
+    <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+  </div>
+  <!-- /Search Filter -->
+
+  <div class="Section my-3">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="projects"
+          matSort
+          multiTemplateDataRows
+          matSortActive="projectName"
+          class="table table-bordered table-hover grid-height"
+        >
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100"
+              style="width: 10%"
+              *matCellDef="let projects"
+            >
+              <div class="dropdown dropdown-action">
+                <a
+                  class="action-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="material-icons">more_vert</i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a
+                    *hasClaim="'PROJECT_EDIT'"
+                    class="dropdown-item"
+                    (click)="editProject(projects.projectId)"
+                    ><i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                  >
+                  <a
+                    *hasClaim="'PROJECT_VIEW'"
+                    class="dropdown-item"
+                    [routerLink]="[
+                      '/admin/projects/project-details',
+                      projects.projectId
+                    ]"
+                    ><i class="fa-solid fa-eye m-r-5"></i> Preview</a
+                  >
+                  <a
+                    *hasClaim="'PROJ_DEL'"
+                    class="dropdown-item"
+                    (click)="openDeleteDialog(projects.projectId)"
+                    ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="projectName">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Project Name
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.projectName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="projectId">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Project ID
+            </th>
+            <td
+              class="table-column-200 linkColorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              <a
+                [routerLink]="[
+                  '/admin/projects/project-details',
+                  projects.projectId
+                ]"
+                class="hyperLink"
+              >
+                {{ projects.projectCode }}</a
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="manager">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Leader
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.projectManagerName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="team">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Team
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.accountTeamName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createDate">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Start Date
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.startProjectDate | date }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="deadline">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Deadline
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              {{ projects.endProjectDate | date }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              <span
+                class="badge rounded-pill"
+                [ngClass]="{
+                  'bg-success': projects.statusName === 'Open',
+                  'bg-warning': projects.statusName === 'InProgress',
+                  'bg-danger': projects.statusName === 'Close',
+                }"
+                >{{ projects.statusName | titlecase }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="priority">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Priority
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              <span
+                class="badge rounded-pill"
+                [ngClass]="{
+                'bg-danger': projects.priorityName === 'High',
+                'bg-warning': projects.priorityName === 'Medium',
+                'bg-primary': projects.priorityName === 'Low',
+                'bg-dark': projects.priorityName === 'Critical',
+              }"
+                >{{ projects.priorityName | titlecase }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                (page)="loadMore($event)"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /Page Content -->

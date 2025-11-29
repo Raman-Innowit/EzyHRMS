@@ -1,0 +1,602 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="infoForm">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            First Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['firstName'].invalid) ||
+                (c['firstName'].invalid &&
+                  (c['firstName'].dirty || c['firstName'].touched))
+            }"
+            type="text"
+            formControlName="firstName"
+            placeholder="Enter First Name"
+          />
+          @if((isSubmitted && c['firstName'].invalid) || (c['firstName'].invalid
+          && (c['firstName'].dirty || c['firstName'].touched))){
+          <div class="text-danger">
+            @if(c['firstName'].hasError('required')){
+            <small>*First Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Last Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['lastName'].invalid) ||
+                (c['lastName'].invalid &&
+                  (c['lastName'].dirty || c['lastName'].touched))
+            }"
+            type="text"
+            formControlName="lastName"
+            placeholder="Enter Last Name"
+          />
+          @if((isSubmitted && c['lastName'].invalid) || (c['lastName'].invalid
+          && (c['lastName'].dirty || c['lastName'].touched))){
+          <div class="text-danger">
+            @if(c['lastName'].hasError('required')){
+            <small>*Last Name is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Personal Email <span class="text-danger"> *</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['personalEmail'].invalid) ||
+                (c['personalEmail'].invalid &&
+                  (c['personalEmail'].dirty || c['personalEmail'].touched))
+            }"
+            type="email"
+            formControlName="personalEmail"
+            placeholder="Enter personalEmail"
+          />
+          @if((isSubmitted && c['personalEmail'].invalid) ||
+          (c['personalEmail'].invalid && (c['personalEmail'].dirty ||
+          c['personalEmail'].touched))){
+          <div class="text-danger">
+            @if(c['personalEmail'].hasError('required')){
+            <small>*Personal email is required</small>
+            } @if(c['personalEmail'].hasError('personalEmail')){
+            <small>*Please enter valid email.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Official Email </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['officialEmail'].invalid) ||
+                (c['officialEmail'].invalid &&
+                  (c['officialEmail'].dirty || c['officialEmail'].touched))
+            }"
+            type="email"
+            formControlName="officialEmail"
+            placeholder="Enter Official Email"
+          />
+          @if((isSubmitted && c['officialEmail'].invalid) ||
+          (c['officialEmail'].invalid && (c['officialEmail'].dirty ||
+          c['officialEmail'].touched))){
+          <div class="text-danger">
+            @if(c['officialEmail'].hasError('required')){
+            <small>*Official email is required</small>
+            } @if(c['officialEmail'].hasError('officialEmail')){
+            <small>*Please enter valid email.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Personal Contact<span class="text-danger"> *</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['personalContact'].invalid) ||
+                (c['personalContact'].invalid &&
+                  (c['personalContact'].dirty || c['personalContact'].touched))
+            }"
+            type="text"
+            formControlName="personalContact"
+            placeholder="Enter phone number"
+            NumberInput
+          />
+          @if((isSubmitted && c['personalContact'].invalid) ||
+          (c['personalContact'].invalid && (c['personalContact'].dirty ||
+          c['personalContact'].touched))){
+          <div class="text-danger">
+            @if(c['personalContact'].hasError('required')){
+            <small>*Phone Number is required</small>
+            } @if(c['personalContact'].hasError('minlength')){
+            <small>*Minimum length should be 10.</small>
+            }@if(c['personalContact'].hasError('maxlength')){
+            <small>*Max length should be 15.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Office Contact</label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['officeContact'].invalid) ||
+                (c['officeContact'].invalid &&
+                  (c['officeContact'].dirty || c['officeContact'].touched))
+            }"
+            type="text"
+            formControlName="officeContact"
+            placeholder="Enter phone number"
+            NumberInput
+          />
+          @if((isSubmitted && c['officeContact'].invalid) ||
+          (c['officeContact'].invalid && (c['officeContact'].dirty ||
+          c['officeContact'].touched))){
+          <div class="text-danger">
+            @if(c['officeContact'].hasError('required')){
+            <small>*Phone Number is required</small>
+            } @if(c['officeContact'].hasError('minlength')){
+            <small>*Minimum length should be 10.</small>
+            }@if(c['officeContact'].hasError('maxlength')){
+            <small>*Minimum length should be 15.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Nationality <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['nationality'].invalid) ||
+                (c['nationality'].invalid &&
+                  (c['nationality'].dirty || c['nationality'].touched))
+            }"
+            type="text"
+            formControlName="nationality"
+            placeholder="Enter Nationality"
+          />
+          @if((isSubmitted && c['nationality'].invalid) ||
+          (c['nationality'].invalid && (c['nationality'].dirty ||
+          c['nationality'].touched))){
+          <div class="text-danger">
+            @if(c['nationality'].hasError('required')){
+            <small>*Nationality is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Religion <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['religion'].invalid) ||
+                (c['religion'].invalid &&
+                  (c['religion'].dirty || c['religion'].touched))
+            }"
+            type="text"
+            formControlName="religion"
+            placeholder="Enter religion"
+          />
+          @if((isSubmitted && c['religion'].invalid) || (c['religion'].invalid
+          && (c['religion'].dirty || c['religion'].touched))){
+          <div class="text-danger">
+            @if(c['religion'].hasError('required')){
+            <small>*Religion is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Passport No <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['passportNo'].invalid) ||
+                (c['passportNo'].invalid &&
+                  (c['passportNo'].dirty || c['passportNo'].touched))
+            }"
+            type="text"
+            formControlName="passportNo"
+            placeholder="Enter Passport No"
+          />
+          @if((isSubmitted && c['passportNo'].invalid) ||
+          (c['passportNo'].invalid && (c['passportNo'].dirty ||
+          c['passportNo'].touched))){
+          <div class="text-danger">
+            @if(c['passportNo'].hasError('required')){
+            <small>*Passport No is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3 date-input1">
+          <label class="col-form-label">
+            Passport Expiry Date <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['passportExpiryDate'].invalid) ||
+                (c['passportExpiryDate'].invalid &&
+                  (c['passportExpiryDate'].dirty ||
+                    c['passportExpiryDate'].touched))
+            }"
+            [min]="todayDate"
+            [matDatepicker]="picker1"
+            (click)="picker1.open()"
+            container=".date-input1"
+            type="text"
+            formControlName="passportExpiryDate"
+            placeholder="Pick Expiry Date"
+            readonly
+          />
+          <mat-datepicker #picker1></mat-datepicker>
+
+          @if ((isSubmitted && c['passportExpiryDate'].invalid) ||
+          (c['passportExpiryDate'].invalid && (c['passportExpiryDate'].dirty ||
+          c['passportExpiryDate'].touched))) {
+          <div class="text-danger">
+            @if (c['passportExpiryDate'].hasError('required')) {
+            <small>*Passport Expiry Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Marital status <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="select custom-mat-select"
+            placeholder="Select Marital status"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['maritalStatus'].invalid) ||
+                (c['maritalStatus'].invalid &&
+                  (c['maritalStatus'].dirty || c['maritalStatus'].touched))
+            }"
+            formControlName="maritalStatus"
+          >
+            <mat-option value="married">Married</mat-option>
+            <mat-option value="single">Single</mat-option>
+          </mat-select>
+          @if((isSubmitted && c['maritalStatus'].invalid) ||
+          (c['maritalStatus'].invalid && (c['maritalStatus'].dirty ||
+          c['maritalStatus'].touched))){
+          <div class="text-danger">
+            @if(c['maritalStatus'].hasError('required')){
+            <small>*Marital status is required</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4" *ngIf="c['maritalStatus']?.value == 'married'">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Spouse Name <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['employmentSpouseStatus'].invalid) ||
+                (c['employmentSpouseStatus'].invalid &&
+                  (c['employmentSpouseStatus'].dirty ||
+                    c['employmentSpouseStatus'].touched))
+            }"
+            type="text"
+            formControlName="employmentSpouseStatus"
+            placeholder="Enter Spouse Employment"
+          />
+          @if((isSubmitted && c['employmentSpouseStatus'].invalid) ||
+          (c['employmentSpouseStatus'].invalid &&
+          (c['employmentSpouseStatus'].dirty ||
+          c['employmentSpouseStatus'].touched))){
+          <div class="text-danger">
+            @if(c['employmentSpouseStatus'].hasError('required')){
+            <small>*Spouse Employment is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3 date-input2">
+          <label class="col-form-label">
+            Date of Birth <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['dateOfBirth'].invalid) ||
+                (c['dateOfBirth'].invalid &&
+                  (c['dateOfBirth'].dirty || c['dateOfBirth'].touched))
+            }"
+            [max]="todayDate"
+            [matDatepicker]="picker2"
+            (click)="picker2.open()"
+            container=".date-input2"
+            type="text"
+            formControlName="dateOfBirth"
+            placeholder="Pick Date of Birth"
+            readonly
+          />
+          <mat-datepicker #picker2></mat-datepicker>
+          @if((isSubmitted && c['dateOfBirth'].invalid) ||
+          (c['dateOfBirth'].invalid && (c['dateOfBirth'].dirty ||
+          c['dateOfBirth'].touched))){
+          <div class="text-danger">
+            @if(c['dateOfBirth'].hasError('required')){
+            <small>*Date of Birth is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <!-- <div class="col-md-4">
+        <div class="input-block mb-3 date-input3">
+          <label class="col-form-label">
+            Joining Date <span class="text-danger">*</span>
+          </label>
+          <input
+            class="form-control datetimepicker"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['joinDate'].invalid) ||
+                (c['joinDate'].invalid &&
+                  (c['joinDate'].dirty || c['joinDate'].touched))
+            }"
+            [matDatepicker]="picker3"
+            (click)="picker3.open()"
+            container=".date-input3"
+            type="text"
+            formControlName="joinDate"
+            placeholder="Pick Joining Date"
+            readonly
+          />
+          <mat-datepicker #picker3></mat-datepicker>
+          @if((isSubmitted && c['joinDate'].invalid) || (c['joinDate'].invalid
+          && (c['joinDate'].dirty || c['joinDate'].touched))){
+          <div class="text-danger">
+            @if(c['joinDate'].hasError('required')){
+            <small>*Joining Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div> -->
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label">
+            Country <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['country'].invalid) ||
+                (c['country'].invalid &&
+                  (c['country'].dirty || c['country'].touched))
+            }"
+            placeholder="Select country"
+            formControlName="country"
+            [matAutocomplete]="auto"
+            (focus)="onCountryFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto="matAutocomplete"
+            (optionSelected)="onCountrySelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredCountries | async"
+              [value]="option.countryName"
+            >
+              {{ option.countryName }}
+            </mat-option>
+          </mat-autocomplete>
+
+          <div
+            *ngIf="
+              (isSubmitted && c['country'].invalid) ||
+              (c['country'].invalid &&
+                (c['country'].dirty || c['country'].touched))
+            "
+          >
+            <div class="text-danger">
+              <small *ngIf="c['country'].hasError('required')"
+                >*Country is required.</small
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >State / Province <span class="text-danger"> *</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['state'].invalid) ||
+                (c['state'].invalid && (c['state'].dirty || c['state'].touched))
+            }"
+            placeholder="Select state"
+            formControlName="state"
+            [matAutocomplete]="auto1"
+            (focus)="onStateFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto1="matAutocomplete"
+            (optionSelected)="onStateSelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredStates | async"
+              [value]="option.stateName"
+            >
+              {{ option.stateName }}
+            </mat-option>
+          </mat-autocomplete>
+          @if((isSubmitted && c['state'].invalid) || (c['state'].invalid &&
+          (c['state'].dirty || c['state'].touched))){
+          <div class="text-danger">
+            @if(c['state'].hasError('required')){
+            <small>*State / Province is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >City <span class="text-danger"> *</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['city'].invalid) ||
+                (c['city'].invalid && (c['city'].dirty || c['city'].touched))
+            }"
+            placeholder="Select city"
+            formControlName="city"
+            [matAutocomplete]="auto2"
+            (focus)="onCityFocus()"
+          />
+          <mat-autocomplete
+            autoActiveFirstOption
+            #auto2="matAutocomplete"
+            (optionSelected)="onCitySelected($event.option.value)"
+          >
+            <mat-option
+              *ngFor="let option of filteredCities | async"
+              [value]="option.cityName"
+            >
+              {{ option.cityName }}
+            </mat-option>
+          </mat-autocomplete>
+          @if((isSubmitted && c['city'].invalid) || (c['city'].invalid &&
+          (c['city'].dirty || c['city'].touched))){
+          <div class="text-danger">
+            @if(c['city'].hasError('required')){
+            <small>*City is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Street Address<span class="text-danger"> *</span></label
+          >
+          <input
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['address'].invalid) ||
+                (c['address'].invalid &&
+                  (c['address'].dirty || c['address'].touched))
+            }"
+            type="text"
+            formControlName="address"
+            placeholder="Enter street address"
+          />
+          @if((isSubmitted && c['address'].invalid) || (c['address'].invalid &&
+          (c['address'].dirty || c['address'].touched))){
+          <div class="text-danger">
+            @if(c['address'].hasError('required')){
+            <small>*Street address is required.</small>
+            } @if(c['address'].hasError('minlength')){
+            <small>*Minimum length should be 25.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="modal-btn delete-action">
+      <div class="row">
+        <div class="col-12 text-center">
+          <a class="btn-submit" (click)="submit()">
+            {{ data.submitBtn }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

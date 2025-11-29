@@ -1,0 +1,44 @@
+/* The container that will have the custom scrollbar */
+.notice-widget {
+  width: 100%;
+  max-height: 710px; /* Adjust to your needs */
+  overflow-y: auto; /* Enable vertical scrolling */
+}
+
+/* Style the scrollbar itself */
+.notice-widget::-webkit-scrollbar {
+  width: 8px; /* Adjust width of the scrollbar */
+}
+
+/* Style the scrollbar track (background of the scrollbar) */
+.notice-widget::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Light gray color */
+  border-radius: 8px; /* Rounded corners for track */
+}
+
+/* Style the scrollbar thumb (the draggable part) */
+.notice-widget::-webkit-scrollbar-thumb {
+  background: #888; /* Darker gray color */
+  border-radius: 8px; /* Rounded corners for the thumb */
+}
+
+/* On hover, change the scrollbar thumb color */
+.notice-widget::-webkit-scrollbar-thumb:hover {
+  background: #555; /* Darker color when hovered */
+}
+
+/* Remove the scrollbar arrows */
+.notice-widget::-webkit-scrollbar-button {
+  display: none; /* Hide arrows */
+}
+
+/* For Firefox (additional styling) */
+.notice-widget {
+  scrollbar-width: thin; /* Thin scrollbar */
+  scrollbar-color: #888 #f1f1f1; /* Thumb color and track color */
+}
+
+pre.pre-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

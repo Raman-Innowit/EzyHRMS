@@ -1,0 +1,472 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">
+      {{ data?.clientId ? "Edit Candidate" : "Add Candidate" }}
+    </h3>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="dialogRef.close(false)"
+    ></button>
+  </div>
+  <div class="modal-content px-4">
+    <div class="modal-body">
+      <form [formGroup]="candidateForm">
+        <div class="row">
+          <div class="col-12">
+            <h4>Basic Detail</h4>
+          </div>
+
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >First Name <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="firstName"
+                class="form-control"
+                placeholder="Enter First Name"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('firstName')?.invalid &&
+                candidateForm.get('firstName')?.touched
+              "
+            >
+              Please enter first name</mat-error
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Last Name <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="lastName"
+                class="form-control"
+                placeholder="Enter Last Name"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('lastName')?.invalid &&
+                candidateForm.get('lastName')?.touched
+              "
+            >
+              Please enter last name</mat-error
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Email <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="email"
+                class="form-control"
+                placeholder="Enter Email"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('email')?.invalid &&
+                candidateForm.get('email')?.touched
+              "
+            >
+              Please Enter Email</mat-error
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Phone <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                maxlength="15"
+                formControlName="phone"
+                NumberInput
+                class="form-control"
+                placeholder="Enter Phone"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('phone')?.invalid &&
+                candidateForm.get('phone')?.touched
+              "
+            >
+              Please Enter Phone</mat-error
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Alternate Phone</label>
+              <input
+                type="text"
+                maxlength="15"
+                formControlName="phone2"
+                NumberInput
+                class="form-control"
+                placeholder="Enter Alternate Phone"
+              />
+            </div>
+          </div>
+          <div class="col-12">
+            <h4>Other Detail</h4>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Source <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                formControlName="source"
+                placeholder="Select Source"
+              >
+                @for(item of sourceList;track item){
+                <mat-option [value]="item.subLookUpId">{{
+                  item.subLookUpName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('source')?.invalid &&
+                  candidateForm.get('source')?.touched
+                "
+              >
+                Please select source</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Job Title <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="jobTitle"
+                class="form-control"
+                placeholder="Enter Job Title"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('jobTitle')?.invalid &&
+                candidateForm.get('jobTitle')?.touched
+              "
+            >
+              Please Enter job title</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Skills <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="skills"
+                class="form-control"
+                placeholder="Enter Skills"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('skills')?.invalid &&
+                candidateForm.get('skills')?.touched
+              "
+            >
+              Please Enter Skills</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Total Experience <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="experience"
+                class="form-control"
+                placeholder="Enter Experience"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('experience')?.invalid &&
+                candidateForm.get('experience')?.touched
+              "
+            >
+              Please enter experience</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Current CTC <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="ctc"
+                class="form-control"
+                placeholder="Enter Current CTC"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('ctc')?.invalid &&
+                candidateForm.get('ctc')?.touched
+              "
+            >
+              Please enter current ctc</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Expected CTC <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="etc"
+                class="form-control"
+                placeholder="Enter Expected CTC"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('etc')?.invalid &&
+                candidateForm.get('etc')?.touched
+              "
+            >
+              Please enter expected ctc</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Notice Period <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="noticePeriod"
+                class="form-control"
+                placeholder="Enter Notice Period"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('noticePeriod')?.invalid &&
+                candidateForm.get('noticePeriod')?.touched
+              "
+            >
+              Please enter notice period</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Status <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                formControlName="statusId"
+                placeholder="Select Status"
+                (selectionChange)="getSubStatus($event.value)"
+              >
+                @for(item of status;track item){
+                <mat-option [value]="item.id">{{ item.name }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('statusId')?.invalid &&
+                  candidateForm.get('statusId')?.touched
+                "
+              >
+                Please select status</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Sub Status <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                formControlName="subStatusId"
+                placeholder="Select Sub Status"
+              >
+                @for(item of subStatus;track item){
+                <mat-option [value]="item.id">{{ item.name }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('subStatusId')?.invalid &&
+                  candidateForm.get('subStatusId')?.touched
+                "
+              >
+                Please select sub status</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Country <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                formControlName="countryId"
+                placeholder="Select Country"
+                (selectionChange)="getStates($event.value)"
+              >
+                @for(item of countries;track item){
+                <mat-option [value]="item.countryId">{{
+                  item.countryName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('countryId')?.invalid &&
+                  candidateForm.get('countryId')?.touched
+                "
+              >
+                Please select Country</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >State / Province <span class="text-danger"> *</span></label
+              >
+
+              <mat-select
+                class="select custom-mat-select"
+                formControlName="stateId"
+                placeholder="Select State"
+                (selectionChange)="getCities($event.value)"
+              >
+                @for(item of states;track item){
+                <mat-option [value]="item.stateId">{{
+                  item.stateName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('stateId')?.invalid &&
+                  candidateForm.get('stateId')?.touched
+                "
+              >
+                Please select State</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >City <span class="text-danger"> *</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                placeholder="Select city"
+                placeholder="Select City"
+                formControlName="cityId"
+              >
+                @for(item of cities;track item){
+                <mat-option [value]="item.cityId">{{
+                  item.cityName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  candidateForm.get('cityId')?.invalid &&
+                  candidateForm.get('cityId')?.touched
+                "
+              >
+                Please select City</mat-error
+              >
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Address <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="address"
+                class="form-control"
+                placeholder="Enter Address"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                candidateForm.get('address')?.invalid &&
+                candidateForm.get('address')?.touched
+              "
+            >
+              Please Enter Address</mat-error
+            >
+          </div>
+
+          <!-- <ngx-intl-tel-input
+            [cssClass]="'custom'"
+            [preferredCountries]="preferredCountries"
+            [searchCountryFlag]="true"
+            [selectFirstCountry]="false"
+            [selectedCountryISO]="CountryISO.India"
+            name="phone"
+            formControlName="phone"
+          >
+          </ngx-intl-tel-input> -->
+          <div class="col-md-6" *ngIf="data?.serviceRequestId">
+            <div class="input-block mb-3">
+              <label class="col-form-label">
+                Resume <span class="text-danger"> *</span>
+              </label>
+              <div class="drag-upload">
+                <input
+                  type="file"
+                  [accept]="'image/jpeg, image/png, image/jpg, application/pdf'"
+                  (change)="onSelect($event)"
+                />
+                <div class="img-upload">
+                  <i class="las la-file-import"></i>
+                  <p *ngIf="!attachment">Drag & Drop your files</p>
+                  <!-- <i *ngIf="attachment?.name" class="las la-times" ngClass="text-red" (click)="attachment=''; $event.stopPropagation();" ></i> -->
+                  <p *ngIf="attachment?.name">{{ attachment?.name }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 text-center my-2">
+            <button
+              class="btn btn-primary btn-color submit-btn"
+              type="button"
+              (click)="submit()"
+            >
+              {{ data.candidateId ? "Update" : "Submit" }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

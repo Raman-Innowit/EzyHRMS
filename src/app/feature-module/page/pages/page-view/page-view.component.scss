@@ -1,0 +1,29 @@
+.custom-toggle {
+  align-items: center;
+  background: #efecec;
+  color: #101010;
+  padding: 10px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  border: 1px solid #b7b7b7;
+}
+.custom-toggle:hover {
+  background-color: #fff;
+}
+.custom-content {
+  // background-color: #f7f7f7;
+  padding: 10px;
+}
+.table {
+  margin-bottom: 0;
+}
+i.bi.bi-pencil-square {
+  cursor: pointer;
+}
+
+span{
+  font-weight: 500;
+}
+.hoverHand{
+  cursor: pointer;
+}

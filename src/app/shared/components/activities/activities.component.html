@@ -1,0 +1,52 @@
+@if(Activities.length > 0){
+<div class="notice-widget">
+  @for(activity of Activities;track activity){
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex overflow-hidden">
+      <span
+        class="preview-avatar preview-avatar-md me-3 rounded-circle flex-shrink-0"
+        [ngClass]="{
+          'bg-info': activity.activityActionName === 'ADD',
+          'bg-warning': activity.activityActionName === 'UPDATE',
+          'bg-danger': activity.activityActionName === 'DELETE'|| activity.activityActionName === 'Delete',
+          'bg-secondary': activity.activityActionName === 'DOC',
+        }"
+      >
+        <i
+          class="fa-solid fs-16"
+          [ngClass]="{
+          'fa-clipboard-check': activity.activityActionName === 'ADD',
+          'fa-circle-dot': activity.activityActionName === 'UPDATE',
+          'fa-trash-can': activity.activityActionName === 'DELETE'|| activity.activityActionName === 'Delete',
+          'fa-image': activity.activityActionName === 'DOC',
+        }"
+        ></i>
+      </span>
+      <div class="overflow">
+        <!-- <p class="mb-1">
+           <a class="text-info fw-medium">{{
+              activity.activityDescription.split(" ")[3] +
+                " " +
+                activity.activityDescription.split(" ")[4]
+            }} </a
+          >{{ activity.activityDescription.split(" ")[1] | lowercase }} a
+          {{
+            removeHyphen(activity.activityDescription.split(" ")[0]) | lowercase
+          }}
+        </p> -->
+       <p class="pre-text">{{activity.activityDescription}}</p>
+        <p class="mb-1">
+          {{ activity.activityTime | date : "dd MMM yyyy, hh:mm a" }}
+        </p>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+} @else {
+<div class="text-center">
+  <span class="p-4 mt-4">
+    <b> No Data Found.</b>
+  </span>
+</div>
+}

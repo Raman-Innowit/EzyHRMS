@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <div class="modal-content">
+    <form [formGroup]="noteForm">
+      <div class="input-block mb-3 date-input2">
+        <label class="col-form-label" for="">Followup Date</label>
+        <div class="cal-icon" (click)="picker1.open()">
+          <input
+            class="form-control datetimepicker"
+            [min]="Date"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['followupDate'].invalid) ||
+                (c['followupDate'].invalid &&
+                  (c['followupDate'].dirty || c['date'].touched))
+            }"
+            readonly
+            [matDatepicker]="picker1"
+            [min]="Date"
+            (click)="picker1.open()"
+            container=".date-input1"
+            type="text"
+            formControlName="followupDate"
+            placeholder="Select date"
+          />
+          <mat-datepicker #picker1></mat-datepicker>
+          @if((isSubmitted && c['followupDate'].invalid) ||
+          (c['followupDate'].invalid && (c['followupDate'].dirty ||
+          c['followupDate'].touched))){
+          <div class="text-danger">
+            @if(c['followupDate'].hasError('required')){
+            <small>*Followup Date is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="input-block mb-3">
+        <label class="col-form-label" for="">Description</label>
+        <textarea
+          rows="4"
+          class="form-control summernote"
+          [ngClass]="{
+            hasError:
+              (isSubmitted && c['description'].invalid) ||
+              (c['description'].invalid &&
+                (c['description'].dirty || c['description'].touched))
+          }"
+          placeholder="Enter your message here"
+          formControlName="description"
+        ></textarea>
+        @if((isSubmitted && c['description'].invalid) ||
+        (c['description'].invalid && (c['description'].dirty ||
+        c['description'].touched))){
+        <div class="text-danger">
+          @if(c['description'].hasError('required')){
+          <small>*Description is required.</small>
+          }
+        </div>
+        }
+      </div>
+
+      <button
+        class="add-task-btn btn btn-white btn-sm"
+        (click)="changeAccess()"
+      >
+        <i
+          [ngClass]="changeAccessType ? 'fas fa-globe-asia' : 'fas fa-lock'"
+        ></i>
+        {{ changeAccessType ? "Make Public" : "Make Private" }}
+      </button>
+      <div class="submit-section text-end">
+        <button
+          class="btn btn-primary btn-color submit-btn mb-5"
+          (click)="submit()"
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,285 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+
+  <!-- <app-breadcrumbs
+    [heading]="'Work Item'"
+    [subHeading]="'Tasks'"
+    [currentPage]="
+      (workItemId ? 'Edit ' : 'Create ') + workItemType | titlecase
+    "
+  >
+  </app-breadcrumbs> -->
+
+  <h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0">
+    <a (click)="goBack()"> <i class="fa-solid fa-arrow-left me-2"></i>Back</a>
+  </h6>
+  <!-- /Page Header -->
+  <div class="card mt-3">
+    <div class="card-body">
+      <form [formGroup]="workItemForm">
+        <div class="contact-input-set">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label"
+                  >{{ workItemId ? "" : "New" }} {{ workItemType | titlecase
+                  }}<span class="text-danger"> *</span></label
+                >
+                <input
+                  class="form-control"
+                  [ngClass]="{
+                    hasError:
+                      (isSubmitted && c['titleName'].invalid) ||
+                      (c['titleName'].invalid &&
+                        (c['titleName'].dirty || c['titleName'].touched))
+                  }"
+                  type="text"
+                  formControlName="titleName"
+                  placeholder="Enter Title"
+                />
+                @if((isSubmitted && c['titleName'].invalid) ||
+                (c['titleName'].invalid && (c['titleName'].dirty ||
+                c['titleName'].touched))){
+                <div class="text-danger">
+                  @if(c['titleName'].hasError('required')){
+                  <small>*{{ workItemType | titlecase }} is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label"
+                  >Select Project <span class="text-danger">*</span></label
+                >
+                <mat-select
+                  class="select custom-mat-select"
+                  [ngClass]="{
+                    hasErrorSelect:
+                      (isSubmitted && c['project'].invalid) ||
+                      (c['project'].invalid &&
+                        (c['project'].dirty || c['project'].touched))
+                  }"
+                  placeholder="Select Project"
+                  formControlName="project"
+                  (selectionChange)="getProjectId($event.value)"
+                >
+                  @for(item of projectDetails; track item){
+                  <mat-option [value]="item.projectId">{{
+                    item.projectName | titlecase
+                  }}</mat-option>
+                  }
+                </mat-select>
+                @if((isSubmitted && c['project'].invalid) ||
+                (c['project'].invalid && (c['project'].dirty ||
+                c['project'].touched))){
+                <div class="text-danger">
+                  @if(c['project'].hasError('required')){
+                  <small>*Project is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label"
+                  >Select Assignee <span class="text-danger">*</span></label
+                >
+                <mat-select
+                  class="select custom-mat-select"
+                  [ngClass]="{
+                    hasErrorSelect:
+                      (isSubmitted && c['assignee'].invalid) ||
+                      (c['assignee'].invalid &&
+                        (c['assignee'].dirty || c['assignee'].touched))
+                  }"
+                  placeholder="Select Assignee"
+                  formControlName="assignee"
+                >
+                  @for(employee of employeeList; track employee){
+                  <mat-option [value]="employee.employeeId">{{
+                    employee.employeeName.split("|")[0] | titlecase
+                  }}</mat-option>
+                  }
+                </mat-select>
+                @if((isSubmitted && c['assignee'].invalid) ||
+                (c['assignee'].invalid && (c['assignee'].dirty ||
+                c['assignee'].touched))){
+                <div class="text-danger">
+                  @if(c['assignee'].hasError('required')){
+                  <small>*Assignee is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="input-block mb-3 date-input1">
+                <label class="col-form-label" for="">Target End Date</label>
+                <div class="cal-icon">
+                  <input
+                    class="form-control datetimepicker"
+                    [ngClass]="{
+                      hasError:
+                        (isSubmitted && c['targetEndDate'].invalid) ||
+                        (c['targetEndDate'].invalid &&
+                          (c['targetEndDate'].dirty ||
+                            c['targetEndDate'].touched))
+                    }"
+                    bsDatepicker
+                    container=".date-input1"
+                    type="text"
+                    [minDate]="minDate"
+                    formControlName="targetEndDate"
+                    placeholder="Select Target End Date"
+                  />
+                  @if((isSubmitted && c['targetEndDate'].invalid) ||
+                  (c['targetEndDate'].invalid && (c['targetEndDate'].dirty ||
+                  c['targetEndDate'].touched))){
+                  <div class="text-danger">
+                    @if(c['targetEndDate'].hasError('required')){
+                    <small>*Target End Date is required.</small>
+                    }
+                  </div>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label" for="">Status</label>
+                <mat-select
+                  class="custom-mat-select"
+                  [ngClass]="{
+                    hasErrorSelect:
+                      (isSubmitted && c['status'].invalid) ||
+                      (c['status'].invalid &&
+                        (c['status'].dirty || c['status'].touched))
+                  }"
+                  placeholder="Select Status"
+                  formControlName="status"
+                  (selectionChange)="getSubStatus($event.value)"
+                >
+                  @for(item of status; track item){ @if(item.subLookUpName ===
+                  'Task'){
+                  <mat-option [value]="item.id">{{ item.name }}</mat-option>
+                  } }
+                </mat-select>
+                @if((isSubmitted && c['status'].invalid) || (c['status'].invalid
+                && (c['status'].dirty || c['status'].touched))){
+                <div class="text-danger">
+                  @if(c['status'].hasError('required')){
+                  <small>*Status is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label" for="">Sub Status</label>
+                <mat-select
+                  class="custom-mat-select"
+                  [ngClass]="{
+                    hasErrorSelect:
+                      (isSubmitted && c['subStatus'].invalid) ||
+                      (c['subStatus'].invalid &&
+                        (c['subStatus'].dirty || c['subStatus'].touched))
+                  }"
+                  placeholder="Select Sub Status"
+                  formControlName="subStatus"
+                >
+                  @for(item of subStatus; track item){
+                  <mat-option [value]="item.id">{{ item.name }}</mat-option>
+                  }
+                </mat-select>
+                @if((isSubmitted && c['subStatus'].invalid) ||
+                (c['subStatus'].invalid && (c['subStatus'].dirty ||
+                c['subStatus'].touched))){
+                <div class="text-danger">
+                  @if(c['subStatus'].hasError('required')){
+                  <small>*Sub Status is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="input-block mb-3">
+                <label class="col-form-label" for="">Priority</label>
+                <mat-select
+                  class="custom-mat-select"
+                  [ngClass]="{
+                    hasErrorSelect:
+                      (isSubmitted && c['priority'].invalid) ||
+                      (c['priority'].invalid &&
+                        (c['priority'].dirty || c['priority'].touched))
+                  }"
+                  placeholder="Select Priority"
+                  formControlName="priority"
+                >
+                  <mat-option value="high">High</mat-option>
+                  <mat-option value="medium">Medium</mat-option>
+                  <mat-option value="low">Low</mat-option>
+                  <mat-option value="critical">Critical</mat-option>
+                </mat-select>
+                @if((isSubmitted && c['priority'].invalid) ||
+                (c['priority'].invalid && (c['priority'].dirty ||
+                c['priority'].touched))){
+                <div class="text-danger">
+                  @if(c['priority'].hasError('required')){
+                  <small>*Sub Status is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="input-block mb-3">
+                <label class="col-form-label" for="">Description</label>
+                <textarea
+                  rows="4"
+                  class="form-control summernote"
+                  [ngClass]="{
+                    hasError:
+                      (isSubmitted && c['description'].invalid) ||
+                      (c['description'].invalid &&
+                        (c['description'].dirty || c['description'].touched))
+                  }"
+                  placeholder="Enter your message here"
+                  formControlName="description"
+                ></textarea>
+                @if((isSubmitted && c['description'].invalid) ||
+                (c['description'].invalid && (c['description'].dirty ||
+                c['description'].touched))){
+                <div class="text-danger">
+                  @if(c['description'].hasError('required')){
+                  <small>*Description is required.</small>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-lg-12 text-end form-wizard-button">
+              <button
+                class="btn btn-primary btn-color wizard-next-btn"
+                type="button"
+                (click)="submit()"
+              >
+                {{ workItemId ? "Update" : "Create" }}
+                {{ workItemType | titlecase }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

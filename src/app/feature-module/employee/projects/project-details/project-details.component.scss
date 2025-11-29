@@ -1,0 +1,59 @@
+.details-list-group .list-group-item {
+  background: #fafbfb;
+  border-color: #e5e7eb !important;
+  span {
+    color: #6b7280;
+  }
+}
+.text-gray-9 {
+  color: #111827 !important;
+}
+.bg-pink {
+  background-color: #fd3995 !important;
+}
+.badge.badge-info {
+  background: #1b84ff;
+  color: #fff;
+}
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+.rounded {
+  border-radius: 4px !important;
+}
+.border.border-white {
+  border: 1px solid #fff !important;
+  opacity: 1;
+}
+.avatar.avatar-sm {
+  width: 1.5rem;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  font-size: 0.65rem;
+}
+.avatar.avatar-rounded {
+  border-radius: 50%;
+}
+.fs-12 {
+  font-size: 0.75rem;
+}
+.projectLogo {
+  height: 36px;
+  width: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.info i {
+  width: 20px;
+}
+.team-members-container {
+  display: flex;
+  align-items: center;
+  overflow-x: auto; /* Enables horizontal scrolling */
+  white-space: nowrap; /* Prevents wrapping */
+  max-width: 100%; /* Ensures it stays within the parent container */
+}
+.spanText {
+  color: #f26522;
+  padding-left: 5px;
+}

@@ -1,0 +1,372 @@
+<div class="content container-fluid">
+  <!-- Page Header -->
+
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Packages'"
+      [subHeading]="'Super Admin'"
+      [currentPage]="'Package List'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2">
+        <div class="dropdown">
+          <a
+            href="javascript:void(0);"
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mb-2">
+        <a
+          class="btn add-btn d-flex align-items-center"
+          *hasClaim="'Client_Add'"
+          ><i class="la la-plus-circle me-2"></i>Add New Plan</a
+        >
+      </div>
+      <div class="ms-2 head-icons">
+        <a
+          href="javascript:void(0);"
+          class=""
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          data-bs-original-title="Collapse"
+          id="collapse-header"
+        >
+          <i class="ti ti-chevrons-up"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+
+  <!-- Header Section -->
+  <div class="row">
+    <div class="col-lg-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div
+          class="card-body d-flex align-items-center justify-content-between"
+        >
+          <div class="d-flex align-items-center overflow-hidden">
+            <div>
+              <p class="fs-12 fw-medium mb-1 text-truncate">Total Plans</p>
+              <h4>{{ countData?.total }}</h4>
+            </div>
+          </div>
+          <div>
+            <span class="avatar avatar-lg bg-primary flex-shrink-0">
+              <i class="fa-solid fa-cube fs-16"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div
+          class="card-body d-flex align-items-center justify-content-between"
+        >
+          <div class="d-flex align-items-center overflow-hidden">
+            <div>
+              <p class="fs-12 fw-medium mb-1 text-truncate">Active Plans</p>
+              <h4>{{ countData?.active }}</h4>
+            </div>
+          </div>
+          <div>
+            <span class="avatar avatar-lg bg-success flex-shrink-0">
+              <i class="fa-solid fa-wave-square fs-16"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div
+          class="card-body d-flex align-items-center justify-content-between"
+        >
+          <div class="d-flex align-items-center overflow-hidden">
+            <div>
+              <p class="fs-12 fw-medium mb-1 text-truncate">Inactive Plans</p>
+              <h4>{{ countData?.inActive }}</h4>
+            </div>
+          </div>
+          <div>
+            <span class="avatar avatar-lg bg-danger flex-shrink-0">
+              <i class="fa-solid fa-pause fs-16"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div
+          class="card-body d-flex align-items-center justify-content-between"
+        >
+          <div class="d-flex align-items-center overflow-hidden">
+            <div>
+              <p class="fs-12 fw-medium mb-1 text-truncate">No of plan types</p>
+              <h4>{{ countData?.location }}</h4>
+            </div>
+          </div>
+          <div>
+            <span class="avatar avatar-lg bg-skyblue flex-shrink-0">
+              <i class="fa-solid fa-layer-group fs-16"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="Section">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="companies"
+          matSort
+          multiTemplateDataRows
+          matSortActive="companyName"
+          class="table table-hover grid-height"
+          style="border-collapse: collapse; border-spacing: 0"
+        >
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100"
+              style="width: 10%"
+              *matCellDef="let companies"
+            >
+              <div class="dropdown dropdown-action">
+                <a
+                  href="javascript:void(0);"
+                  class="action-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  ><i class="material-icons">more_vert</i></a
+                >
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a class="dropdown-item"
+                    ><i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th class="table-column-150" mat-header-cell *matHeaderCellDef>
+              Status
+            </th>
+            <td class="table-column-150" *matCellDef="let companies">
+              <div class="dropdown dropdown-action">
+                <a
+                  href="javascript:void(0);"
+                  class="dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span
+                    class="badge d-inline-flex align-items-center badge-xs"
+                    [ngClass]="{
+                      'badge-success': companies.isActive,
+                      'badge-danger': !companies.isActive
+                    }"
+                  >
+                    <i class="fa-regular fa-circle-dot me-1"></i
+                    >{{ companies.isActive ? "Active" : "Inactive" }}
+                  </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a class="colorStyle" class="dropdown-item colorStyle">
+                    <span
+                      class="badge badge-success d-inline-flex align-items-center badge-xs"
+                    >
+                      <i class="fa-regular fa-circle-dot me-1"></i>Active
+                    </span>
+                  </a>
+
+                  <a class="colorStyle" class="dropdown-item"
+                    ><span
+                      class="badge badge-danger d-inline-flex align-items-center badge-xs"
+                    >
+                      <i class="fa-regular fa-circle-dot me-1"></i>Inactive
+                    </span></a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="companyName">
+            <th
+              class="table-column-300"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Plan Name
+            </th>
+            <td class="table-column-300" mat-cell *matCellDef="let companies">
+              <a
+                class="colorStyle"
+                [routerLink]="[
+                  '/admin/accounts/account-details',
+                  companies.accountId
+                ]"
+              >
+                {{ companies.companyName }}
+              </a>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="phone1">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Plan Type
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let companies"
+            >
+              {{ companies.phone1 }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th
+              class="table-column-300"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Total Subscribers
+            </th>
+            <td
+              class="table-column-300 colorStyle"
+              mat-cell
+              *matCellDef="let companies"
+            >
+              {{ companies.email }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="tags">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Price
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let companies"
+            >
+              {{ companies.tags }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="contact">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Created Date
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let companies"
+            >
+              {{ companies.tags }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

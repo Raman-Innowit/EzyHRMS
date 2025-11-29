@@ -1,0 +1,1129 @@
+<div class="content" style="transform: none">
+  <div class="row justify-content-between align-items-center mb-4">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-end align-items-center">
+        <div class="text-end">
+          <div class="dropdown">
+            <a
+              href="javascript:void(0);"
+              class="d-inline-flex align-items-center preview-avatar preview-avatar-lg preview-avatar-rounded bg-primary"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fa-solid fa-plus text-white"></i>
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end bg-gray-900 dropdown-menu-md dropdown-menu-dark p-3"
+            >
+              <li>
+                <a
+                  (click)="createNote()"
+                  class="dropdown-item rounded-1 d-flex align-items-center"
+                >
+                  <span
+                    class="preview-avatar preview-avatar-md bg-gray-800 flex-shrink-0 me-2"
+                    ><i class="fa-regular fa-file-lines"></i
+                  ></span>
+                  <div>
+                    <h6 class="fw-medium text-dark mb-1">Add Note</h6>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="transform: none">
+    @if(candidateDetails){
+    <div
+      class="col-xl-4 theiaStickySidebar"
+      style="
+        position: relative;
+        overflow: visible;
+        box-sizing: border-box;
+        min-height: 1px;
+      "
+    >
+      <div
+        class="theiaStickySidebar"
+        style="
+          padding-top: 0px;
+          padding-bottom: 1px;
+          position: static;
+          transform: none;
+          left: 276px;
+          top: 0px;
+        "
+      >
+        <div class="card card-bg-1">
+          <div class="card-body p-0">
+            <span
+              class="preview-avatar preview-avatar-xl preview-avatar-rounded border border-2 border-white m-auto d-flex mb-2"
+            >
+              <img [src]="base64Image" class="profileImg" alt="Img" />
+              <label for="fileInput" class="preview-edit-icon">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </label>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+                (change)="onFileChange($event)"
+                style="display: none"
+              />
+              <i
+                class="fa-solid fa-circle"
+                [ngClass]="
+                  candidateDetails.candidateStatus === 'Closed'
+                    ? 'InActive'
+                    : 'accountActive'
+                "
+              ></i>
+            </span>
+
+            <div class="text-center px-3 pb-3 border-bottom">
+              <div class="mb-3">
+                <h5
+                  class="d-flex align-items-center justify-content-center mb-1"
+                >
+                  {{
+                    candidateDetails.firstName +
+                      " " +
+                      candidateDetails.lastName +
+                      " | "
+                  }}
+                  <span class="spanText">
+                    {{ candidateDetails.candidateReferenceNumber || "-" }}</span
+                  >
+                </h5>
+                <span class="badge badge-soft-secondary fw-medium">{{
+                  this.locationName || "-"
+                }}</span>
+              </div>
+              <div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="d-inline-flex align-items-center">
+                    <i class="fa-solid fa-calendar-check me-2"></i>
+                    Added on
+                  </span>
+                  {{
+                    candidateDetails.createdDate | date : "dd-MM-yyyy hh:mm a"
+                  }}
+                </div>
+                <div class="row gx-2 mt-3">
+                  <div class="col-6">
+                    <div>
+                      <a
+                        [href]="'tel:' + candidateDetails.mobile"
+                        class="btn btn-dark w-100"
+                        ><i class="fa-solid fa-phone-volume me-1"></i>Call</a
+                      >
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div>
+                      <a class="btn btn-basic w-100"
+                        ><i class="fa-regular fa-message me-1"></i>Message</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 border-bottom">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Basic information</h6>
+                <a
+                  class="btn btn-icon btn-sm"
+                  (click)="editCandidate(candidateDetails)"
+                  ><i class="fa-regular fa-pen-to-square me-2"></i
+                ></a>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-phone me-2"></i>
+                  Phone
+                </span>
+                {{ candidateDetails.mobile }}
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-envelope-circle-check me-2"></i>
+                  Email
+                </span>
+                <a
+                  href="javascript:void(0);"
+                  class="text-info d-inline-flex align-items-center"
+                  >{{ candidateDetails.email
+                  }}<i
+                    class="fa-regular fa-copy text-dark ms-2"
+                    [cdkCopyToClipboard]="candidateDetails.email"
+                  ></i
+                ></a>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-person me-2"></i>
+                  Gender
+                </span>
+                {{ candidateDetails.sex }}
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-cake-candles me-2"></i>
+                  Date of Birth
+                </span>
+                {{ candidateDetails.dateOfBirth | date }}
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-ring me-2"></i>
+                  Marital Status
+                </span>
+                {{ candidateDetails.maritalStatus | titlecase }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="resize-sensor"
+          style="
+            position: absolute;
+            inset: 0px;
+            overflow: hidden;
+            z-index: -1;
+            visibility: hidden;
+          "
+        >
+          <div
+            class="resize-sensor-expand"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                transition: all;
+                width: 428px;
+                height: 709px;
+              "
+            ></div>
+          </div>
+          <div
+            class="resize-sensor-shrink"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                transition: 0s;
+                width: 200%;
+                height: 200%;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    <div class="col-xl-8">
+      <div>
+        <div class="bg-white rounded">
+          <ul
+            class="nav nav-tabs nav-tabs-bottom nav-justified flex-wrap"
+            role="tablist"
+          >
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center active"
+                href="#overview"
+                data-bs-toggle="tab"
+                aria-selected="true"
+                (click)="tabChange('overview')"
+                role="tab"
+              >
+                <i class="fa-regular fa-star me-1"></i>
+                Overview
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#notes"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('notes')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-file-lines me-1"></i>
+                Notes
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#documents"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('documents')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-folder-open me-1"></i>
+                Documents
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content custom-accordion-items client-accordion">
+          <div class="tab-pane active show" id="overview" role="tabpanel">
+            @if(activeTab === 'overview'){
+            <div
+              class="accordion accordions-items-seperate"
+              id="accordionExample"
+            >
+              <div class="accordion-item">
+                <div class="accordion-header" id="address">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryAddress"
+                    aria-expanded="true"
+                    aria-controls="primaryAddress"
+                  >
+                    <div class="d-flex align-items-center flex-fill">
+                      <h5>Address</h5>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  id="primaryAddress"
+                  class="accordion-collapse border-top collapse show"
+                  aria-labelledby="address"
+                  data-bs-parent="#accordionExample"
+                >
+                  <div class="accordion-body">
+                    <div class="row m-0">
+                      @if(candidateDetails){
+
+                      <div class="col-md-6 mb-2">
+                        <div class="d-flex align-items-center flex-fill mb-2">
+                          <h5>Personal Address</h5>
+                        </div>
+                        <p>
+                          City :
+                          <strong>{{
+                            candidateDetails.presentAddress.city || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Locality :
+                          <strong>{{
+                            candidateDetails.presentAddress.locality || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Res Name :
+                          <strong>{{
+                            candidateDetails.presentAddress.resName || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Res No. :
+                          <strong>{{
+                            candidateDetails.presentAddress.resNo || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          State :
+                          <strong>{{
+                            candidateDetails.presentAddress.state || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Street :
+                          <strong>{{
+                            candidateDetails.presentAddress.street || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Pincode :
+                          <strong>{{
+                            candidateDetails.presentAddress.pincode || "-"
+                          }}</strong>
+                        </p>
+                      </div>
+                      <div class="col-md-6 mb-2">
+                        <div class="d-flex align-items-center flex-fill mb-2">
+                          <h5>Permanent Address</h5>
+                        </div>
+                        <p>
+                          City :
+                          <strong>{{
+                            candidateDetails.permanentAddress.city || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Locality :
+                          <strong>{{
+                            candidateDetails.permanentAddress.locality || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Res Name :
+                          <strong>{{
+                            candidateDetails.permanentAddress.resName || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Res No. :
+                          <strong>{{
+                            candidateDetails.permanentAddress.resNo || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          State :
+                          <strong>{{
+                            candidateDetails.permanentAddress.state || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Street :
+                          <strong>{{
+                            candidateDetails.permanentAddress.street || "-"
+                          }}</strong>
+                        </p>
+                        <p>
+                          Pincode :
+                          <strong>{{
+                            candidateDetails.permanentAddress.pincode || "-"
+                          }}</strong>
+                        </p>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingBank">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderBank"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderBank"
+                  >
+                    <div class="d-flex align-items-center flex-fill">
+                      <h5>Bank Information</h5>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderBank"
+                  class="accordion-collapse border-top collapse"
+                  aria-labelledby="headingBank"
+                  data-bs-parent="#accordionExample"
+                >
+                  <div class="accordion-body">
+                    <div class="d-flex align-items-center flex-fill">
+                      <h5>Details</h5>
+                    </div>
+                    <div class="mb-3"></div>
+                    <div class="row m-0">
+                      @if(candidateDetails){
+                      <div class="col-md-4 mb-2">
+                        <span> Bank Name </span>
+                        <h6>
+                          {{ candidateDetails.bankName || "-" }}
+                        </h6>
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <span class="d-inline-flex align-items-center">
+                          Bank account no
+                        </span>
+                        <h6 class="d-flex align-items-center fw-medium mt-1">
+                          {{ candidateDetails.bankAccountNo || "-" }}
+                        </h6>
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <span class="d-inline-flex align-items-center">
+                          IFSC Code
+                        </span>
+                        <h6 class="d-flex align-items-center fw-medium mt-1">
+                          {{ candidateDetails.bankIFSCCode || "-" }}
+                        </h6>
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <span class="d-inline-flex align-items-center">
+                          PAN Number
+                        </span>
+                        <h6 class="d-flex align-items-center fw-medium mt-1">
+                          {{ candidateDetails.panCardNumber || "-" }}
+                        </h6>
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <span class="d-inline-flex align-items-center">
+                          Adhaar Number
+                        </span>
+                        <h6 class="d-flex align-items-center fw-medium mt-1">
+                          {{ candidateDetails.adharCardNumber || "-" }}
+                        </h6>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="notes" role="tabpanel">
+            @if(activeTab === 'notes'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFour2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFour2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFour2"
+                  >
+                    <h5>Notes</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFour2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFour2"
+                >
+                  <div class="accordion-body">
+                    <app-notes
+                      [notesList]="notesList"
+                      [totalRecords]="totalRecords"
+                      (createBtnClick)="createNote()"
+                      (deleteDialog)="openDeleteNoteDialog($event)"
+                    >
+                    </app-notes>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="documents" role="tabpanel">
+            @if(activeTab === 'documents'){
+            <div
+              class="accordion accordions-items-seperate"
+              id="accordionExample2"
+            >
+              <div class="accordion-item">
+                <div class="accordion-header" id="personal">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryPersonal"
+                    aria-expanded="true"
+                    aria-controls="primaryPersonal"
+                  >
+                    <h5><i class="fa-solid fa-user me-2"></i> Personal</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryPersonal"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="personal"
+                  data-bs-parent="#accordionExample2"
+                >
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table
+                        class="table align-middle table-bordered table-hover fixed-table"
+                      >
+                        <thead class="table-light">
+                          <tr>
+                            <th style="width: 40%">Document</th>
+                            <th style="width: 20%">Upload</th>
+                            <th style="width: 20%" colspan="3">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            *ngFor="let doc of requiredDocuments; let i = index"
+                          >
+                            @if(doc.category === 'Personal'){
+                            <td>
+                              <span>{{ doc.label }}</span>
+                              <span
+                                class="text-danger me-2"
+                                *ngIf="!candidateDocuments[i]"
+                                >*</span
+                              >
+                              <i
+                                class="fa-solid fa-circle-info text-warning"
+                                [matTooltip]="doc.remark"
+                              ></i>
+                              <div
+                                *ngIf="candidateDocuments[i]"
+                                class="text-muted small mt-1"
+                              >
+                                {{ candidateDocuments[i].documentFileName }} ({{
+                                  (
+                                    convertToNumber(
+                                      candidateDocuments[i].documentSize
+                                    ) /
+                                    1024 /
+                                    1024
+                                  ).toFixed(2)
+                                }}
+                                MB)
+                              </div>
+                            </td>
+
+                            <td>
+                              <input
+                                type="file"
+                                class="form-control"
+                                [accept]="getAcceptString(doc.remark)"
+                                (change)="onFileSelect($event, doc.key, i)"
+                                [id]="'file-input-' + i"
+                              />
+                            </td>
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-primary"
+                                (click)="previewDocument(candidateDocuments[i])"
+                                matTooltip="Preview File"
+                              >
+                                <i class="fa-solid fa-eye"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-secondary"
+                                (click)="downloadDoc(candidateDocuments[i])"
+                                matTooltip="Download File"
+                              >
+                                <i class="fa-solid fa-download"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-danger"
+                                (click)="
+                                  openDeleteDialog(
+                                    candidateDocuments[i].documentId
+                                  )
+                                "
+                                matTooltip="Delete File"
+                              >
+                                <i class="fa-solid fa-trash"></i>
+                              </button>
+                            </td>
+                            }
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <div class="accordion-header" id="identity">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryIdentity"
+                    aria-expanded="true"
+                    aria-controls="primaryIdentity"
+                  >
+                    <h5>
+                      <i class="fa-solid fa-id-card me-2"></i> Identical / ID
+                    </h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryIdentity"
+                  class="accordion-collapse collapse border-top"
+                  aria-labelledby="identity"
+                  data-bs-parent="#accordionExample2"
+                >
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table
+                        class="table align-middle table-bordered table-hover fixed-table"
+                      >
+                        <thead class="table-light">
+                          <tr>
+                            <th style="width: 40%">Document</th>
+                            <th style="width: 20%">Upload</th>
+                            <th style="width: 20%" colspan="3">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            *ngFor="let doc of requiredDocuments; let i = index"
+                          >
+                            @if(doc.category === 'Identity'){
+                            <td>
+                              <span>{{ doc.label }}</span>
+                              <span
+                                class="text-danger me-2"
+                                *ngIf="!candidateDocuments[i]"
+                                >*</span
+                              >
+                              <i
+                                class="fa-solid fa-circle-info text-warning"
+                                [matTooltip]="doc.remark"
+                              ></i>
+                              <div
+                                *ngIf="candidateDocuments[i]"
+                                class="text-muted small mt-1"
+                              >
+                                {{ candidateDocuments[i].documentFileName }} ({{
+                                  (
+                                    convertToNumber(
+                                      candidateDocuments[i].documentSize
+                                    ) /
+                                    1024 /
+                                    1024
+                                  ).toFixed(2)
+                                }}
+                                MB)
+                              </div>
+                            </td>
+
+                            <td>
+                              <input
+                                type="file"
+                                class="form-control"
+                                [accept]="getAcceptString(doc.remark)"
+                                (change)="onFileSelect($event, doc.key, i)"
+                                [id]="'file-input-' + i"
+                              />
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-primary"
+                                (click)="previewDocument(candidateDocuments[i])"
+                                matTooltip="Preview File"
+                              >
+                                <i class="fa-solid fa-eye"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-secondary"
+                                (click)="downloadDoc(candidateDocuments[i])"
+                                matTooltip="Download File"
+                              >
+                                <i class="fa-solid fa-download"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-danger"
+                                (click)="
+                                  openDeleteDialog(
+                                    candidateDocuments[i].documentId
+                                  )
+                                "
+                                matTooltip="Delete File"
+                              >
+                                <i class="fa-solid fa-trash"></i>
+                              </button>
+                            </td>
+                            }
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <div class="accordion-header" id="education">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryEducation"
+                    aria-expanded="true"
+                    aria-controls="primaryEducation"
+                  >
+                    <h5><i class="fa-solid fa-school me-2"></i> Education</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryEducation"
+                  class="accordion-collapse collapse border-top"
+                  aria-labelledby="education"
+                  data-bs-parent="#accordionExample2"
+                >
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table
+                        class="table align-middle table-bordered table-hover fixed-table"
+                      >
+                        <thead class="table-light">
+                          <tr>
+                            <th style="width: 40%">Document</th>
+                            <th style="width: 20%">Upload</th>
+                            <th style="width: 20%" colspan="3">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            *ngFor="let doc of requiredDocuments; let i = index"
+                          >
+                            @if(doc.category === 'Education'){
+                            <td>
+                              <span>{{ doc.label }}</span>
+                              <span
+                                class="text-danger me-2"
+                                *ngIf="!candidateDocuments[i]"
+                                >*</span
+                              >
+                              <i
+                                class="fa-solid fa-circle-info text-warning"
+                                [matTooltip]="doc.remark"
+                              ></i>
+                              <div
+                                *ngIf="candidateDocuments[i]"
+                                class="text-muted small mt-1"
+                              >
+                                {{ candidateDocuments[i].documentFileName }} ({{
+                                  (
+                                    convertToNumber(
+                                      candidateDocuments[i].documentSize
+                                    ) /
+                                    1024 /
+                                    1024
+                                  ).toFixed(2)
+                                }}
+                                MB)
+                              </div>
+                            </td>
+
+                            <td>
+                              <input
+                                type="file"
+                                class="form-control"
+                                [accept]="getAcceptString(doc.remark)"
+                                (change)="onFileSelect($event, doc.key, i)"
+                                [id]="'file-input-' + i"
+                              />
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-primary"
+                                (click)="previewDocument(candidateDocuments[i])"
+                                matTooltip="Preview File"
+                              >
+                                <i class="fa-solid fa-eye"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-secondary"
+                                (click)="downloadDoc(candidateDocuments[i])"
+                                matTooltip="Download File"
+                              >
+                                <i class="fa-solid fa-download"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-danger"
+                                (click)="
+                                  openDeleteDialog(
+                                    candidateDocuments[i].documentId
+                                  )
+                                "
+                                matTooltip="Delete File"
+                              >
+                                <i class="fa-solid fa-trash"></i>
+                              </button>
+                            </td>
+                            }
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <div class="accordion-header" id="experience">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryExperience"
+                    aria-expanded="true"
+                    aria-controls="primaryExperience"
+                  >
+                    <h5>
+                      <i class="fa-solid fa-building me-2"></i> Experience
+                    </h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryExperience"
+                  class="accordion-collapse collapse border-top"
+                  aria-labelledby="experience"
+                  data-bs-parent="#accordionExample2"
+                >
+                  <div class="accordion-body">
+                    <div class="table-responsive">
+                      <table
+                        class="table align-middle table-bordered table-hover fixed-table"
+                      >
+                        <thead class="table-light">
+                          <tr>
+                            <th style="width: 40%">Document</th>
+                            <th style="width: 20%">Upload</th>
+                            <th style="width: 20%" colspan="3">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            *ngFor="let doc of requiredDocuments; let i = index"
+                          >
+                            @if(doc.category === 'Experience'){
+                            <td>
+                              <span>{{ doc.label }}</span>
+                              <span
+                                class="text-danger me-2"
+                                *ngIf="!candidateDocuments[i]"
+                                >*</span
+                              >
+                              <i
+                                class="fa-solid fa-circle-info text-warning"
+                                [matTooltip]="doc.remark"
+                              ></i>
+                              <div
+                                *ngIf="candidateDocuments[i]"
+                                class="text-muted small mt-1"
+                              >
+                                {{ candidateDocuments[i].documentFileName }} ({{
+                                  (
+                                    convertToNumber(
+                                      candidateDocuments[i].documentSize
+                                    ) /
+                                    1024 /
+                                    1024
+                                  ).toFixed(2)
+                                }}
+                                MB)
+                              </div>
+                            </td>
+
+                            <td>
+                              <input
+                                type="file"
+                                class="form-control"
+                                [accept]="getAcceptString(doc.remark)"
+                                (change)="onFileSelect($event, doc.key, i)"
+                                [id]="'file-input-' + i"
+                              />
+                            </td>
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-primary"
+                                (click)="previewDocument(candidateDocuments[i])"
+                                matTooltip="Preview File"
+                              >
+                                <i class="fa-solid fa-eye"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-secondary"
+                                (click)="downloadDoc(candidateDocuments[i])"
+                                matTooltip="Download File"
+                              >
+                                <i class="fa-solid fa-download"></i>
+                              </button>
+                            </td>
+
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-danger"
+                                (click)="
+                                  openDeleteDialog(
+                                    candidateDocuments[i].documentId
+                                  )
+                                "
+                                matTooltip="Delete File"
+                              >
+                                <i class="fa-solid fa-trash"></i>
+                              </button>
+                            </td>
+                            }
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="table-responsive"> 
+                      <table
+                        class="table align-middle table-bordered table-hover fixed-table"
+                      >
+                        <thead class="table-light">
+                          <tr>
+                            <th style="width: 40%">Document</th>
+                            <th style="width: 20%">Upload</th>
+                            <th style="width: 10%">Preview</th>
+                            <th style="width: 10%">Download</th>
+                            <th style="width: 10%">Delete</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let doc of requiredDocuments">
+                            <td>
+                              <strong>{{ doc.label }}</strong>
+                              <span
+                                class="text-danger"
+                                *ngIf="!candidateDocuments[i]"
+                                >*</span
+                              >
+                              <div
+                                *ngIf="candidateDocuments[i]"
+                                class="text-muted small mt-1"
+                              >
+                                {{ candidateDocuments[i].name }} ({{
+                                  (
+                                    candidateDocuments[i].size /
+                                    1024 /
+                                    1024
+                                  ).toFixed(2)
+                                }}
+                                MB)
+                              </div>
+                            </td>
+                            <td>
+                              <input
+                                type="file"
+                                class="form-control"
+                                [accept]="
+                                  'image/jpeg,image/png,image/jpg,application/pdf'
+                                "
+                                (change)="onFileSelect($event, doc.key)"
+                                [id]="'file-input-' + doc.key"
+                              />
+                            </td>
+                            <td class="text-center">
+                              <button
+                                *ngIf="base64Documents[doc.key]"
+                                class="btn btn-sm btn-outline-primary"
+                                (click)="previewDocument(doc.key)"
+                                matTooltip="Preview File"
+                              >
+                                <i class="fa-solid fa-eye"></i>
+                              </button>
+                            </td>
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                class="btn btn-sm btn-outline-secondary"
+                                (click)="
+                                  downloadDoc(candidateDocuments[i])
+                                "
+                                matTooltip="Download File"
+                              >
+                                <i class="fa-solid fa-download"></i>
+                              </button>
+                            </td>
+                            <td class="text-center">
+                              <button
+                                *ngIf="candidateDocuments[i]"
+                                (click)="openDeleteDialog(candidateDocuments[i].documentId)"
+                                (click)="removeFile(doc.key)"
+                                matTooltip="Delete File"
+                              >
+                                <i class="fa-solid fa-trash"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                     <div class="text-end mt-3">
+                        <a class="btn btn-basic" (click)="submitDocs()"
+                          ><i class="fa-solid fa-upload me-1"></i>Upload
+                          Documents</a
+                        >
+                      </div>
+                    </div> -->

@@ -1,0 +1,88 @@
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title"> {{ tittle }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+
+<div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <form [formGroup]="leaveApplicationForm">
+            <div class="row">
+              <!-- Type Dropdown -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Type<span class="text-danger">*</span></label>
+                  <select class="form-control" formControlName="type">
+                    <option value="OUTSTATION">OUTSTATION</option>
+                    <option value="ONSITE">ONSITE</option>
+                  </select>
+                </div>
+              </div>
+  
+              <!-- Leave Type Dropdown -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Leave Type<span class="text-danger">*</span></label>
+                  <select class="form-control" formControlName="leaveType">
+                    <option value="Casual Leave">Casual Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                  </select>
+                </div>
+              </div>
+  
+              <!-- Date From Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Date From<span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" formControlName="dateFrom" />
+                </div>
+              </div>
+  
+              <!-- Date To Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Date To<span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" formControlName="dateTo" />
+                </div>
+              </div>
+  
+              <!-- Half Leave Checkbox -->
+              <div class="col-sm-6">
+                <div class="form-check mb-3">
+                  <input type="checkbox" class="form-check-input" formControlName="halfLeave" id="halfLeave" />
+                  <label class="form-check-label" for="halfLeave">Half Leave</label>
+                </div>
+              </div>
+  
+              <!-- Remarks Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Remarks</label>
+                  <textarea class="form-control" formControlName="remarks"></textarea>
+                </div>
+              </div>
+  
+              <!-- Emergency Contact Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Emergency Contact</label>
+                  <input type="text" class="form-control" formControlName="emergencyContact" />
+                </div>
+              </div>
+            </div>
+  
+            <!-- Submit Button -->
+            <div class="submit-section">
+              <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

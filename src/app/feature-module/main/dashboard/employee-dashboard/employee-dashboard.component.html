@@ -1,0 +1,1224 @@
+<!-- Page Content -->
+<div class="content container-fluid pb-0">
+  <!-- /Leave Alert -->
+  <div class="row">
+    <div class="col-xl-4 d-flex">
+      <div class="card position-relative flex-fill">
+        <div class="card-header bg-dark" style="height: 84px">
+          <div class="d-flex align-items-center">
+            <span
+              class="preview-avatar preview-avatar-xl preview-avatar-rounded border border-2 border-white d-flex justify-content-center align-items-center me-3"
+            >
+              <img [src]="base64Image" class="profileImg" alt="Img" />
+            </span>
+            <strong class="text-white mb-0">{{
+              empData?.name + " | " + empData?.employeeCode
+            }}</strong>
+          </div>
+          <!-- <div class="d-flex align-items-center">
+            <p class="text-white"> {{ empData?.departmentName + " | " + empData?.designationName }}</p>
+          </div> -->
+          <a
+            href="#"
+            class="btn btn-icon btn-sm text-white rounded-circle edit-top"
+          >
+            <i class="ti ti-edit"></i>
+          </a>
+        </div>
+        <div class="card-body p-4">
+          <div class="row">
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">📞 Phone Number:</span>
+              <p class="text-dark fw-medium">{{ empData?.phone1 }}</p>
+            </div>
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2"
+                >👤 Report Manager:</span
+              >
+              <p class="text-dark fw-medium">
+                {{ empData?.reportManagerName }}
+              </p>
+            </div>
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">📅 Joined On:</span>
+              <p class="text-success fw-medium">
+                {{ empData?.createdDate | date : "dd MMM yyyy" }}
+              </p>
+            </div>
+
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">🛠️ Employee Type:</span>
+              <p class="text-dark fw-medium">{{ empData?.employeeTypeName }}</p>
+            </div>
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">🎖️ Designation:</span>
+              <p class="text-dark fw-medium">{{ empData?.designationName }}</p>
+            </div>
+            <div class="col-md-6 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">🚀 Department:</span>
+              <p class="text-dark fw-medium">{{ empData?.departmentName }}</p>
+            </div>
+            <div class="col-md-12 d-flex flex-column mb-3">
+              <span class="text-muted fw-semibold mb-2">✉️ Email Address:</span>
+              <p class="text-dark fw-medium">{{ empData?.email }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4 d-flex">
+      <div class="card position-relative flex-fill">
+        <div class="card-header bg-dark" style="height: 84px">
+          <div class="card-header-section">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap row-gap-2"
+            >
+              <h5 class="text-white">Attendance Details</h5>
+              <div class="dropdown">
+                <button
+                  class="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  style="background-color: #fff; color: #000 !important"
+                >
+                  {{ attendanceLabel | titlecase }}
+                </button>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusAttendanceDetail('today')"
+                      >Today</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusAttendanceDetail('weekly')"
+                      >Weekly (Last 7 Days)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetail('monthly')
+                      "
+                      >Monthly (Last 1 Month)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetail('3-months')
+                      "
+                      >Last 3 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetail('6-months')
+                      "
+                      >Last 6 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetail('12-months')
+                      "
+                      >Last 12 Months</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-12">
+              <div *ngIf="attendanceData" class="row">
+                <div class="col-md-6 d-flex align-items-center mb-3">
+                  <i class="ti ti-circle-filled fs-8 text-dark me-2"></i>
+                  <h5 class="text-gray-9 fw-semibold mb-0 me-2">
+                    {{ attendanceData.onTimeCount }}
+                  </h5>
+                  <span>On Time</span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center mb-3">
+                  <i class="ti ti-circle-filled fs-8 text-success me-2"></i>
+                  <h5 class="text-gray-9 fw-semibold mb-0 me-2">
+                    {{ attendanceData.lateCount }}
+                  </h5>
+                  <span>Late Attendance</span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center mb-3">
+                  <i class="ti ti-circle-filled fs-8 text-primary me-2"></i>
+                  <h5 class="text-gray-9 fw-semibold mb-0 me-2">
+                    {{ attendanceData.workFromHomeCount }}
+                  </h5>
+                  <span>Work From Home</span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center mb-3">
+                  <i class="ti ti-circle-filled fs-8 text-danger me-2"></i>
+                  <h5 class="text-gray-9 fw-semibold mb-0 me-2">
+                    {{ attendanceData.absentCount }}
+                  </h5>
+                  <span>Absent</span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center mb-3">
+                  <i class="ti ti-circle-filled fs-8 text-warning me-2"></i>
+                  <h5 class="text-gray-9 fw-semibold mb-0 me-2">
+                    {{ attendanceData.sickLeaveCount }}
+                  </h5>
+                  <span>Sick Leave</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="mb-3 d-flex justify-content-md-center">
+                <div id="leaves_chart" class="" style="min-height: 184px">
+                  <apx-chart
+                    [series]="chartOptions01.series"
+                    [chart]="chartOptions01.chart"
+                    [plotOptions]="chartOptions01.plotOptions"
+                    [labels]="chartOptions01.labels"
+                    [legend]="chartOptions01.legend"
+                    [colors]="chartOptions01.colors"
+                    [responsive]="chartOptions01.responsive"
+                  ></apx-chart>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4 d-flex">
+      <div class="card flex-fill">
+        <div class="card-header bg-dark" style="height: 84px">
+          <div class="card-header-section">
+            <div class="d-flex align-items-center justify-content-between">
+              <h5 class="text-white">Leave Details</h5>
+              <div class="dropdown">
+                <button
+                  class="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  style="background-color: #fff; color: #000 !important"
+                >
+                  {{ leaveLabel | titlecase }}
+                </button>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('today')"
+                      >Today</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('weekly')"
+                      >Weekly (Last 7 Days)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('monthly')"
+                      >Monthly (Last 1 Month)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('3-months')"
+                      >Last 3 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('6-months')"
+                      >Last 6 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="onDropdownSelectStatusLeaveDetail('12-months')"
+                      >Last 12 Months</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div *ngIf="fetchedLeaveDetailsData && countData">
+            <div class="row text-center">
+              <!-- Leave Count Data -->
+              <div
+                class="col-sm-6 col-md-6 mb-2"
+                *ngFor="
+                  let item of [
+                    {
+                      label: 'Total Leaves',
+                      value: countData.employeeLeaveCount.totalCount,
+                      class: 'bg-primary badgeStyle'
+                    },
+                    {
+                      label: 'Pending',
+                      value: countData.employeeLeaveCount.pendingCount,
+                      class: 'bg-warning badgeStyle'
+                    },
+                    {
+                      label: 'Rejected',
+                      value: countData.employeeLeaveCount.rejectedCount,
+                      class: 'bg-danger badgeStyle'
+                    },
+                    {
+                      label: 'Approved',
+                      value: countData.employeeLeaveCount.approvedCount,
+                      class: 'bg-success badgeStyle'
+                    }
+                  ]
+                "
+              >
+                <div
+                  class="p-3 rounded shadow-sm text-white"
+                  [ngClass]="item.class"
+                >
+                  <span class="d-block fontStyle">{{ item.label }}</span>
+                  <h5 class="mt-2 text-white">{{ item.value }}</h5>
+                </div>
+              </div>
+            </div>
+
+            <div class="row text-center">
+              <!-- Employee Day Chart Count -->
+              <div
+                class="col-sm-6 col-md-6"
+                *ngFor="
+                  let day of [
+                    {
+                      label: 'Worked Days',
+                      value: countData.employeeDayChartCount.workedDayCount,
+                      class: 'bg-info badgeStyle'
+                    },
+                    {
+                      label: 'Absent Days',
+                      value: countData.employeeDayChartCount.absentCount,
+                      class: 'bg-secondary badgeStyle'
+                    }
+                  ]
+                "
+              >
+                <div
+                  class="p-3 rounded shadow-sm text-white"
+                  [ngClass]="day.class"
+                >
+                  <span class="d-block fontStyle">{{ day.label }}</span>
+                  <h5 class="mt-2 text-white">{{ day.value }}</h5>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12 mt-3">
+              <button class="btn btn-dark w-100" (click)="addLeave()">
+                Apply New Leave
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="countData">
+    <div class="row mt-3">
+      <!-- Employee Details -->
+      <div class="col-md-4">
+        <div class="card flex-fill">
+          <div class="card-body heightStyle">
+            <div class="statistic-header">
+              <h4>Attendance & Leaves</h4>
+              <div class="dropdown">
+                <button
+                  class="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  style="background-color: #fff; color: #000 !important"
+                >
+                  {{ attendanceLabel | titlecase }}
+                </button>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave('today')
+                      "
+                      >Today</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave('weekly')
+                      "
+                      >Weekly (Last 7 Days)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave(
+                          'monthly'
+                        )
+                      "
+                      >Monthly (Last 1 Month)</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave(
+                          '3-months'
+                        )
+                      "
+                      >Last 3 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave(
+                          '6-months'
+                        )
+                      "
+                      >Last 6 Months</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      (click)="
+                        onDropdownSelectStatusAttendanceDetailForLeave(
+                          '12-months'
+                        )
+                      "
+                      >Last 12 Months</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="attendance-list">
+              <div class="row p-4">
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-primary">
+                      {{ attendanceDataForLeave?.totalLeaveCount }}
+                    </h4>
+                    <p>Total Leaves</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-pink">
+                      {{ attendanceDataForLeave?.leaveTakenCount }}
+                    </h4>
+                    <p>Leaves Taken</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-success">
+                      {{ attendanceDataForLeave?.leaveAbscentCount }}
+                    </h4>
+                    <p>Leaves Absent</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-purple">
+                      {{ attendanceDataForLeave?.pendingCount }}
+                    </h4>
+                    <p>Leave Pending</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-info">
+                      {{ attendanceDataForLeave?.rejectedCount }}
+                    </h4>
+                    <p>Leave Reject</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="attendance-details">
+                    <h4 class="text-danger">
+                      {{ attendanceDataForLeave?.approvedCount }}
+                    </h4>
+                    <p>Leave Approve</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="view-attendance d-flex justify-content-between p-4">
+              <a [routerLink]="routes.leaveemployee">
+                Apply Leave <i class="fe fe-arrow-right-circle"></i>
+              </a>
+              <a
+                [routerLink]="
+                  role === 'SUPER_ADMIN'
+                    ? routes.attendanceadmin
+                    : routes.attendanceemployee
+                "
+              >
+                View Attendance
+                <i class="feather icon-arrow-right-circle"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /Employee Details -->
+
+      <!-- Attendance & Leaves -->
+      <div class="col-md-4">
+        <div class="card flex-fill">
+          <div class="card-body">
+            <div class="statistic-header">
+              <h4>Working hours</h4>
+              <div class="dropdown statistic-dropdown">
+                <a
+                  class="dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  href="javascript:void(0);"
+                >
+                  This Week
+                </a>
+                <div class="dropdown-menu dropdown-menu-end">
+                  <a href="javascript:void(0);" class="dropdown-item">
+                    Last Week
+                  </a>
+                  <a href="javascript:void(0);" class="dropdown-item">
+                    This Month
+                  </a>
+                  <a href="javascript:void(0);" class="dropdown-item">
+                    Last 30 Days
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="working-hour-info">
+              <div id="working_chart">
+                <apx-chart
+                  [series]="chartOptions.series"
+                  [chart]="chartOptions.chart"
+                  [dataLabels]="chartOptions.dataLabels"
+                  [plotOptions]="chartOptions.plotOptions"
+                  [yaxis]="chartOptions.yaxis"
+                  [xaxis]="chartOptions.xaxis"
+                  [colors]="chartOptions.colors"
+                ></apx-chart>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card flex-fill">
+          <div class="card-body heightStyle">
+            <div class="statistic-header">
+              <h4>Important</h4>
+              <div class="important-notification">
+                <a [routerLink]="routes.activities">
+                  View All <i class="fe fe-arrow-right-circle"></i>
+                </a>
+              </div>
+            </div>
+            <div class="notification-tab">
+              <ul class="nav nav-tabs">
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    class="active"
+                    data-bs-toggle="tab"
+                    data-bs-target="#notification_tab"
+                  >
+                    <i class="la la-bell"></i> Notifications
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="javascript:void(0);"
+                    data-bs-toggle="tab"
+                    data-bs-target="#schedule_tab"
+                  >
+                    <i class="la la-list-alt"></i> Schedules
+                  </a>
+                </li>
+              </ul>
+              <div class="tab-content">
+                <div class="tab-pane active" id="notification_tab">
+                  <div class="employee-noti-content">
+                    @if(notifications.length > 0){
+                    <ul class="employee-notification-list">
+                      @for(item of notifications; track item){
+                      <li class="employee-notification-grid">
+                        <div class="employee-notification-content">
+                          <h6>
+                            <a [routerLink]="routes.activities">
+                              {{ item.activityDescription }}
+                            </a>
+                          </h6>
+                          <ul class="nav">
+                            <li>{{ item.activityTime | date : "hh:mm a" }}</li>
+                            <li>
+                              {{ item.activityTime | date : "dd MMM yyyy" }}
+                            </li>
+                          </ul>
+                        </div>
+                      </li>
+                      }
+                    </ul>
+                    }@else {
+                    <p>No Notifications</p>
+                    }
+                  </div>
+                </div>
+
+                <div class="tab-pane fade" id="schedule_tab">
+                  <div class="employee-noti-content">
+                    <ul class="employee-notification-list">
+                      <li class="employee-notification-grid">
+                        <div class="employee-notification-icon">
+                          <a [routerLink]="routes.activities">
+                            <span class="rounded-circle">
+                              <img
+                                src="assets/img/avatar/avatar-2.jpg"
+                                class="img-fluid rounded-circle"
+                                alt="User"
+                              />
+                            </span>
+                          </a>
+                        </div>
+                        <div class="employee-notification-content">
+                          <h6>
+                            <a [routerLink]="routes.activities">
+                              John has requested feedback
+                            </a>
+                          </h6>
+                          <ul class="nav">
+                            <li>10:30 AM</li>
+                            <li>21 Apr 2024</li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="employee-notification-grid">
+                        <div class="employee-notification-icon">
+                          <a [routerLink]="routes.activities">
+                            <span class="badge-soft-danger rounded-circle"
+                              >HR</span
+                            >
+                          </a>
+                        </div>
+                        <div class="employee-notification-content">
+                          <h6>
+                            <a [routerLink]="routes.activities">
+                              Your leave request has been
+                            </a>
+                          </h6>
+                          <ul class="nav">
+                            <li>02:10 PM</li>
+                            <li>21 Apr 2024</li>
+                          </ul>
+                        </div>
+                      </li>
+                      <li class="employee-notification-grid">
+                        <div class="employee-notification-icon">
+                          <a [routerLink]="routes.activities">
+                            <span class="badge-soft-info rounded-circle"
+                              >ER</span
+                            >
+                          </a>
+                        </div>
+                        <div class="employee-notification-content">
+                          <h6>
+                            <a [routerLink]="routes.activities">
+                              You’re enrolled in upcoming
+                            </a>
+                          </h6>
+                          <ul class="nav">
+                            <li>12:40 PM</li>
+                            <li>21 Apr 2024</li>
+                          </ul>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /Attendance & Leaves -->
+    </div>
+    <!-- Pending Approval -->
+    <div class="row mt-3">
+      <div
+        class="col-md-6 d-flex"
+        *ngIf="employeeLeaveListData && employeeLeaveListData.length > 0"
+      >
+        <div class="card">
+          <div class="card-section">
+            <div class="section">
+              <div
+                class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3"
+              >
+                <h4 class="mb-3">Pending Leave/OD Approval</h4>
+                <div class="card-body p-0">
+                  <div class="table-responsive hide-scrollbar">
+                    <table class="table table-nowrap dashboard-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Leave</th>
+                          <th>Expense</th>
+                          <th>OutStation</th>
+                          <th>OD</th>
+                          <th>TimeSheet</th>
+                        </tr>
+                      </thead>
+                      <tbody *ngFor="let list of employeeLeaveListData">
+                        <tr>
+                          <td>
+                            <h6 class="fw-medium">{{ list.employeeName }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.leave }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.expense }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.outStation }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.od }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.timeSheet }}</h6>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- OD HR Approval -->
+      <div
+        class="col-md-6 d-flex"
+        *ngIf="employeeLeaveListHrData && employeeLeaveListHrData.length > 0"
+      >
+        <div class="card">
+          <div class="card-section">
+            <div class="section">
+              <div
+                class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3"
+              >
+                <h4 class="mb-3">Pending Leave/OD HR Approval</h4>
+                <div class="card-body p-0">
+                  <div class="table-responsive hide-scrollbar">
+                    <table class="table table-nowrap dashboard-table mb-0">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Leave</th>
+                          <th>Expense</th>
+                          <th>OutStation</th>
+                          <th>OD</th>
+                          <th>TimeSheet</th>
+                        </tr>
+                      </thead>
+                      <tbody *ngFor="let list of employeeLeaveListHrData">
+                        <tr>
+                          <td>
+                            <h6 class="fw-medium">{{ list.employeeName }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.leave }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.expense }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.outStation }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.od }}</h6>
+                          </td>
+                          <td>
+                            <h6 class="fw-medium">{{ list.timeSheet }}</h6>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Employee Notifications -->
+
+        <!-- /Employee Notifications -->
+      </div>
+    </div>
+
+    <div class="row py-4">
+      <div
+        class="col-md-4 d-flex"
+        *ngIf="projectData && projectData.length > 0"
+      >
+        <div class="card flex-fill">
+          <div class="card-header">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap row-gap-2"
+            >
+              <h3>Projects</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                <div
+                  class="card mb-4 shadow-none mb-md-0 projectBorderColor"
+                  *ngFor="let project of projectData"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex align-items-center justify-content-between mb-3"
+                    >
+                      <h3>{{ project?.accountTeamName }}</h3>
+                    </div>
+                    <div>
+                      <div class="d-flex align-items-center mb-3">
+                        <div class="ms-3">
+                          <h3 class="fw-normal mb-1" style="color: #072c69">
+                            {{ project?.clientName }}
+                          </h3>
+                          <h4 class="fs-13 d-block">
+                            {{ project?.projectName }}
+                          </h4>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center mb-3">
+                        <div class="ms-2">
+                          <div
+                            class="d-flex align-items-center justify-content-between mb-3"
+                          >
+                            <h5 class="d-inline-flex align-items-center me-3">
+                              <i
+                                class="fa fa-info-circle me-2 text-primary"
+                              ></i>
+                              Status:
+                            </h5>
+                            <span class="statusBorder">
+                              <h6 class="text-white">
+                                {{ project?.statusName }}
+                              </h6>
+                            </span>
+                          </div>
+
+                          <div
+                            class="d-flex align-items-center justify-content-between mb-3"
+                          >
+                            <h5 class="d-inline-flex align-items-center me-3">
+                              <i class="fa fa-tasks me-2 text-success"></i> Sub
+                              Status:
+                            </h5>
+                            <span class="subStatusBorder">
+                              <h6 class="text-white">
+                                {{ project?.subStatusName }}
+                              </h6>
+                            </span>
+                          </div>
+
+                          <div
+                            class="d-flex align-items-center justify-content-between mb-3"
+                          >
+                            <h5 class="d-inline-flex align-items-center me-3">
+                              <i
+                                class="fa fa-calendar-alt me-2 text-warning"
+                              ></i>
+                              Start Date:
+                            </h5>
+                            <span class="statusBorderStartDate">
+                              <h6 class="text-white">
+                                {{ project?.startProjectdate | date }}
+                              </h6>
+                            </span>
+                          </div>
+
+                          <div
+                            class="d-flex align-items-center justify-content-between mb-3"
+                          >
+                            <h5 class="d-inline-flex align-items-center me-3">
+                              <i
+                                class="fa fa-calendar-check me-2 text-danger"
+                              ></i>
+                              End Date:
+                            </h5>
+                            <span class="statusBorderEndDate">
+                              <h6 class="text-white">
+                                {{ project?.endProjectdate | date }}
+                              </h6>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks Section -->
+      <div class="col-md-8 d-flex" *ngIf="taskData && taskData.length > 0">
+        <div class="card flex-fill">
+          <div class="card-header">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap row-gap-2"
+            >
+              <h3>Tasks</h3>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="list-group list-group-flush scrollbar-section">
+              <!-- Loop through taskData -->
+              <div
+                class="list-group-item border rounded mb-3 p-2"
+                *ngFor="let task of taskData"
+              >
+                <div class="row align-items-center row-gap-3">
+                  <div class="col-md-8">
+                    <div class="todo-inbox-check d-flex align-items-center">
+                      <span><i class="fa fa-grip-dots me-2"></i></span>
+                      <span class="me-2 d-flex align-items-center rating-select"
+                        ><i class="fa fa-star text-warning"></i
+                      ></span>
+
+                      <!-- Amazing Icon Before Task Subject -->
+                      <span class="me-2 d-flex align-items-center"
+                        ><i class="fa fa-trophy text-warning"></i
+                      ></span>
+
+                      <div class="strike-info">
+                        <h4
+                          class="fs-14 text-truncate pt-2 cursor-pointer boxShadow"
+                          [routerLink]="routes.workItems"
+                          style="cursor: pointer; text-transform: capitalize"
+                        >
+                          {{ task?.taskSubject }}
+                        </h4>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div
+                      class="d-flex align-items-center justify-content-md-end flex-wrap row-gap-3"
+                    >
+                      <span
+                        [ngClass]="getBadgeClass(task?.priorityName)"
+                        class="badge d-inline-flex align-items-center me-2"
+                      >
+                        <i class="fas fa-circle fs-8 me-1"></i>
+                        <h6 class="fontColorWhite p-1">
+                          {{ task?.priorityName }}
+                        </h6>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- End of Task Loop -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="card">
+        <div class="card-body">
+          <div class="statistic-header d-flex">
+            <h4 class="w-100">User Monthly Chart</h4>
+
+            <div
+              class="date-range-container input-block d-flex align-items-center justify-content-end flex-wrap"
+            >
+              <mat-form-field appearance="fill">
+                <mat-label>Pick a month</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="dp1"
+                  (click)="dp1.open()"
+                  [value]="selectedDate | date : 'yyyy-MM-dd'"
+                  readonly
+                />
+                <mat-datepicker
+                  #dp1
+                  (monthSelected)="getData($event, dp1)"
+                  startView="multi-year"
+                  panelClass="custom-datepicker-panel"
+                >
+                </mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+          <app-daily-chart
+            [employeeList]="employeeList"
+            [totalData]="totalData"
+            (editBtnClick)="editDayChart($event)"
+          >
+          </app-daily-chart>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <!-- Employee Month -->
+      <div class="col-xl-4 col-md-12 d-flex">
+        <div class="card employee-month-card flex-fill">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-lg-9 col-md-12">
+                <div class="employee-month-details">
+                  <h4>Employee of the month</h4>
+                  <p>
+                    We are really proud of the difference you have made which
+                    gives everybody the reason to applaud & appreciate
+                  </p>
+                </div>
+                <div class="employee-month-content">
+                  <h6>Congrats, Hanna</h6>
+                  <p>UI/UX Team Lead</p>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-12">
+                <div class="employee-month-img">
+                  <img
+                    src="assets/img/employee-img.png"
+                    class="img-fluid"
+                    alt="User"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /Employee Month -->
+
+      <!-- Birthday's -->
+      <div class="col-xl-4 col-md-12 d-flex">
+        <div class="card flex-fill">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-sm-8">
+                <div class="statistic-header">
+                  <h4>{{ currentDate | date : "MMMM" }} Birthdays List</h4>
+                </div>
+              </div>
+              <div class="col-sm-4 text-sm-end">
+                <div class="owl-nav company-nav nav-control"></div>
+              </div>
+            </div>
+            <div class="company-slider">
+              <owl-carousel-o [options]="companySliderOptions">
+                @for(item of birthdays;track item){
+                <ng-template carouselSlide>
+                  <!-- Company Grid -->
+                  <div
+                    class="company-grid"
+                    [ngStyle]="{
+                      'background-color': item.backgroundColor
+                    }"
+                  >
+                    <div class="company-top">
+                      <div class="company-icon">
+                        <span
+                          class="rounded-circle"
+                          [ngStyle]="{
+                            'background-color': item.backgroundColor
+                          }"
+                          >{{ getFirstLetters(item.employeeName) }}</span
+                        >
+                      </div>
+                      <div class="company-link">
+                        <a [routerLink]="routes.companies">{{
+                          item.employeeName
+                        }}</a>
+                      </div>
+                    </div>
+                    <div class="company-bottom d-flex">
+                      <ul>
+                        <li>Employee Code : {{ item.employeeCode }}</li>
+                        <li>Department : {{ item.departmentName }}</li>
+                      </ul>
+                    </div>
+                    <div class="company-bottom-links">
+                      <img
+                        src="../../../../../assets/img/bday-cake.png"
+                        alt=""
+                        class="bday-img"
+                      />
+                    </div>
+                  </div>
+                </ng-template>
+                }
+              </owl-carousel-o>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /Birthday's -->
+      <!-- Company Policy -->
+      <div class="col-xl-4 col-md-12 d-flex">
+        <div class="card flex-fill">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-sm-8">
+                <div class="statistic-header">
+                  <h4>Company Policy</h4>
+                </div>
+              </div>
+              <div class="col-sm-4 text-sm-end">
+                <div class="owl-nav company-nav nav-control"></div>
+              </div>
+            </div>
+            <div class="company-slider">
+              <owl-carousel-o [options]="companySliderOptions">
+                <ng-template carouselSlide>
+                  <!-- Company Grid -->
+                  <div class="company-grid company-soft-tertiary">
+                    <div class="company-top">
+                      <div class="company-icon">
+                        <span class="company-icon-tertiary rounded-circle"
+                          >HR</span
+                        >
+                      </div>
+                      <div class="company-link">
+                        <a [routerLink]="routes.companies">HR Policy</a>
+                      </div>
+                    </div>
+                    <div class="company-bottom d-flex">
+                      <ul>
+                        <li>Policy Name : Work policy</li>
+                        <li>Updated on : Today</li>
+                      </ul>
+                      <div class="company-bottom-links">
+                        <a href="javascript:void(0);"
+                          ><i class="la la-download"></i
+                        ></a>
+                        <a href="javascript:void(0);"
+                          ><i class="la la-eye"></i
+                        ></a>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+                <ng-template carouselSlide>
+                  <div class="company-grid company-soft-success">
+                    <div class="company-top">
+                      <div class="company-icon">
+                        <span class="company-icon-success rounded-circle"
+                          >EP</span
+                        >
+                      </div>
+                      <div class="company-link">
+                        <a [routerLink]="routes.companies">Employer Policy</a>
+                      </div>
+                    </div>
+                    <div class="company-bottom d-flex">
+                      <ul>
+                        <li>Policy Name : Parking</li>
+                        <li>Updated on : 25 Jan 2024</li>
+                      </ul>
+                      <div class="company-bottom-links">
+                        <a href="javascript:void(0);"
+                          ><i class="la la-download"></i
+                        ></a>
+                        <a href="javascript:void(0);"
+                          ><i class="la la-eye"></i
+                        ></a>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+                <ng-template carouselSlide>
+                  <div class="company-grid company-soft-info">
+                    <div class="company-top">
+                      <div class="company-icon">
+                        <span class="company-icon-info rounded-circle">LP</span>
+                      </div>
+                      <div class="company-link">
+                        <a [routerLink]="routes.companies">Leave Policy</a>
+                      </div>
+                    </div>
+                    <div class="company-bottom d-flex">
+                      <ul>
+                        <li>Policy Name : Annual Leave</li>
+                        <li>Updated on : 25 Jan 2023</li>
+                      </ul>
+                      <div class="company-bottom-links">
+                        <a href="javascript:void(0);"
+                          ><i class="la la-download"></i
+                        ></a>
+                        <a href="javascript:void(0);"
+                          ><i class="la la-eye"></i
+                        ></a>
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </owl-carousel-o>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /Company Policy -->
+    </div>
+
+    <!-- </form> -->
+
+    <!-- /Page Content -->
+  </div>
+</div>

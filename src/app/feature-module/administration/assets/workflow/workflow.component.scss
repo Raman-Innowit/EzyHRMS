@@ -1,0 +1,5 @@
+.custom-dialog-container .mat-dialog-content {
+    max-height: calc(80vh - 64px);  
+    overflow-y: auto;               
+    padding: 16px;                
+}

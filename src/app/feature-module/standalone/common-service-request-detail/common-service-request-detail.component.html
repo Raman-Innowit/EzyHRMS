@@ -1,0 +1,476 @@
+<div class="content" style="transform: none">
+    <div class="row justify-content-between align-items-center mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0">
+                    <a routerLink="/admin/service-request">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Service Request</a>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="!isLoading" style="transform: none">
+        <div class="col-xl-4 theiaStickySidebar" style="
+          position: relative;
+          overflow: visible;
+          box-sizing: border-box;
+          min-height: 1px;
+        ">
+            <div class="theiaStickySidebar" style="
+            padding-top: 0px;
+            padding-bottom: 1px;
+            position: static;
+            transform: none;
+            left: 276px;
+            top: 0px;
+          ">
+                <div class="card card-bg-1">
+                    <div class="card-body p-0">
+                        <span class="avatar avatar-xl avatar-rounded border border-2 border-white m-auto d-flex mb-2">
+                            <img [src]="'assets/img/user.jpg'" class="profileImg" alt="Img" />
+                        </span>
+                        <div class="text-center px-3 pb-3 border-bottom">
+                            <div class="mb-3">
+                                <h5 class="d-flex align-items-center justify-content-center mb-1">
+                                    {{ serviceRequestDetail.transactionNumber }}<i
+                                        class="ti ti-discount-check-filled text-success ms-1"></i>
+                                </h5>
+                                <!-- <p class="text-dark mb-1">{{ basicInfoList.aboutCompany }}</p> -->
+                                <span class="badge badge-soft-secondary fw-medium">{{
+                                    serviceRequestDetail.contactName
+                                    }}</span>
+                            </div>
+                            <div>
+                                <!-- <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="d-inline-flex align-items-center">
+                                        <i class="fa-solid fa-id-card me-2"></i>
+                                        Contact Name
+                                    </span>
+                                    <p class="text-dark">
+                                        {{ serviceRequestDetail.contactName }}
+                                    </p>
+                                </div> -->
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <h6>Basic information</h6>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span class="d-inline-flex align-items-center">
+                                            <i class="fa-solid fa-id-card me-2"></i>
+                                            Contact Name
+                                        </span>
+                                        <p class="text-dark">{{ serviceRequestDetail.contactName }}</p>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span class="d-inline-flex align-items-center">
+                                            <i class="fa-solid fa-phone me-2"></i>
+                                            Phone
+                                        </span>
+                                        <p class="text-dark">{{ serviceRequestDetail.contactMobile }}</p>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span class="d-inline-flex align-items-center">
+                                            <i class="fa-solid fa-envelope-circle-check me-2"></i>
+                                            Email
+                                        </span>
+                                        <a class="text-info d-inline-flex align-items-center">{{
+                                            serviceRequestDetail.contactEmail}}</a>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="d-inline-flex align-items-center">
+                                            <i class="fa-solid fa-location-dot me-2"></i>
+                                            Created Date
+                                        </span>
+                                        <p class="text-dark text-end">
+                                            {{ serviceRequestDetail?.createdDate | date:'dd/MM/yyyy hh:mm' :'UTC' }}
+
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between">
+                                </div>
+                                <div class="row gx-2 mt-3">
+                                    <div class="col-6">
+                                        <div>
+                                            <a [href]="'tel:' + serviceRequestDetail.contactMobile"
+                                                class="btn btn-dark w-100"><i
+                                                    class="fa-solid fa-phone-volume me-1"></i>Call</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div>
+                                            <a class="btn btn-basic w-100"><i
+                                                    class="fa-regular fa-message me-1"></i>Message</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 border-bottom">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h6>Service Information</h6>
+                                <a class="btn btn-icon btn-sm" (click)="editRequest()"><i
+                                        class="fa-regular fa-pen-to-square me-2"></i></a>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="d-inline-flex align-items-center">
+                                    <i class="fa-solid fa-arrow-up me-2"></i>
+                                    Priority
+                                </span>
+                                <p class="text-dark text-end">
+                                    {{ serviceRequestDetail.priorityName }}
+
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="d-inline-flex align-items-center">
+                                    <i class="fa-solid fa-circle me-2"></i>
+                                    Status
+                                </span>
+                                <p class="text-dark text-end">
+                                    {{ serviceRequestDetail.statusName }}
+
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="d-inline-flex align-items-center">
+                                    <i class="fa-solid fa-tools me-2"></i>
+                                    Required skill
+                                </span>
+                                <p class="text-dark text-end">
+                                    {{ serviceRequestDetail.skills| titlecase}}
+
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="d-inline-flex align-items-center">
+                                    <i class="fa-solid fa-users-cog me-2"></i>
+                                    Skill Count
+                                </span>
+                                <p class="text-dark text-end">
+                                    {{ serviceRequestDetail.skillsCount}}
+
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="d-inline-flex align-items-center">
+                                    <i class="fa-solid fa-book-open me-2"></i>
+                                    Description
+                                </span>
+                                <p class="text-dark text-end text-truncated tooltiptext">
+                                    {{ serviceRequestDetail.subject }}
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="resize-sensor" style="
+              position: absolute;
+              inset: 0px;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            ">
+                    <div class="resize-sensor-expand" style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                overflow: hidden;
+                z-index: -1;
+                visibility: hidden;
+              ">
+                        <div style="
+                  position: absolute;
+                  left: 0px;
+                  top: 0px;
+                  transition: all;
+                  width: 428px;
+                  height: 709px;
+                "></div>
+                    </div>
+                    <div class="resize-sensor-shrink" style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                overflow: hidden;
+                z-index: -1;
+                visibility: hidden;
+              ">
+                        <div style="
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  transition: 0s;
+                  width: 200%;
+                  height: 200%;
+                "></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-xl-8">
+            <div>
+                <div class="bg-white rounded">
+                    <ul class="nav nav-tabs nav-tabs-bottom nav-justified flex-wrap mb-4" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link fw-medium d-flex align-items-center justify-content-center active"
+                                href="#bottom-justified-tab2" data-bs-toggle="tab" aria-selected="false" role="tab"
+                                tabindex="-1">
+                                <i class="fa-solid fa-cube me-1"></i>
+                                Activity
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                                href="#bottom-justified-tab5" data-bs-toggle="tab" aria-selected="false" role="tab"
+                                tabindex="-1">
+                                <i class="fa-regular fa-file-lines me-1"></i>
+                                Notes
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                                href="#bottom-justified-tab7" data-bs-toggle="tab" aria-selected="false" role="tab"
+                                tabindex="-1">
+                                <i class="fa-regular fa-folder-open me-1"></i>
+                                Resumes
+                            </a>
+                        </li>
+                        <!-- <li class="nav-item" role="presentation">
+                            <a class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                                href="#bottom-justified-tab6" data-bs-toggle="tab" aria-selected="false" role="tab"
+                                tabindex="-1">
+                                <i class="fa-regular fa-folder-open me-1"></i>
+                                Candidates Cv
+                            </a>
+                        </li> -->
+                    </ul>
+                </div>
+                <div class="tab-content custom-accordion-items client-accordion">
+
+                    <div class="tab-pane active show" id="bottom-justified-tab2" role="tabpanel">
+                        <div class="accordion accordions-items-seperate">
+                            <div class="accordion-item">
+                                <div class="accordion-header" id="headingOne2">
+                                    <div class="accordion-button bg-white" data-bs-toggle="collapse"
+                                        data-bs-target="#primaryBorderOne2" aria-expanded="true"
+                                        aria-controls="primaryBorderOne2" role="button">
+                                        <h5>Activity</h5>
+                                    </div>
+                                </div>
+                                <div id="primaryBorderOne2" class="accordion-collapse collapse show border-top"
+                                    aria-labelledby="headingOne2">
+                                    <div class="accordion-body pb-0">
+                                        <app-activities [Activities]="activityList"></app-activities>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="bottom-justified-tab5" role="tabpanel">
+                        <div class="accordion accordions-items-seperate">
+                            <div class="accordion-item">
+                                <div class="accordion-header" id="headingFour2">
+                                    <div class="accordion-button collapsed" data-bs-toggle="collapse" role="button"
+                                        data-bs-target="#primaryBorderFour2" aria-expanded="true"
+                                        aria-controls="primaryBorderFour2">
+                                        <h5>Notes</h5>
+                                    </div>
+                                </div>
+                                <div id="primaryBorderFour2" class="accordion-collapse collapse show border-top"
+                                    aria-labelledby="headingFour2">
+                                    <div class="accordion-body">
+                                        <div class="text-end">
+                                            <button class="btn btn-basic btn-height" (click)="createNote()">Add
+                                                Notes</button>
+                                        </div>
+                                        <app-notes [notesList]="notesList" [totalRecords]="totalRecords"
+                                            (deleteDialog)="openDeleteNoteDialog($event)">
+                                        </app-notes>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="tab-pane" id="bottom-justified-tab6" role="tabpanel">
+                        <div class="accordion accordions-items-seperate">
+                            <div class="accordion-item">
+                                <div class="accordion-header" id="headingFive2">
+                                    <div class="accordion-button collapsed" data-bs-toggle="collapse" role="button"
+                                        data-bs-target="#primaryBorderFive2" aria-expanded="true"
+                                        aria-controls="primaryBorderFive2">
+                                        <h5>Candidates Cv</h5>
+                                    </div>
+                                </div>
+                                <div id="primaryBorderFive2" class="accordion-collapse collapse show border-top"
+                                    aria-labelledby="headingFive2">
+                                    <div class="accordion-body">
+                                        <app-documents [projectDocuments]="clientDocuments"
+                                            (multipleSelect)="onMultipleSelect($event)" (preview)="previewDoc($event)"
+                                            (deleteDialog)="openDeleteDialog($event)"></app-documents>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="tab-pane" id="bottom-justified-tab7" role="tabpanel">
+                        <div class="accordion accordions-items-seperate">
+                            <div class="accordion-item">
+                                <div class="accordion-header" id="headingFive2">
+                                    <div class="accordion-button collapsed" data-bs-toggle="collapse" role="button"
+                                        data-bs-target="#primaryBorderFive2" aria-expanded="true"
+                                        aria-controls="primaryBorderFive2">
+                                        <h5>Candidate Resumes</h5>
+                                    </div>
+                                </div>
+                                <div id="primaryBorderFive2" class="accordion-collapse collapse show border-top"
+                                    aria-labelledby="headingFive2">
+                                    <div class="accordion-body">
+                                        <div class="d-flex justify-content-end">
+                                            <a class="btn add-btn m-2" (click)="manageCandidate()"><i
+                                                    class="la la-plus-circle"></i> Add Candidate Resume</a>
+                                        </div>
+                                        <div class="Section mx-2 overflow-scroll">
+                                            <table mat-table [dataSource]="candidateList" matSort multiTemplateDataRows
+                                                matSortActive="name" class="d-table table table-bordered table-hover">
+                                                <ng-container matColumnDef="action">
+                                                    <th class="table-column-100" style="width: 10%" mat-header-cell
+                                                        *matHeaderCellDef>
+                                                        Action
+                                                    </th>
+                                                    <td class="table-column-100" style="width: 10%"
+                                                        *matCellDef="let listData">
+                                                        <a matTooltip="Download" class="text-secondary mx-3"
+                                                            (click)="previewDoc(listData, 'download')">
+                                                            <i class="fa-solid fa-download"></i>
+                                                        </a>
+                                                        <a matTooltip="Preview" class="text-secondary"
+                                                            (click)="previewDoc(listData, 'preview')">
+                                                            <i class="fa-solid fa-eye"></i>
+                                                        </a>
+                                                        <!-- <div class="dropdown dropdown-action">
+                                                            <a class="action-icon dropdown-toggle"
+                                                                data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                                    class="material-icons">more_vert</i></a> 
+                                                             <div class="dropdown-menu dropdown-menu-right" *hasClaim="'CANDID_EDIT'">
+                                                        <a (click)="openCandidateModal(listData)" class="dropdown-item">
+                                                        <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                                                        >
+                                                        <a *hasClaim="'CANDID_DEL'"
+                                                        (click)="deleteOutsource(listData?.candidateId)"
+                                                        class="dropdown-item"
+                                                        
+                                                        ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                                                        >
+                                                    </div> 
+                                                         </div> -->
+                                                    </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="name">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        Name
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">
+                                                        <span class="hyperLink"
+                                                            [routerLink]="['/admin/candidates/detail',listData?.candidateId]">
+                                                            {{ listData.firstName + ' '+listData.lastName }}
+                                                        </span>
+                                                    </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="email">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        Email
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">{{ listData.email }}
+                                                    </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="phone">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        Phone
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">{{ listData.phone }}
+                                                    </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="country">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        Country
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">{{
+                                                        listData.countryName }}</td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="state">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        State
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">{{
+                                                        listData.stateName }}</td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="city">
+                                                    <th class="table-column-150" mat-header-cell mat-sort-header
+                                                        *matHeaderCellDef>
+                                                        City
+                                                    </th>
+                                                    <td mat-cell *matCellDef="let listData">{{ listData.cityName
+                                                        }}</td>
+                                                </ng-container>
+                                                <!-- <ng-container matColumnDef="footer">
+                                                <td
+                                                    mat-footer-cell
+                                                    [attr.colspan]="columnsToDisplay.length"
+                                                    *matFooterCellDef
+                                                >
+                                                    <mat-paginator
+                                                    [length]="totalCount"
+                                                    [pageSize]="pageSize"
+                                                    [pageSizeOptions]="[1,10, 20, 30]"
+                                                    (page)="pageChange($event)"
+                                                    >
+                                                    </mat-paginator>
+                                                </td> -->
+                                                <!-- </ng-container> -->
+                                                <tr *matNoDataRow>
+                                                    <td colspan="9">
+                                                        <span class="p-4 mt-4">
+                                                            <b> No Data Found</b>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                                <tr mat-header-row *matHeaderRowDef="columnsToDisplay; sticky: true">
+                                                </tr>
+                                                <tr mat-row *matRowDef="let row; columns: columnsToDisplay">
+                                                </tr>
+                                                <!-- <tr
+                                                mat-footer-row
+                                                *matFooterRowDef="displayColumns; sticky: true"
+                                                ></tr> -->
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <app-spinner *ngIf="isLoading"></app-spinner> -->
+</div>

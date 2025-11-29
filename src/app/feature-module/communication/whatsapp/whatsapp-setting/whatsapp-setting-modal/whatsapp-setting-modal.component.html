@@ -1,0 +1,113 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title">{{data?.departmentId? 'Edit WhatsApp':'Add WhatsApp' }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+  
+    <!-- /Page Header -->
+  
+    <div class="card mb-0">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section">
+              <form [formGroup]="addWhatsAppForm">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">User Name <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addWhatsAppForm.get('userName')?.invalid &&
+                            addWhatsAppForm.get('userName')?.touched
+                          " formControlName="userName" />
+                      @if (addWhatsAppForm.get('userName')?.invalid &&
+                      addWhatsAppForm.get('userName')?.touched) {
+                      <div>
+                        @if (addWhatsAppForm.get('userName')?.invalid &&
+                        addWhatsAppForm.get('userName')?.touched) {
+                        <small class="text-danger"> *Category Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Host <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addWhatsAppForm.get('host')?.invalid &&
+                            addWhatsAppForm.get('host')?.touched
+                          " formControlName="host" />
+                      @if (addWhatsAppForm.get('host')?.invalid &&
+                      addWhatsAppForm.get('host')?.touched) {
+                      <div>
+                        @if (addWhatsAppForm.get('host')?.invalid &&
+                        addWhatsAppForm.get('host')?.touched) {
+                        <small class="text-danger"> *Category Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Port <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addWhatsAppForm.get('port')?.invalid &&
+                            addWhatsAppForm.get('port')?.touched
+                          " formControlName="port" />
+                      @if (addWhatsAppForm.get('port')?.invalid &&
+                      addWhatsAppForm.get('port')?.touched) {
+                      <div>
+                        @if (addWhatsAppForm.get('port')?.invalid &&
+                        addWhatsAppForm.get('port')?.touched) {
+                        <small class="text-danger"> *Category Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Password <span class="text-danger">*</span></label>
+                      <input class="form-control" type="password" [class.invalid]="
+                            addWhatsAppForm.get('password')?.invalid &&
+                            addWhatsAppForm.get('password')?.touched
+                          " formControlName="password" />
+                      @if (addWhatsAppForm.get('password')?.invalid &&
+                      addWhatsAppForm.get('password')?.touched) {
+                      <div>
+                        @if (addWhatsAppForm.get('password')?.invalid &&
+                        addWhatsAppForm.get('password')?.touched) {
+                        <small class="text-danger"> *Category Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+  
+                  
+  
+                </div>
+  
+                <div class="submit-section">
+                  <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                    Submit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

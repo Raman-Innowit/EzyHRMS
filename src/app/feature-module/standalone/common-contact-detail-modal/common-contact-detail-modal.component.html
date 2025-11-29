@@ -1,0 +1,81 @@
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+        <h3 class="page-title">Manage Contact Details</h3>
+        <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+    <div class="card mb-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section">
+                        <form [formGroup]="contactForm">
+                            <div class="modal-body p-0">
+                                <div class="contact-input-set">
+                                    <div class="row">
+                                        <div formArrayName="contactDetails">
+                                            <div class="form-grouprow row my-2"
+                                                *ngFor="let data of contactDetails.controls; let i = index"
+                                                [formGroupName]="i">
+                                                <div class="col-md-4">
+                                                    <div class="input-block mb-3">
+                                                        <label class="col-form-label">Name <span class="text-danger">
+                                                                *</span></label>
+                                                        <input type="text" formControlName="name"
+                                                            class="form-control" />
+                                                    </div>
+                                                    <mat-error *ngIf="
+                                                            data.get('name')?.invalid &&
+                                                            data.get('name')?.touched
+                                                          ">
+                                                        Please enter name</mat-error>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="input-block mb-3">
+                                                        <label class="col-form-label">Email <span class="text-danger">
+                                                                *</span></label>
+                                                        <input type="text" formControlName="email"
+                                                            class="form-control" />
+                                                    </div>
+                                                    <mat-error *ngIf="
+                                                            data.get('email')?.invalid &&
+                                                            data.get('email')?.touched
+                                                          ">
+                                                        Please Enter Email</mat-error>
+
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="input-block mb-3">
+                                                        <label class="col-form-label">Phone <span class="text-danger">
+                                                                *</span></label>
+                                                        <input type="text" maxlength="15" formControlName="phone"
+                                                            NumberInput class="form-control" />
+                                                    </div>
+                                                    <mat-error
+                                                        *ngIf="data.get('phone')?.invalid && data.get('phone')?.touched">
+                                                        Please Enter Phone</mat-error>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <div class="btnMargin text-danger cursor mx-3"
+                                                        *ngIf="contactDetails.controls.length>1"><i
+                                                            class="fa-regular fa-trash-can m-r-5"
+                                                            (click)="removeContactDetail(i,data)"></i></div>
+                                                </div>
+                                            </div>
+                                            <span class="addMore" *ngIf="this.data?.type == 'Save'"
+                                                (click)="addContactDetail()"> + Add More</span>
+                                        </div>
+                                        <div class="col-md-12 text-center my-3">
+                                            <button class="btn btn-primary btn-color submit-btn mt-4" type="button"
+                                                (click)="submit()">Submit</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

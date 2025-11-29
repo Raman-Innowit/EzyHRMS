@@ -1,0 +1,309 @@
+<div class="content container-fluid">
+  <div class="row"></div>
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'All Candidates'"
+      [subHeading]="'Onboarding'"
+      [currentPage]="'Candidate List'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2" *hasClaim="['EMP_EXPO']">
+        <div class="dropdown">
+          <a
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- <div class="mb-2" *hasClaim="['EMP_ADD']">
+        <a
+          class="btn add-btn d-flex align-items-center"
+          [routerLink]="'/admin/onboarding/candidate-add'"
+          ><i class="la la-plus-circle me-2"></i>Add Candidate</a
+        >
+      </div> -->
+    </div>
+  </div>
+
+  <div class="Section">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="lstCandidate"
+          matSort
+          multiTemplateDataRows
+          class="d-table table table-bordered table-hover"
+        >
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100"
+              style="width: 10%"
+              *matCellDef="let employeeList"
+            >
+              <div class="dropdown dropdown-action">
+                <a
+                  class="action-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  ><i class="material-icons">more_vert</i></a
+                >
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a
+                    class="dropdown-item"
+                    [routerLink]="[
+                      '/admin/onboarding/candidate-details',
+                      employeeList?.candidateId
+                    ]"
+                    ><i class="fa-solid fa-eye m-r-5"></i>View</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    [routerLink]="[
+                      '/admin/onboarding/candidate-edit',
+                      employeeList?.candidateId
+                    ]"
+                    ><i class="fa-solid fa-pen m-r-5"></i>Edit</a
+                  >
+
+                  <!-- <a
+                    class="dropdown-item"
+                    [routerLink]="[
+                      '/admin/onboarding/candidate-permission',
+                      employeeList?.candidateId
+                    ]"
+                    ><i class="fa-solid fa-shield m-r-5"></i>Permission</a
+                  > -->
+
+                  <a
+                    class="dropdown-item"
+                    (click)="OpenChangePasswordModal(employeeList)"
+                    ><i class="fa-solid fa-key m-r-5"></i>Change password</a
+                  >
+
+                  <a class="dropdown-item" (click)="forceLogout(employeeList)"
+                    ><i class="fa-solid fa-right-from-bracket m-r-5"></i>Force
+                    Logout</a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th class="table-column-150" mat-header-cell *matHeaderCellDef>
+              Status
+            </th>
+            <td class="table-column-150" *matCellDef="let employeeList">
+              <div class="dropdown dropdown-action">
+                <a
+                  class="dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <span
+                    class="badge d-inline-flex align-items-center badge-xs"
+                    [ngClass]="{
+                      'badge-success': employeeList.isActive,
+                      'badge-danger': !employeeList.isActive
+                    }"
+                  >
+                    <i class="fa-regular fa-circle-dot me-1"></i
+                    >{{ employeeList.isActive ? "Active" : "Inactive" }}
+                  </span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a
+                    class="colorStyle"
+                    class="dropdown-item colorStyle"
+                    (click)="
+                      openConfirmationDialog(
+                        true,
+                        employeeList.employeeId,
+                        'active'
+                      )
+                    "
+                  >
+                    <span
+                      class="badge badge-success d-inline-flex align-items-center badge-xs"
+                    >
+                      <i class="fa-regular fa-circle-dot me-1"></i>Active
+                    </span>
+                  </a>
+
+                  <a
+                    class="colorStyle"
+                    class="dropdown-item"
+                    (click)="
+                      openConfirmationDialog(
+                        false,
+                        employeeList.employeeId,
+                        'inactive'
+                      )
+                    "
+                    ><span
+                      class="badge badge-danger d-inline-flex align-items-center badge-xs"
+                    >
+                      <i class="fa-regular fa-circle-dot me-1"></i>Inactive
+                    </span></a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Candidate Name
+            </th>
+            <td
+              class="table-column-200 linkColorStyle"
+              mat-cell
+              *matCellDef="let employeeList"
+            >
+              <span
+                [routerLink]="[
+                  '/admin/onboarding/candidate-details',
+                  employeeList?.candidateId
+                ]"
+                class="hyperLink"
+                >{{
+                  employeeList.firstName + " " + employeeList.lastName
+                }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Email
+            </th>
+            <td
+              class="table-column-200 linkColorStyle"
+              mat-cell
+              *matCellDef="let employeeList"
+            >
+              {{ employeeList.email }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="phone">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Phone
+            </th>
+            <td
+              class="table-column-200 linkColorStyle"
+              mat-cell
+              *matCellDef="let employeeList"
+            >
+              {{ employeeList.mobile }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="candidateStatus">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Candidate Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let employeeList"
+            >
+              {{ employeeList.candidateStatus }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalRecord"
+                [pageSize]="pageSize"
+                (page)="loadMore($event)"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+          <tr *matNoDataRow>
+            <td colspan="12">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

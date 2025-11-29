@@ -1,0 +1,176 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+        <h3 class="page-title">{{ data?.ownerId ? "Edit Ticket" : "Add Ticket" }}</h3>
+        <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+ 
+    <!-- /Page Header -->
+    <div class="card mb-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section">
+                        <form [formGroup]="addTicketForm">
+                            <div class="modal-body p-0">
+                                <div class="contact-input-set">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label" for=""> Account
+                                                    <span class="text-danger">*</span></label>
+                                                    <mat-select
+                                                    class="custom-mat-select"
+                                                    
+                                                    placeholder="Select Account"
+                                                    formControlName="relatedToId"
+                                                    (selectionChange)="getAccountName($event.value)"
+                                                  >
+                                                    <mat-option
+                                                      *ngFor="let account of accountList"
+                                                      [value]="account.accountId"
+                                                    >
+                                                      {{ account.accountName | titlecase }}
+                                                    </mat-option>
+                                                  </mat-select>
+                                            </div>
+                                        </div>
+                                         
+                                        <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label" for="">Category
+                                                    <span class="text-danger">*</span></label>
+                                                <input class="form-control" type="text"
+                                                    formControlName="categoryName"
+                                                    placeholder="Enter Category" />
+                                                <mat-error *ngIf="
+                                addTicketForm.get('categoryName')?.invalid &&
+                                addTicketForm.get('categoryName')?.touched
+                              ">
+                                                   Category is required.</mat-error>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label" for="">Sub-Category
+                                                    <span class="text-danger">*</span></label>
+                                                <input class="form-control" type="text"
+                                                    formControlName="subCategoryName"
+                                                    placeholder="Enter Sub-Category"
+                                                    />
+                                                <mat-error *ngIf="
+                                addTicketForm.get('subCategoryName')?.invalid &&
+                                addTicketForm.get('subCategoryName')?.touched
+                              ">
+                                                    Sub category is required.</mat-error>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label">Assign To <span
+                                                        class="text-danger">*</span></label>
+                                                <mat-select class="select custom-mat-select"
+                                                    placeholder="Select Assign To" formControlName="assignToId">
+                                                    <mat-option *ngFor="let item of employeeList"
+                                                        [value]="item.employeeId">
+                                                        {{ item.employeeName | titlecase }}
+                                                    </mat-option>
+                                                </mat-select>
+
+                                            </div>
+                                        </div>
+                                     <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label">Priority <span
+                                                        class="text-danger">*</span></label>
+                                                        <mat-select formControlName="priorityId" class="custom-mat-select select" placeholder="Select Priority">
+                                                            <mat-option *ngFor="let data of leadPriority" [value]="data?.subLookUpId">{{
+                                                              data?.subLookUpName }}</mat-option>
+                                                          </mat-select>
+                                                <mat-error *ngIf="
+                                                addTicketForm.get('priorityId')?.invalid &&
+                                                addTicketForm.get('priorityId')?.touched
+                                              ">
+                                                    Priority name is required.</mat-error>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label"
+                                                  >Target Date <span class="text-danger"> *</span></label
+                                                >
+                                                <div class="cal-icon">
+                                                  <input
+                                                    [ngClass]="{
+                                                      hasError:
+                                                        (isSubmitted && c['targetEndTime'].invalid) ||
+                                                        (c['targetEndTime'].invalid &&
+                                                          (c['targetEndTime'].dirty || c['targetEndTime'].touched))
+                                                    }"
+                                                    class="form-control floating"
+                                                    bsDatepicker
+                                                    type="text"
+                                                    formControlName="targetEndTime"
+                                                    placeholder="Select  Date"
+                                                  />
+                                                  @if((isSubmitted && c['targetEndTime'].invalid) ||
+                                                  (c['targetEndTime'].invalid && (c['targetEndTime'].dirty ||
+                                                  c['targetEndTime'].touched))){
+                                                  <div class="text-danger">
+                                                    @if(c['targetEndTime'].hasError('required')){
+                                                    <small>*Date is required.</small>
+                                                    }
+                                                  </div>
+                                                  }
+                                                </div>
+                                              </div>
+                                                </div>
+                                        
+                                        <div class="col-md-5">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label" for="">Subject
+                                                    <span class="text-danger">*</span></label>
+                                                <input class="form-control" type="text" formControlName="subject"
+                                                placeholder="Enter Subject" />
+                                                <mat-error *ngIf="
+                                addTicketForm.get('subject')?.invalid &&
+                                addTicketForm.get('subject')?.touched
+                              ">
+                                                    Subject is required.</mat-error>
+                                            </div>
+                                        </div>
+                                       
+
+                                        <div class="col-md-7">
+                                            <div class="input-block mb-3">
+                                                <label class="col-form-label" for="">Description
+                                                    <span class="text-danger">*</span></label>
+                                                <input class="form-control" type="text" formControlName="description"
+                                                placeholder="Enter Description" />
+                                                <mat-error *ngIf="
+                                addTicketForm.get('description')?.invalid &&
+                                addTicketForm.get('description')?.touched
+                              ">
+                                                  Description is required.</mat-error>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="submit-section m-0">
+                                <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                                    <i class="fas" [class.fa-edit]="data?.ownerId" [class.fa-plus]="!data?.ownerId"></i>
+                                    {{ data?.ownerId ? 'Update' : 'Submit' }}
+                                  </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

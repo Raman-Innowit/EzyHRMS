@@ -1,0 +1,104 @@
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title"> {{ tittle }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+
+<div class="card mb-0">
+    <div class="card-body">
+      <form [formGroup]="expenseForm">
+        <div class="row">
+          
+          <!-- Expense Type Dropdown -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Expense Type<span class="text-danger">*</span></label>
+              <select class="form-control" formControlName="expenseType">
+                <option value="Conveyance">Conveyance</option>
+                <option value="Meals">Meals</option>
+                <option value="Accommodation">Accommodation</option>
+                <!-- Add more options as needed -->
+              </select>
+            </div>
+          </div>
+  
+          <!-- Expense Date Field -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Expense Date<span class="text-danger">*</span></label>
+              <input type="date" class="form-control" formControlName="expenseDate" />
+            </div>
+          </div>
+  
+          <!-- Amount Claimed Field -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Amount Claimed<span class="text-danger">*</span></label>
+              <input type="number" class="form-control" formControlName="amountClaimed" placeholder="Enter amount" />
+            </div>
+          </div>
+  
+          <!-- Travel Mode Dropdown -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Travel Mode</label>
+              <select class="form-control" formControlName="travelMode">
+                <option value="Auto">Auto</option>
+                <option value="Taxi">Taxi</option>
+                <option value="Bus">Bus</option>
+                <option value="Flight">Flight</option>
+                <!-- Add more options as needed -->
+              </select>
+            </div>
+          </div>
+  
+          <!-- Distance Field -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Distance (in km)</label>
+              <input type="number" class="form-control" formControlName="distance" placeholder="Enter distance" />
+            </div>
+          </div>
+  
+          <!-- OD Dropdown -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">OD</label>
+              <select class="form-control" formControlName="od">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+  
+          <!-- Outstation Dropdown -->
+          <div class="col-sm-6">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Outstation</label>
+              <select class="form-control" formControlName="outstation">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+  
+          <!-- Remarks Field -->
+          <div class="col-sm-12">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Remarks</label>
+              <textarea class="form-control" formControlName="remarks" placeholder="Enter any remarks"></textarea>
+            </div>
+          </div>
+  
+        </div>
+  
+        <!-- Submit Button -->
+        <div class="submit-section">
+          <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>

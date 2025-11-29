@@ -1,0 +1,398 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <!-- Page Header -->
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Ticket'"
+      [subHeading]="'Ticket'"
+      [currentPage]="'Ticket-List'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-2" *hasClaim="'TICKET_ADD'" >
+        <a
+          class="btn add-btn d-flex align-items-center"
+          (click)="openTicketsModal()"
+          ><i class="la la-plus-circle me-2"></i>Add Ticket</a
+        >
+      </div>
+    </div>
+  </div>
+  <!-- Page Header -->
+   <div class="section-field" *ngIf="ticketData">
+    <app-header-card-list [cardDetail]="cardData"></app-header-card-list>
+   </div>
+ <!-- <div class="row" *ngIf="ticketData">
+    <div class="col-xl-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 me-2">
+                <span
+                  class="p-2 br-10 bg-pink-transparent border border-pink d-flex align-items-center justify-content-center"
+                >
+                  <i class="fa-solid fa-users text-pink fs-18"></i>
+                </span>
+              </div>
+              <div>
+                <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Total</p>
+                <h4>{{ ticketData.total }}</h4>
+              </div>
+            </div>
+            <span
+              class="badge bg-transparent-purple d-inline-flex align-items-center fw-normal"
+            >
+              <i class="fa-solid fa-wave-square me-1"></i>
+              +19.01%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 me-2">
+                <span
+                  class="p-2 br-10 bg-success-transparent border border-success d-flex align-items-center justify-content-center"
+                >
+                  <i class="fa-solid fa-user-check fs-18"></i>
+                </span>
+              </div>
+              <div>
+                <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Open</p>
+                <h4>{{ ticketData.open }}</h4>
+              </div>
+            </div>
+            <span
+              class="badge bg-transparent-secondary text-dark d-inline-flex align-items-center fw-normal"
+            >
+              <i class="fa-solid fa-wave-square me-1"></i>
+              +19.01%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 me-2">
+                <span
+                  class="p-2 br-10 bg-danger-transparent border border-danger d-flex align-items-center justify-content-center"
+                >
+                  <i class="fa-solid fa-user-clock fs-18"></i>
+                </span>
+              </div>
+              <div>
+                <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">InProgress</p>
+                <h4>{{ ticketData.inProgress }}</h4>
+              </div>
+            </div>
+            <span
+              class="badge bg-transparent-dark text-dark d-inline-flex align-items-center fw-normal"
+            >
+              <i class="fa-solid fa-wave-square me-1"></i>
+              +19.01%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6 d-flex">
+      <div class="card flex-fill">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 me-2">
+                <span
+                  class="p-2 br-10 bg-info-transparent border border-info d-flex align-items-center justify-content-center"
+                >
+                  <i class="fa-solid fa-user-plus fs-18"></i>
+                </span>
+              </div>
+              <div>
+                <p class="fs-12 fw-medium mb-0 text-gray-5 mb-1">Close</p>
+                <h4>{{ ticketData.close }}</h4>
+              </div>
+            </div>
+            <span
+              class="badge bg-transparent-secondary text-dark d-inline-flex align-items-center fw-normal"
+            >
+              <i class="fa-solid fa-wave-square me-1"></i>
+              +19.01%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div> -->
+  <!-- /Page Header -->
+
+  <!-- cards -->
+   
+  <!-- /Page Header -->
+
+  <hr />
+  <!-- /Search Filter -->
+
+  <div class="row">
+    <div class="table-responsive">
+      <table
+        mat-table
+        [dataSource]="ticketList"
+        matSort
+        multiTemplateDataRows
+        class="d-table table table-bordered table-hover"
+      >
+        <ng-container matColumnDef="action">
+          <th
+            class="table-column-100"
+            style="width: 10%"
+            mat-header-cell
+            *matHeaderCellDef
+          >
+            Action
+          </th>
+          <td
+            class="table-column-100"
+            style="width: 10%"
+            *matCellDef="let ticketList"
+          >
+            <div class="dropdown dropdown-action">
+              <a
+                href="javascript:void(0);"
+                class="action-icon dropdown-toggle"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                ><i class="material-icons">more_vert</i></a
+              >
+              <div class="dropdown-menu dropdown-menu-right">
+                <a *hasClaim="'TICKET_VIEW'"
+                  class="dropdown-item"
+                  [routerLink]="[
+                    '/admin/crm/tickets/tickets-details',
+                    ticketList?.ticketId
+                  ]"
+                  ><i class="fa-solid fa-eye m-r-5"></i>Preview</a
+                >
+
+                <a  *hasClaim="'TICKET_EDIT'" (click)="openTicketsModal(ticketList)" class="dropdown-item"
+                  ><i class="fa-solid fa-pencil m-r-5"></i>Edit</a
+                >
+                <a *hasClaim="'TICKET_DEL'" (click)="deleteTickets(ticketList)" class="dropdown-item"
+                  ><i class="fa-regular fa-trash-can m-r-5"></i>Delete</a
+                >
+              </div>
+            </div>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="relatedToName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Name
+          </th>
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            <span class="hyperLink">{{ ticketList.relatedToName }} </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="assignToName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+          Assign To
+          </th>
+          <!-- [routerLink]="[
+          '/admin/crm/tickets/tickets-details',
+          ticketList?.ticketId
+        ]" -->
+          <td
+            class="table-column-200 linkColorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            <span >{{ ticketList.assignToName }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="categoryName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Category 
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            {{ ticketList.categoryName }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="subCategoryName">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Sub-Category
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            {{ ticketList.subCategoryName }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="priority">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+          Priority
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            {{ ticketList.priority }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="statusDesc">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Status
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+          <span class="green"
+            [ngClass]="{
+              'statusOpen': ticketList.statusDesc === 'Open',
+              'statusProgress': ticketList.statusDesc === 'Inprogress',
+              'statusClosed': ticketList.statusDesc === 'Close',
+              'statusDeferred': ticketList.statusDesc === 'Deferred',
+              'statusNew': ticketList.statusDesc === 'New',
+            }"
+            >  {{ ticketList.statusDesc }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="subject">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+            Subject
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            {{ ticketList.subject }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th
+            class="table-column-150"
+            mat-header-cell
+            mat-sort-header
+            *matHeaderCellDef
+          >
+          Description
+          </th>
+          <td
+            class="table-column-200 colorStyle"
+            mat-cell
+            *matCellDef="let ticketList"
+          >
+            {{ ticketList.description }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="footer">
+          <td
+            mat-footer-cell
+            [attr.colspan]="columnsToDisplay.length"
+            *matFooterCellDef
+          >
+            <mat-paginator
+              [length]="totalData"
+              [pageSize]="pageSize"
+              [pageSizeOptions]="[10, 20, 30]"
+            >
+            </mat-paginator>
+          </td>
+        </ng-container>
+        <tr *matNoDataRow>
+          <td colspan="9">
+            <span class="p-4 mt-4">
+              <b> No Data Found</b>
+            </span>
+          </td>
+        </tr>
+        <tr
+          mat-header-row
+          *matHeaderRowDef="columnsToDisplay; sticky: true"
+        ></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayColumns; sticky: true"></tr>
+      </table>
+    </div>
+  </div>
+</div>

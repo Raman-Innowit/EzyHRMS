@@ -1,0 +1,62 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title">{{data?.id ? (data?.type === 'state' ? 'Edit State' : (data?.type === 'country' ?'Edit Country':'Edit City')) : (data?.type === 'state' ? 'Add State' : (data?.type === 'country' ?'Add Country':'Add City'))  }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+  
+    <!-- /Page Header -->
+  
+    <div class="card mb-0">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section">
+              <form [formGroup]="addForm">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="input-block mb-3">
+                      <label class="col-form-label" for="">Name <span class="text-danger">*</span></label>
+                      <input class="form-control" type="text" [class.invalid]="
+                            addForm.get('Name')?.invalid &&
+                            addForm.get('Name')?.touched
+                          " formControlName="Name" />
+                      @if (addForm.get('Name')?.invalid &&
+                      addForm.get('Name')?.touched) {
+                      <div>
+                        @if (addForm.get('Name')?.invalid &&
+                        addForm.get('Name')?.touched) {
+                        <small class="text-danger"> *Name is required</small>
+                        }
+  
+                      </div>
+                      }
+                    </div>
+                  </div>
+  
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label for="isActive">Active</label>
+                      <select class="form-control" id="isActive" formControlName="isActive">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                      </select>
+                    </div>
+                  </div>
+  
+                </div>
+  
+                <div class="submit-section">
+                  <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                    <i class="fas" [class.fa-edit]="data?.Id" [class.fa-plus]="!data?.Id"></i>
+                    {{ data?.Id ? 'Update' : 'Submit' }}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

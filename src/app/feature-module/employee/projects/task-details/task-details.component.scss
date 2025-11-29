@@ -1,0 +1,25 @@
+.bankDetailsItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px auto;
+}
+.spanText {
+  color: #f26522;
+  padding-left: 5px;
+}
+
+.download {
+  position: absolute;
+  right: 0;
+  top: 15px;
+  height: 30px;
+  cursor: pointer;
+}
+.fa-fingerprint {
+  color: #f26522;
+}
+.table .thead-light th {
+  background-color: #e5e7eb;
+  color: #111827;
+}

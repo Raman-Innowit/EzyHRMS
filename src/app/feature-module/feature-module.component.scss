@@ -1,0 +1,41 @@
+.chat-main-row.chat-page {
+  top: 0px;
+}
+
+.clock-in-btn {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.clock-in-list .nav {
+  border: none;
+  margin: 0;
+  li {
+    margin: 0;
+    margin-right: 10px;
+  }
+}
+
+.time-tracker {
+  position: fixed;
+  z-index: 9;
+  width: -webkit-fill-available;
+}
+
+.content {
+  margin-top: 70px;
+}
+
+.userImg {
+  height: 50px;
+  border-radius: 50%;
+}
+
+.employeeHeader {
+  padding-top: 80px;
+}
+.page-wrapper {
+  left: -13px;
+  top: -12px;
+}

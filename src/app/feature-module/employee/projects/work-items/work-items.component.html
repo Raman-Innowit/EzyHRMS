@@ -1,0 +1,455 @@
+<div class="content container-fluid">
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Tasks'"
+      [subHeading]="'Projects'"
+      [currentPage]="'Task List'"
+    >
+    </app-breadcrumbs>
+
+    <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2">
+        <div class="dropdown">
+          <a
+            href="javascript:void(0);"
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mb-2">
+        <div class="dropdown">
+          <a
+            href="javascript:void(0);"
+            class="action-icon dropdown-toggle btn add-btn"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            ><i class="la la-plus-circle"></i> New Work Item</a
+          >
+          <div class="dropdown-menu dropdown-menu-right">
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'bug' }"
+              ><i class="la la-bug m-r-5"></i> Bug</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'epic' }"
+              ><i class="las la-crown m-r-5"></i> Epic</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'feature' }"
+              ><i class="las la-trophy m-r-5"></i> Feature</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'issue' }"
+              ><i class="las la-exclamation-triangle m-r-5"></i> Issue</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'task' }"
+              ><i class="las la-tasks m-r-5"></i> Task</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'test-case' }"
+              ><i class="las la-chalkboard-teacher m-r-5"></i> Test Case</a
+            >
+            <a
+              class="dropdown-item"
+              [routerLink]="['/admin/projects/create-work-item']"
+              [queryParams]="{ type: 'user-story' }"
+              ><i class="las la-book-reader m-r-5"></i> User Story</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /Page Header -->
+
+  <div
+    class="count-header d-flex align-items-center justify-content-between border"
+  >
+    <div class="dropdown">
+      <a
+        href="javascript:void(0);"
+        class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-filter me-2"></i> Filter
+      </a>
+      <div class="dropdown-menu dropdown-menu-right">
+        <a class="dropdown-item" (click)="filterList('')"
+          ><i class="fa-solid fa-list-check m-r-5"></i> All Tasks</a
+        >
+        <a class="dropdown-item" (click)="filterList('bug')"
+          ><i class="la la-bug m-r-5"></i> Bug</a
+        >
+        <a class="dropdown-item" (click)="filterList('epic')"
+          ><i class="las la-crown m-r-5"></i> Epic</a
+        >
+        <a class="dropdown-item" (click)="filterList('feature')"
+          ><i class="las la-trophy m-r-5"></i> Feature</a
+        >
+        <a class="dropdown-item" (click)="filterList('issue')"
+          ><i class="las la-exclamation-triangle m-r-5"></i> Issue</a
+        >
+        <a class="dropdown-item" (click)="filterList('task')"
+          ><i class="las la-tasks m-r-5"></i> Task</a
+        >
+        <a class="dropdown-item" (click)="filterList('testCase')"
+          ><i class="las la-chalkboard-teacher m-r-5"></i> Test Case</a
+        >
+        <a class="dropdown-item" (click)="filterList('user-story')"
+          ><i class="las la-book-reader m-r-5"></i> User Story</a
+        >
+      </div>
+    </div>
+    <div class="d-flex align-items-center">
+      @if(totalData > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Total Tasks : <span class="text-dark"> {{ totalData }} </span>
+      </p>
+      } @if(bugCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Bug : <span class="text-dark"> {{ bugCount }} </span>
+      </p>
+      } @if(epicCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Epic :
+        <span class="text-dark"> {{ epicCount }} </span>
+      </p>
+      } @if(featureCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Feature :
+        <span class="text-dark"> {{ featureCount }} </span>
+      </p>
+      } @if(issueCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Issue :
+        <span class="text-dark"> {{ issueCount }} </span>
+      </p>
+      } @if(taskCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Task :
+        <span class="text-dark"> {{ taskCount }} </span>
+      </p>
+      } @if(testCaseCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        Test Case :
+        <span class="text-dark"> {{ testCaseCount }} </span>
+      </p>
+      } @if(userStoryCount > 0){
+      <p class="mb-0 me-3 pe-3 border-end fs-14">
+        User Story :
+        <span class="text-dark"> {{ userStoryCount }} </span>
+      </p>
+      }
+    </div>
+  </div>
+  <div class="Section my-3">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="tasks"
+          matSort
+          multiTemplateDataRows
+          matSortActive="projectName"
+          class="table table-bordered table-hover grid-height"
+        >
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th
+              class="table-column-100"
+              style="width: 10%"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Action
+            </th>
+            <td
+              class="table-column-100"
+              style="width: 10%"
+              *matCellDef="let tasks"
+            >
+              <div class="dropdown dropdown-action">
+                <a
+                  href="javascript:void(0);"
+                  class="action-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="material-icons">more_vert</i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a
+                    class="dropdown-item"
+                    [routerLink]="['/admin/projects/edit-work-item', tasks.id]"
+                    ><i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+                  >
+                  <a class="dropdown-item" (click)="openDeleteDialog(tasks.id)"
+                    ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+                  >
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="taskName">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Task
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let tasks">
+              {{ tasks.taskSubject | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="transactionNumber">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Task Code
+            </th>
+            <td class="table-column-150" mat-cell *matCellDef="let tasks">
+              <a
+                class="hyperLink"
+                [routerLink]="['/admin/projects/task-details', tasks.id]"
+                >{{ tasks.transactionNumber }}
+              </a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="projectName">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Project
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let tasks">
+              <a
+                [routerLink]="[
+                  '/admin/projects/project-details',
+                  tasks.relatedToId
+                ]"
+                class="hyperLink"
+              >
+                {{ tasks.relatedToName }}
+              </a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="ownerName">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Owner
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let tasks">
+              {{ tasks.ownerName | titlecase }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="assignedTo">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Assigned To
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let tasks">
+              {{ tasks.assignToName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="workItemType">
+            <th
+              class="table-column-150"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Work Item
+            </th>
+            <td class="table-column-150" mat-cell *matCellDef="let tasks">
+              <span
+                class="badge rounded-pill"
+                [ngClass]="{
+              'bg-danger': tasks.workItemType === 'bug',
+              'bg-warning': tasks.workItemType === 'issue',
+              'bg-info': tasks.workItemType === 'task',
+              'bg-dark': tasks.workItemType === 'epic',
+              'bg-success': tasks.workItemType === 'feature',
+              'bg-primary': tasks.workItemType === 'testCase',
+              'bg-secondary': tasks.workItemType === 'user-story',
+            }"
+                >{{ tasks.workItemType | titlecase }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Status
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let tasks"
+            >
+              <span
+                class="badge rounded-pill"
+                [ngClass]="{
+                  'bg-success': tasks.taskStatusDesc.toLowerCase() === 'open',
+                  'bg-warning': tasks.taskStatusDesc.toLowerCase() === 'inprogress',
+                  'bg-danger': tasks.taskStatusDesc.toLowerCase() === 'close',
+                }"
+                >{{ tasks.taskStatusDesc | titlecase }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="priority">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Priority
+            </th>
+            <td
+              class="table-column-200 colorStyle"
+              mat-cell
+              *matCellDef="let projects"
+            >
+              <span
+                class="badge rounded-pill"
+                [ngClass]="{
+                'bg-danger': projects.priorityName === 'high',
+                'bg-warning': projects.priorityName === 'medium',
+                'bg-primary': projects.priorityName === 'low',
+                'bg-dark': projects.priorityName === 'critical',
+              }"
+                >{{ projects.priorityName | titlecase }}</span
+              >
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Description
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let tasks">
+              <span [matTooltip]="tasks.taskDescription">
+                {{ tasks.taskDescription }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                [pageSizeOptions]="[10, 20, 30]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

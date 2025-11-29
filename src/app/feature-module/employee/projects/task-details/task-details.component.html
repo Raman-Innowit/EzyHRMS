@@ -1,0 +1,802 @@
+<div class="content" style="transform: none">
+  <div class="row justify-content-between align-items-center mb-4">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0">
+          <a routerLink="/admin/projects/work-items">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to List</a
+          >
+        </h6>
+        @if(taskDetails){
+        <div class="text-end">
+          <a
+            [routerLink]="['/admin/projects/edit-work-item', taskDetails.id]"
+            class="btn add-btn"
+            ><i class="fa-regular fa-pen-to-square me-1"></i>Edit Task</a
+          >
+        </div>
+        }
+      </div>
+    </div>
+    <div
+      class="resize-sensor"
+      style="
+        position: absolute;
+        inset: 0px;
+        overflow: hidden;
+        z-index: -1;
+        visibility: hidden;
+      "
+    >
+      <div
+        class="resize-sensor-expand"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          overflow: hidden;
+          z-index: -1;
+          visibility: hidden;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            transition: all;
+            width: 428px;
+            height: 709px;
+          "
+        ></div>
+      </div>
+      <div
+        class="resize-sensor-shrink"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          overflow: hidden;
+          z-index: -1;
+          visibility: hidden;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: 0s;
+            width: 200%;
+            height: 200%;
+          "
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xl-4">
+      <div class="col-xl-12 col-lg-12 d-flex">
+        <div class="card flex-fill">
+          <div class="card-body">
+            <div class="mb-3 text-center">
+              @if(taskDetails){
+              <h6 class="fw-medium text-gray-5 mb-2">
+                {{ taskDetails.transactionNumber }}
+              </h6>
+              } @if(!isRunning){
+              <h4>Task timer not start yet.</h4>
+              }@else {
+              <h4>08:35 AM, 11 Mar 2025</h4>
+              }
+            </div>
+            <div class="punch-info">
+              <div class="punch-hours">00:00</div>
+            </div>
+
+            <div class="text-center">
+              @if((!isRunning && !isBreakRunning) || isRunning){
+              <div class="badge badge-md badge-primary mb-3">
+                Production : 0.00 hrs
+              </div>
+              } @if(isBreakRunning){
+              <div class="badge badge-md badge-secondary mb-3">
+                Break : {{ breakElapsedTime }}
+              </div>
+              }
+
+              <div class="d-flex justify-content-between gap-3">
+                @if(isBreakRunning){
+                <a class="btn btn-danger w-100" (click)="endBreak()"
+                  ><i class="fa-solid fa-mug-saucer me-2"></i>End</a
+                >
+                } @if (!isRunning && !isBreakRunning) {
+                <a class="btn btn-secondary w-100" (click)="startTimer()"
+                  ><i class="fa-solid fa-play me-2"></i>Start</a
+                >
+                } @if(isRunning){
+                <a class="btn add-btn w-100" (click)="pauseTimer()"
+                  ><i class="fa-solid fa-pause me-2"></i>Pause</a
+                >
+                }
+                <a class="btn btn-dark w-100" (click)="stopTimer()"
+                  ><i class="fa-solid fa-stop me-2"></i>Stop</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body pb-1">
+          @if(taskDetails){
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap row-gap-3 mb-4"
+          >
+            <div>
+              <h4 class="mb-1">
+                {{ taskDetails.taskSubject | titlecase }}
+              </h4>
+              <p>
+                Priority :
+                <span class="badge badge-danger"
+                  ><i class="fa-solid fa-circle me-1 fs-6"></i
+                  >{{ taskDetails.priorityName | titlecase }}</span
+                >
+              </p>
+            </div>
+          </div>
+          <div class="row align-items-center">
+            <div class="col-sm-12">
+              <div class="mb-3">
+                <h6 class="mb-1">Description</h6>
+                <p>
+                  {{ taskDetails.taskDescription | titlecase }}
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <h6 class="d-flex align-items-center mb-3">
+                <i class="fa-regular fa-user me-2"></i>Assignees
+              </h6>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center mb-3">
+                <div
+                  class="bg-gray-100 p-1 rounded d-flex align-items-center me-2"
+                >
+                  <h6 class="fs-12">
+                    {{ taskDetails.assignToName | titlecase }}
+                  </h6>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <h6 class="d-flex align-items-center mb-3">
+                <i class="fa-regular fa-circle-dot me-2"></i>Status
+              </h6>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center mb-3">
+                <p class="badge task-tag bg-success rounded-pill me-2 mb-0">
+                  {{ taskDetails.taskStatusDesc | titlecase }}
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <h6 class="d-flex align-items-center mb-3">
+                <i class="fa-solid fa-hourglass me-2"></i>Sub Status
+              </h6>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center mb-3">
+                <p class="badge task-tag bg-info rounded-pill me-2 mb-0">
+                  {{ taskDetails.taskStatusReasonDesc | titlecase }}
+                </p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <h6 class="d-flex align-items-center mb-3">
+                <i class="fa-regular fa-bookmark me-2"></i>Target End Date
+              </h6>
+            </div>
+            <div class="col-sm-6">
+              <div class="mb-3">
+                <p>
+                  {{ taskDetails.targetEndTime | date }}
+                </p>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-8">
+      <div>
+        <div class="bg-white rounded">
+          <ul
+            class="nav nav-tabs nav-tabs-bottom nav-justified flex-wrap"
+            role="tablist"
+          >
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center active"
+                href="#overview"
+                data-bs-toggle="tab"
+                aria-selected="true"
+                role="tab"
+                (click)="tabChange('overview')"
+              >
+                <i class="fa-regular fa-star me-1"></i>
+                Overview
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#activities"
+                data-bs-toggle="tab"
+                aria-selected="true"
+                role="tab"
+                (click)="tabChange('activities')"
+              >
+                <i class="fa-solid fa-square-person-confined me-1"></i>
+                Activities
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#notes"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('notes')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-file-lines me-1"></i>
+                Notes
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#documents"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('documents')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-folder-open me-1"></i>
+                Documents
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content custom-accordion-items client-accordion">
+          <div class="tab-pane active show" id="overview" role="tabpanel">
+            @if(activeTab === 'overview'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingActivity1">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderActivity1"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderActivity1"
+                  >
+                    <h5>Overview</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderActivity1"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingActivity1"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      <div class="col-xl-12 col-lg-12 d-flex">
+                        <div class="row flex-fill">
+                          <div class="col-xl-3 col-md-6">
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="border-bottom mb-2 pb-2">
+                                  <span class="avatar avatar-sm bg-primary mb-2"
+                                    ><i class="fa-solid fa-stopwatch"></i
+                                  ></span>
+                                  <h2 class="mb-2">
+                                    8.36 /
+                                    <span class="fs-20 text-gray-5"> 9</span>
+                                  </h2>
+                                  <p class="fw-medium text-truncate">
+                                    Total Hours Today
+                                  </p>
+                                </div>
+                                <div>
+                                  <p class="d-flex align-items-center fs-13">
+                                    <span
+                                      class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2"
+                                    >
+                                      <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                    <span>5% This Week</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-xl-3 col-md-6">
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="border-bottom mb-2 pb-2">
+                                  <span class="avatar avatar-sm bg-dark mb-2"
+                                    ><i class="fa-regular fa-clock"></i
+                                  ></span>
+                                  <h2 class="mb-2">
+                                    10 /
+                                    <span class="fs-20 text-gray-5"> 40</span>
+                                  </h2>
+                                  <p class="fw-medium text-truncate">
+                                    Total Hours Week
+                                  </p>
+                                </div>
+                                <div>
+                                  <p class="d-flex align-items-center fs-13">
+                                    <span
+                                      class="avatar avatar-xs rounded-circle bg-success flex-shrink-0 me-2"
+                                    >
+                                      <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                    <span>7% Last Week</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-xl-3 col-md-6">
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="border-bottom mb-2 pb-2">
+                                  <span class="avatar avatar-sm bg-info mb-2"
+                                    ><i class="fa-regular fa-calendar"></i
+                                  ></span>
+                                  <h2 class="mb-2">
+                                    75 /
+                                    <span class="fs-20 text-gray-5"> 98</span>
+                                  </h2>
+                                  <p class="fw-medium text-truncate">
+                                    Total Hours Month
+                                  </p>
+                                </div>
+                                <div>
+                                  <p
+                                    class="d-flex align-items-center fs-13 text-truncate"
+                                  >
+                                    <span
+                                      class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2"
+                                    >
+                                      <i class="fa-solid fa-arrow-down"></i>
+                                    </span>
+                                    <span>8% Last Month</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-xl-3 col-md-6">
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="border-bottom mb-2 pb-2">
+                                  <span class="avatar avatar-sm bg-pink mb-2"
+                                    ><i class="fa-regular fa-calendar-check"></i
+                                  ></span>
+                                  <h2 class="mb-2">
+                                    16 /
+                                    <span class="fs-20 text-gray-5"> 28</span>
+                                  </h2>
+                                  <p class="fw-medium text-truncate">
+                                    Overtime this Month
+                                  </p>
+                                </div>
+                                <div>
+                                  <p
+                                    class="d-flex align-items-center fs-13 text-truncate"
+                                  >
+                                    <span
+                                      class="avatar avatar-xs rounded-circle bg-danger flex-shrink-0 me-2"
+                                    >
+                                      <i class="fa-solid fa-arrow-down"></i>
+                                    </span>
+                                    <span>6% Last Month</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-12">
+                            <div class="card">
+                              <div class="card-body">
+                                <div class="row">
+                                  <div class="col-xl-3">
+                                    <div class="mb-3">
+                                      <p class="d-flex align-items-center mb-1">
+                                        <i
+                                          class="fa-solid fa-circle text-dark-transparent fs-6 me-1"
+                                        ></i>
+                                        Total Working hours
+                                      </p>
+                                      <h3>12h 36m</h3>
+                                    </div>
+                                  </div>
+                                  <div class="col-xl-3">
+                                    <div class="mb-3">
+                                      <p class="d-flex align-items-center mb-1">
+                                        <i
+                                          class="fa-solid fa-circle text-success fs-6 me-1"
+                                        ></i>
+                                        Productive Hours
+                                      </p>
+                                      <h3>08h 36m</h3>
+                                    </div>
+                                  </div>
+                                  <div class="col-xl-3">
+                                    <div class="mb-3">
+                                      <p class="d-flex align-items-center mb-1">
+                                        <i
+                                          class="fa-solid fa-circle text-warning fs-6 me-1"
+                                        ></i>
+                                        Break hours
+                                      </p>
+                                      <h3>22m 15s</h3>
+                                    </div>
+                                  </div>
+                                  <div class="col-xl-3">
+                                    <div class="mb-3">
+                                      <p class="d-flex align-items-center mb-1">
+                                        <i
+                                          class="fa-solid fa-circle text-info fs-6 me-1"
+                                        ></i>
+                                        Overtime
+                                      </p>
+                                      <h3>02h 15m</h3>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-md-12">
+                                    <div
+                                      class="progress bg-transparent-dark mb-3"
+                                      style="height: 24px"
+                                    >
+                                      <div
+                                        class="progress-bar bg-white rounded"
+                                        role="progressbar"
+                                        style="width: 18%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-success rounded me-2"
+                                        role="progressbar"
+                                        style="width: 18%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-warning rounded me-2"
+                                        role="progressbar"
+                                        style="width: 5%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-success rounded me-2"
+                                        role="progressbar"
+                                        style="width: 28%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-warning rounded me-2"
+                                        role="progressbar"
+                                        style="width: 17%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-success rounded me-2"
+                                        role="progressbar"
+                                        style="width: 22%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-warning rounded me-2"
+                                        role="progressbar"
+                                        style="width: 5%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-info rounded me-2"
+                                        role="progressbar"
+                                        style="width: 3%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-info rounded"
+                                        role="progressbar"
+                                        style="width: 2%"
+                                      ></div>
+                                      <div
+                                        class="progress-bar bg-white rounded"
+                                        role="progressbar"
+                                        style="width: 18%"
+                                      ></div>
+                                    </div>
+                                  </div>
+                                  <div class="co-md-12">
+                                    <div
+                                      class="d-flex align-items-center justify-content-between flex-wrap row-gap-2"
+                                    >
+                                      <span class="fs-10">06:00</span>
+                                      <span class="fs-10">07:00</span>
+                                      <span class="fs-10">08:00</span>
+                                      <span class="fs-10">09:00</span>
+                                      <span class="fs-10">10:00</span>
+                                      <span class="fs-10">11:00</span>
+                                      <span class="fs-10">12:00</span>
+                                      <span class="fs-10">01:00</span>
+                                      <span class="fs-10">02:00</span>
+                                      <span class="fs-10">03:00</span>
+                                      <span class="fs-10">04:00</span>
+                                      <span class="fs-10">05:00</span>
+                                      <span class="fs-10">06:00</span>
+                                      <span class="fs-10">07:00</span>
+                                      <span class="fs-10">08:00</span>
+                                      <span class="fs-10">09:00</span>
+                                      <span class="fs-10">10:00</span>
+                                      <span class="fs-10">11:00</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingThree2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderThree2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderThree2"
+                  >
+                    <h5>Working Details</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderThree2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingThree2"
+                >
+                  <div class="accordion-body">
+                    <table
+                      class="table datatable dataTable no-footer"
+                      id="DataTables_Table_0"
+                      aria-describedby="DataTables_Table_0_info"
+                    >
+                      <thead class="thead-light">
+                        <tr>
+                          <th
+                            class="sorting sorting_asc"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-sort="ascending"
+                            aria-label="Date: activate to sort column descending"
+                            style="width: 132.562px"
+                          >
+                            Date
+                          </th>
+                          <th
+                            class="sorting"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-label="Check In: activate to sort column ascending"
+                            style="width: 104.8px"
+                          >
+                            Start Time
+                          </th>
+
+                          <th
+                            class="sorting"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-label="Check Out: activate to sort column ascending"
+                            style="width: 112.575px"
+                          >
+                            Stop Time
+                          </th>
+                          <th
+                            class="sorting"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-label="Break: activate to sort column ascending"
+                            style="width: 79.925px"
+                          >
+                            Break
+                          </th>
+
+                          <th
+                            class="sorting"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-label="Overtime: activate to sort column ascending"
+                            style="width: 102.062px"
+                          >
+                            Overtime
+                          </th>
+                          <th
+                            class="sorting"
+                            tabindex="0"
+                            aria-controls="DataTables_Table_0"
+                            rowspan="1"
+                            colspan="1"
+                            aria-label="Production Hours: activate to sort column ascending"
+                            style="width: 178.613px"
+                          >
+                            Production Hours
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="odd">
+                          <td>02 Sep 2024</td>
+                          <td>09:00 AM</td>
+                          <td>09:17 PM</td>
+                          <td>14 Min</td>
+                          <td>45 Min</td>
+                          <td>
+                            <span
+                              class="badge badge-success d-inline-flex align-items-center"
+                            >
+                              <i class="fa-regular fa-clock me-1"></i>8.35Hrs
+                            </span>
+                          </td>
+                        </tr>
+                        <tr class="even">
+                          <td>10 Oct 2024</td>
+                          <td>09:00 AM</td>
+                          <td>07:27 PM</td>
+                          <td>30 Min</td>
+                          <td>15 Min</td>
+                          <td>
+                            <span
+                              class="badge badge-success d-inline-flex align-items-center"
+                            >
+                              <i class="fa-regular fa-clock me-1"></i>8.35Hrs
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="activities" role="tabpanel">
+            @if(activeTab === 'activities'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingActivity1">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderActivity1"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderActivity1"
+                  >
+                    <h5>Activities</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderActivity1"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingActivity1"
+                >
+                  <div class="accordion-body">
+                    <app-activities
+                      [Activities]="taskActivities"
+                    ></app-activities>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="notes" role="tabpanel">
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFour2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFour2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFour2"
+                  >
+                    <h5>Notes</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFour2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFour2"
+                >
+                  <div class="accordion-body">
+                    <app-notes
+                      [notesList]="notesList"
+                      [totalRecords]="totalRecords"
+                      (createBtnClick)="createNote()"
+                      (deleteDialog)="openDeleteNoteDialog($event)"
+                    >
+                    </app-notes>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="documents" role="tabpanel">
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFive2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFive2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFive2"
+                  >
+                    <h5>Documents</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFive2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFive2"
+                >
+                  <div class="accordion-body">
+                    <app-documents
+                      [projectDocuments]="taskDocuments"
+                      (multipleSelect)="onMultipleSelect($event)"
+                      (preview)="previewDoc($event)"
+                      (deleteDialog)="openDeleteDialog($event)"
+                    ></app-documents>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

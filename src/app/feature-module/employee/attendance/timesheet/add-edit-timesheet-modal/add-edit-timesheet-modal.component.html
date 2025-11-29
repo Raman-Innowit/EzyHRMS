@@ -1,0 +1,210 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="timesheetForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Date <span class="text-danger">*</span></label
+          >
+          <div class="cal-icon">
+            <input
+              class="form-control floating datetimepicker"
+              bsDatepicker
+              [maxDate]="minDate"
+              type="text"
+              formControlName="date"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >From Time <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['fromTime'].invalid) ||
+                (c['fromTime'].invalid &&
+                  (c['fromTime'].dirty || c['fromTime'].touched))
+            }"
+            class="form-control"
+            placeholder="Pick From Time"
+            formControlName="fromTime"
+            [ngxMatTimepicker]="fPicker"
+          />
+          <ngx-mat-timepicker #fPicker></ngx-mat-timepicker>
+          <div *ngIf="isSubmitted && c['fromTime'].invalid" class="text-danger">
+            <small>*From Time is required.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >To Time <span class="text-danger"> *</span></label
+          >
+          <input
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['toTime'].invalid) ||
+                (c['toTime'].invalid &&
+                  (c['toTime'].dirty || c['toTime'].touched))
+            }"
+            class="form-control"
+            placeholder="Pick To Time"
+            formControlName="toTime"
+            [ngxMatTimepicker]="tPicker"
+          />
+          <ngx-mat-timepicker #tPicker></ngx-mat-timepicker>
+          <div *ngIf="isSubmitted && c['toTime'].invalid" class="text-danger">
+            <small>*To Time is required.</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Project <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['project'].invalid) ||
+                (c['project'].invalid &&
+                  (c['project'].dirty || c['project'].touched))
+            }"
+            placeholder="Select Project"
+            formControlName="project"
+            (selectionChange)="getTaskList($event.value)"
+          >
+            <mat-option
+              *ngFor="let project of projects"
+              [value]="project.projectId"
+            >
+              {{ project.projectName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['project'].invalid) || (c['project'].invalid &&
+          (c['project'].dirty || c['project'].touched))){
+          <div class="text-danger">
+            @if(c['project'].hasError('required')){
+            <small>*Project is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Task <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['task'].invalid) ||
+                (c['task'].invalid && (c['task'].dirty || c['task'].touched))
+            }"
+            placeholder="Select Task"
+            formControlName="task"
+            (selectionChange)="getTransactionNumber($event.value)"
+          >
+            <mat-option *ngFor="let task of tasks" [value]="task.id">
+              {{ task.taskSubject | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['task'].invalid) || (c['task'].invalid &&
+          (c['task'].dirty || c['task'].touched))){
+          <div class="text-danger">
+            @if(c['task'].hasError('required')){
+            <small>*Task is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Action Type <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['actionType'].invalid) ||
+                (c['actionType'].invalid &&
+                  (c['actionType'].dirty || c['actionType'].touched))
+            }"
+            placeholder="Select To Time"
+            formControlName="actionType"
+          >
+            <mat-option
+              *ngFor="let type of actionTypes"
+              [value]="type.lookUpName"
+            >
+              {{ type.lookUpName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['actionType'].invalid) ||
+          (c['actionType'].invalid && (c['actionType'].dirty ||
+          c['actionType'].touched))){
+          <div class="text-danger">
+            @if(c['actionType'].hasError('required')){
+            <small>*Action Type is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-lg-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Remark <span class="text-danger">*</span></label
+          >
+          <textarea
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['remark'].invalid) ||
+                (c['remark'].invalid &&
+                  (c['remark'].dirty || c['remark'].touched))
+            }"
+            rows="3"
+            formControlName="remark"
+            placeholder="Type here..."
+          ></textarea>
+          @if((isSubmitted && c['remark'].invalid) || (c['remark'].invalid &&
+          (c['remark'].dirty || c['remark'].touched))){
+          <div class="text-danger">
+            @if(c['remark'].hasError('required')){
+            <small>*Remark is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="submit-section text-end">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-3"
+        type="button"
+        (click)="submit()"
+      >
+        {{ timesheetId ? "Update" : "Submit" }}
+      </button>
+    </div>
+  </form>
+</div>

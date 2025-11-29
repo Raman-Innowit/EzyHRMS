@@ -1,0 +1,417 @@
+<div class="content" style="transform: none">
+  <div class="row justify-content-between align-items-center mb-3">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0">
+          <a routerLink="/admin/candidates">
+            <i class="fa-solid fa-arrow-left me-2"></i>Candidate</a
+          >
+        </h6>
+        <div class="text-end">
+          <div class="dropdown">
+            <a
+              href="javascript:void(0);"
+              class="d-inline-flex align-items-center preview-avatar preview-avatar-lg preview-avatar-rounded bg-primary"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fa-solid fa-plus text-white"></i>
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end bg-gray-900 dropdown-menu-md dropdown-menu-dark p-3"
+            >
+              <li>
+                <a
+                  (click)="createNote()"
+                  class="dropdown-item rounded-1 d-flex align-items-center"
+                >
+                  <span
+                    class="preview-avatar preview-avatar-md bg-gray-800 flex-shrink-0 me-2"
+                    ><i class="fa-regular fa-file-lines"></i
+                  ></span>
+                  <div>
+                    <h6 class="fw-medium text-dark mb-1">Add Note</h6>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" *ngIf="!isLoading" style="transform: none">
+    <div
+      class="col-xl-4 theiaStickySidebar"
+      style="
+        position: relative;
+        overflow: visible;
+        box-sizing: border-box;
+        min-height: 1px;
+      "
+    >
+      <div
+        class="theiaStickySidebar"
+        style="
+          padding-top: 0px;
+          padding-bottom: 1px;
+          position: static;
+          transform: none;
+          left: 276px;
+          top: 0px;
+        "
+      >
+        <div class="card card-bg-1">
+          <div class="card-body p-0">
+            <span class="avatar avatar-xl avatar-rounded m-auto d-flex mb-2">
+              <img
+                [src]="base64Image || 'assets/img/user.jpg'"
+                class="profileImg"
+                alt="Img"
+              />
+            </span>
+            <div class="text-center px-3 pb-3 border-bottom">
+              <div class="mb-3">
+                <h5
+                  class="d-flex align-items-center justify-content-center mb-1"
+                >
+                  {{ candidateDetail.clientName | titlecase
+                  }}<i
+                    class="ti ti-discount-check-filled text-success ms-1"
+                  ></i>
+                </h5>
+              </div>
+              <div>
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <span class="d-inline-flex align-items-center">
+                    <i class="fa-solid fa-id-card me-2"></i>
+                    Account Name
+                  </span>
+                  <p class="text-dark text-truncated tooltiptext">
+                    {{ candidateDetail.accountName }}
+                  </p>
+                </div>
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <span class="d-inline-flex align-items-center">
+                    <i class="fa-solid fa-location-dot me-2"></i>
+                    Location
+                  </span>
+                  <p class="text-dark">
+                    {{ candidateDetail.locationName }}
+                  </p>
+                </div>
+                <div
+                  class="d-flex align-items-center justify-content-between"
+                ></div>
+                <div class="row gx-2 mt-3">
+                  <div class="col-6">
+                    <div>
+                      <a
+                        [href]="'tel:' + candidateDetail.phone"
+                        class="btn btn-dark w-100"
+                        ><i class="fa-solid fa-phone-volume me-1"></i>Call</a
+                      >
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div>
+                      <a class="btn btn-basic w-100"
+                        ><i class="fa-regular fa-message me-1"></i>Message</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 border-bottom">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Basic information</h6>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-phone me-2"></i>
+                  Phone
+                </span>
+                <p class="text-dark">{{ candidateDetail.phone }}</p>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-envelope-circle-check me-2"></i>
+                  Email
+                </span>
+                <a class="text-info d-inline-flex align-items-center">{{
+                  candidateDetail.email
+                }}</a>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-location-dot me-2"></i>
+                  Address
+                </span>
+                <p class="text-dark text-end text-truncated tooltiptext">
+                  {{ candidateDetail.clientAddress }}
+
+                  {{ candidateDetail.cityName }},
+                  {{ candidateDetail.stateName }},
+                  {{ candidateDetail.countryName }}
+                </p>
+              </div>
+            </div>
+            <div class="p-3 d-none">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Contact Detail</h6>
+                <a
+                  class="btn btn-icon btn-sm"
+                  (click)="openOutsourceClientModal()"
+                  ><i class="fa-regular fa-pen-to-square me-2"></i
+                ></a>
+              </div>
+              <div class="" *ngFor="let item of candidateDetail?.requestParam">
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <h6>Name</h6>
+                  <span>{{ item?.firstName + " " + item?.lastName }}</span>
+                </div>
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <h6>Phone</h6>
+                  <span>{{ item?.phone }}</span>
+                </div>
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <h6>Email</h6>
+                  <span>{{ item?.email }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="resize-sensor"
+          style="
+            position: absolute;
+            inset: 0px;
+            overflow: hidden;
+            z-index: -1;
+            visibility: hidden;
+          "
+        >
+          <div
+            class="resize-sensor-expand"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                transition: all;
+                width: 428px;
+                height: 709px;
+              "
+            ></div>
+          </div>
+          <div
+            class="resize-sensor-shrink"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                transition: 0s;
+                width: 200%;
+                height: 200%;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-8">
+      <div>
+        <div class="bg-white rounded">
+          <ul
+            class="nav nav-tabs nav-tabs-bottom nav-justified flex-wrap"
+            role="tablist"
+          >
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center active"
+                href="#bottom-justified-tab2"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                tabindex="-1"
+              >
+                <i class="fa-solid fa-cube me-1"></i>
+                Activity
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#bottom-justified-tab5"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-file-lines me-1"></i>
+                Notes
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#bottom-justified-tab6"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-folder-open me-1"></i>
+                Documents
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content custom-accordion-items client-accordion">
+          <div
+            class="tab-pane active show"
+            id="bottom-justified-tab2"
+            role="tabpanel"
+          >
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingOne2">
+                  <div
+                    class="accordion-button bg-white"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#primaryBorderOne2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderOne2"
+                    role="button"
+                  >
+                    <h5>Activity</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderOne2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingOne2"
+                >
+                  <div class="accordion-body pb-0">
+                    <app-activities
+                      [Activities]="activityList"
+                    ></app-activities>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="bottom-justified-tab5" role="tabpanel">
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFour2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFour2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFour2"
+                  >
+                    <h5>Notes</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFour2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFour2"
+                >
+                  <div class="accordion-body">
+                    <app-notes
+                      [notesList]="notesList"
+                      [totalRecords]="totalRecords"
+                      (deleteDialog)="openDeleteNoteDialog($event)"
+                    >
+                    </app-notes>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane" id="bottom-justified-tab6" role="tabpanel">
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFive2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFive2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFive2"
+                  >
+                    <h5>Documents</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFive2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFive2"
+                >
+                  <div class="accordion-body">
+                    <app-documents
+                      [projectDocuments]="clientDocuments"
+                      (multipleSelect)="onMultipleSelect($event)"
+                      (preview)="previewDoc($event)"
+                      (deleteDialog)="openDeleteDialog($event)"
+                    ></app-documents>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-loader *ngIf="isLoading"></app-loader>
+</div>

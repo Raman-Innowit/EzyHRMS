@@ -1,0 +1,142 @@
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title"> {{ tittle }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+    
+<div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <form [formGroup]="addOdForm">
+            <div class="row">
+              <!-- Date Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Date <span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="date"
+                    [class.invalid]="addOdForm.get('date')?.invalid && addOdForm.get('date')?.touched"
+                    formControlName="date"
+                  />
+                  <div *ngIf="addOdForm.get('date')?.invalid && addOdForm.get('date')?.touched">
+                    <small class="text-danger">*Date is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- From Time Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">From Time</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOdForm.get('formTime')?.invalid && addOdForm.get('formTime')?.touched"
+                    formControlName="formTime"
+                  />
+                  <div *ngIf="addOdForm.get('formTime')?.invalid && addOdForm.get('formTime')?.touched">
+                    <small class="text-danger">*From Time is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- To Time Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">To Time <span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOdForm.get('toTime')?.invalid && addOdForm.get('toTime')?.touched"
+                    formControlName="toTime"
+                  />
+                  <div *ngIf="addOdForm.get('toTime')?.invalid && addOdForm.get('toTime')?.touched">
+                    <small class="text-danger">*To Time is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- From Location Dropdown -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">From Location</label>
+                  <mat-select
+                    class="custom-mat-select"
+                    [class.invalid]="addOdForm.get('actionType')?.invalid && addOdForm.get('actionType')?.touched"
+                    formControlName="actionType"
+                    placeholder="Select Location"
+                  >
+                    <mat-option value="Remote">Remote</mat-option>
+                    <mat-option value="Phone">Phone</mat-option>
+                    <mat-option value="Desk">Desk</mat-option>
+                    <mat-option value="Meeting">Meeting</mat-option>
+                  </mat-select>
+                  <div *ngIf="addOdForm.get('actionType')?.invalid && addOdForm.get('actionType')?.touched">
+                    <small class="text-danger">*From Location Type is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- To Location Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">To Location <span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOdForm.get('location')?.invalid && addOdForm.get('location')?.touched"
+                    formControlName="location"
+                  />
+                  <div *ngIf="addOdForm.get('location')?.invalid && addOdForm.get('location')?.touched">
+                    <small class="text-danger">*To Location is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- Service Request Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Service Request</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOdForm.get('service')?.invalid && addOdForm.get('service')?.touched"
+                    formControlName="service"
+                  />
+                  <div *ngIf="addOdForm.get('service')?.invalid && addOdForm.get('service')?.touched">
+                    <small class="text-danger">*Service Request is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- Remarks Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Remarks</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOdForm.get('remark')?.invalid && addOdForm.get('remark')?.touched"
+                    formControlName="remark"
+                  />
+                  <div *ngIf="addOdForm.get('remark')?.invalid && addOdForm.get('remark')?.touched">
+                    <small class="text-danger">*Remarks are required</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Submit Button -->
+            <div class="submit-section">
+              <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

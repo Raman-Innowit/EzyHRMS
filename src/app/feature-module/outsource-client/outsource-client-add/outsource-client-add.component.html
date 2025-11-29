@@ -1,0 +1,325 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">
+      {{ data?.clientId ? "Edit Outsource" : "Add Outsource" }}
+    </h3>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="dialogRef.close(false)"
+    ></button>
+  </div>
+  <div class="modal-content">
+    <div class="modal-body">
+      <form [formGroup]="clientForm">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Location Name <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                placeholder="Select Location"
+                formControlName="locationId"
+              >
+                @for(item of locationList;track item){
+                <mat-option [value]="item.locationId">{{
+                  item.locationName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  clientForm.get('locationId')?.invalid &&
+                  clientForm.get('locationId')?.touched
+                "
+              >
+                Please select location</mat-error
+              >
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Company Name <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="clientName"
+                class="form-control"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('clientName')?.invalid &&
+                clientForm.get('clientName')?.touched
+              "
+            >
+              Please enter company name</mat-error
+            >
+          </div>
+          <!-- <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Phone <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                maxlength="15"
+                formControlName="phone"
+                NumberInput
+                class="form-control"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('phone')?.invalid &&
+                clientForm.get('phone')?.touched
+              "
+            >
+              Please Enter Phone</mat-error
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Email <span class="text-danger"> *</span></label
+              >
+              <input type="text" formControlName="email" class="form-control" />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('email')?.invalid &&
+                clientForm.get('email')?.touched
+              "
+            >
+              Please Enter Email</mat-error
+            >
+          </div> -->
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Country <span class="text-danger">*</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                placeholder="Select country"
+                formControlName="countryId"
+                (selectionChange)="getStates($event.value)"
+              >
+                @for(item of countries;track item){
+                <mat-option [value]="item.countryId">{{
+                  item.countryName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  clientForm.get('countryId')?.invalid &&
+                  clientForm.get('countryId')?.touched
+                "
+              >
+                Please select Country</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >State / Province <span class="text-danger"> *</span></label
+              >
+
+              <mat-select
+                class="select custom-mat-select"
+                placeholder="Select state / province"
+                formControlName="stateId"
+                (selectionChange)="getCities($event.value)"
+              >
+                @for(item of states;track item){
+                <mat-option [value]="item.stateId">{{
+                  item.stateName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  clientForm.get('stateId')?.invalid &&
+                  clientForm.get('stateId')?.touched
+                "
+              >
+                Please select State</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >City <span class="text-danger"> *</span></label
+              >
+              <mat-select
+                class="select custom-mat-select"
+                placeholder="Select city"
+                formControlName="cityId"
+              >
+                @for(item of cities;track item){
+                <mat-option [value]="item.cityId">{{
+                  item.cityName
+                }}</mat-option>
+                }
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  clientForm.get('cityId')?.invalid &&
+                  clientForm.get('cityId')?.touched
+                "
+              >
+                Please select City</mat-error
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label"
+                >Company Address <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="clientAddress"
+                class="form-control"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('clientAddress')?.invalid &&
+                clientForm.get('clientAddress')?.touched
+              "
+            >
+              Please Enter Client Address</mat-error
+            >
+          </div>
+          <div class="col-md-2">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Rate <span class="text-danger"> *</span></label
+              >
+              <input type="text" formControlName="rate" class="form-control" />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('rate')?.invalid &&
+                clientForm.get('rate')?.touched
+              "
+            >
+              Please Enter Rate</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Payment Period <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="paymentPeriod"
+                class="form-control"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('paymentPeriod')?.invalid &&
+                clientForm.get('paymentPeriod')?.touched
+              "
+            >
+              Please Enter Payment Period</mat-error
+            >
+          </div>
+          <div class="col-md-3">
+            <div class="input-block mb-1">
+              <label class="col-form-label"
+                >Replacement Period <span class="text-danger"> *</span></label
+              >
+              <input
+                type="text"
+                formControlName="replacementPeriod"
+                class="form-control"
+              />
+            </div>
+            <mat-error
+              *ngIf="
+                clientForm.get('replacementPeriod')?.invalid &&
+                clientForm.get('replacementPeriod')?.touched
+              "
+            >
+              Please Enter replacement period</mat-error
+            >
+          </div>
+
+          <!-- <div formArrayName="contactDetails">
+            <div class="">Contact Detail</div>
+            <div class="form-grouprow row my-2" *ngFor="let data of contactDetails.controls; let i = index"
+              [formGroupName]="i">
+              <div class="col-md-3">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">First Name <span class="text-danger"> *</span></label>
+                  <input type="text" formControlName="firstName" class="form-control" />
+                </div>
+                <mat-error *ngIf="
+                            data.get('firstName')?.invalid &&
+                            data.get('firstName')?.touched
+                          ">
+                  Please enter first name</mat-error>
+              </div>
+              <div class="col-md-3">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Last Name <span class="text-danger"> *</span></label>
+                  <input type="text" formControlName="lastName" class="form-control" />
+                </div>
+                <mat-error *ngIf="
+                            data.get('lastName')?.invalid &&
+                            data.get('lastName')?.touched
+                          ">
+                  Please enter first name</mat-error>
+              </div>
+              <div class="col-md-3">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Email <span class="text-danger"> *</span></label>
+                  <input type="text" formControlName="email" class="form-control" />
+                </div>
+                <mat-error *ngIf="
+                            data.get('email')?.invalid &&
+                            data.get('email')?.touched
+                          ">
+                  Please Enter Email</mat-error>
+
+              </div>
+              <div class="col-md-3">
+                <div class="d-flex">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label">Phone <span class="text-danger"> *</span></label>
+                    <input type="text" maxlength="15" formControlName="phone" NumberInput class="form-control" />
+                  </div>
+                  <div class="btnMargin text-danger cursor mx-3" *ngIf="contactDetails.controls.length>1"><i class="fa-regular fa-trash-can m-r-5" (click)="removeContactDetail(i)"></i></div>
+                </div>
+              </div>
+              <mat-error *ngIf="data.get('phone')?.invalid && data.get('phone')?.touched">
+                Please Enter Phone</mat-error>
+            </div>
+            <span class="addMore" (click)="addContactDetail()"> + Add More</span>
+          </div> -->
+          <div class="col-md-12 text-center my-3">
+            <button
+              class="btn btn-primary btn-color submit-btn mt-4"
+              type="button"
+              (click)="submit()"
+            >
+              Submit
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

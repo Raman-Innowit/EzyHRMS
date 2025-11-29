@@ -1,0 +1,582 @@
+<div class="content container-fluid pb-0">
+  <div class="page-header mb-3">
+    <div class="row align-items-center">
+      <div class="col-md-4">
+        <h3 class="page-title">Leads Dashboard</h3>
+      </div>
+      <div class="col-md-8 float-end ms-auto">
+        <div class="d-flex title-head">
+          <div class="view-icons d-none">
+            <a class="grid-view btn btn-link"><i class="las la-redo-alt"></i></a>
+            <a class="list-view btn btn-link" id="collapse-header" (click)="fullscreen()"><i
+                class="las la-expand-arrows-alt"></i></a>
+          </div>
+          <div class="form-sort">
+            <a class="list-view btn btn-link"><i class="las la-file-export"></i>Export</a>
+          </div>
+          <div class="daterange-picker d-flex">
+            <div class="form-sort">
+              <i class="las la-cubes"></i>
+              <mat-select class="select leads" placeholder="Deals Dashboard">
+                <mat-option value="all">Deals Dashboard</mat-option>
+                <mat-option value="web">Leads Dashboard</mat-option>
+              </mat-select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div *ngIf="leadCount" class="section-field">
+    <div class="row">
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-primary flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="fa-solid fa-grid-2"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">Total Leads</p>
+                <h5>{{ leadCount.total }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-primary" role="progressbar" style="width: 40%"></div>
+            </div>
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-secondary flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="fa-solid fa-circle-half-stroke"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">Open Leads</p>
+                <h5>{{ leadCount.ledOpen }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-secondary" role="progressbar" style="width: 40%"></div>
+            </div>
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-danger flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="ti ti-stairs-up text-white fs-16"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">In-Progress Leads</p>
+                <h5>{{ leadCount.ledInProgress }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-pink" role="progressbar" style="width: 40%"></div>
+            </div>
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-purple flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="ti ti-users-group text-white fs-16"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">Deferred Leads</p>
+                <h5>{{ leadCount.ledDeferred }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-purple" role="progressbar" style="width: 40%"></div>
+            </div>
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-purple flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="ti ti-users-group text-white fs-16"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">Lost Leads</p>
+                <h5>{{ leadCount.ledClosed }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-purple" role="progressbar" style="width: 40%"></div>
+            </div>
+
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-md-6">
+        <div class="card position-relative">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar avatar-md br-10 icon-rotate bg-purple flex-shrink-0">
+                <span class="d-flex align-items-center"><i class="ti ti-users-group text-white fs-16"></i></span>
+              </div>
+              <div class="ms-3">
+                <p class="fw-medium text-truncate mb-1">New Leads</p>
+                <h5>{{ leadCount.ledNew }}</h5>
+              </div>
+            </div>
+            <div class="progress progress-xs mb-2">
+              <div class="progress-bar bg-purple" role="progressbar" style="width: 40%"></div>
+            </div>
+
+            <span class="position-absolute top-0 end-0"><img
+                src="https://smarthr.dreamstechnologies.com/html/template/assets/img/bg/card-bg-04.png"
+                alt="Img" /></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="statistic-header">
+            <h4>Leads By Source</h4>
+            <div class="dropdown statistic-dropdown">
+              <div class="card-select">
+                <ul>
+                  <li>
+                    <a class="dropdown-toggle" data-bs-toggle="dropdown">
+                      {{ pipelines[0] || 'Select Pipeline' }}
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end">
+                      <a *ngFor="let item of pipelines" class="dropdown-item">
+                        {{ item }}
+                      </a>
+                    </div>
+                  </li>
+                  <li>
+                    <a class="dropdown-toggle" data-bs-toggle="dropdown">
+                      {{ timeRanges[0] || 'Select Time Range' }}
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end">
+                      <a *ngFor="let item of timeRanges" class="dropdown-item">
+                        {{ item }}
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="chart">
+            <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [labels]="chartOptions.labels"
+              [colors]="chartOptions.colors" [legend]="chartOptions.legend" [responsive]="chartOptions.responsive">
+            </apx-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <div class="statistic-header">
+            <h4>Won Deals Stage</h4>
+          </div>
+          <div id="chart01">
+            <apx-chart [series]="chartOptions3.series" [chart]="chartOptions3.chart"
+              [dataLabels]="chartOptions3.dataLabels" [plotOptions]="chartOptions3.plotOptions"
+              [yaxis]="chartOptions3.yaxis" [xaxis]="chartOptions3.xaxis" [fill]="chartOptions3.fill"
+              [title]="chartOptions3.title"></apx-chart>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row p-3">
+      <div class="col-xl-6 d-flex">
+        <div class="card">
+          <div class="card-section">
+            <div class="section">
+              <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3">
+                <h4>Recent Top 5 Leads</h4>
+                <div class="d-flex align-items-center">
+                  <div>
+                    <a [routerLink]="['/admin/crm/leads/leads-list']" class="btn btn-sm btn-light px-3">View All</a>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body-section p-0">
+                <div class="table-responsive hide-scrollbar">
+                  <table class="table table-nowrap dashboard-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>Lead Code</th>
+                        <th>Person Name</th>
+                        <th>Company Name</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Source</th>
+                        <th>Created Date</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngFor="let lead of leads | slice : 0 : 4; let i = index">
+                      <tr>
+                        <td>
+                          <h6 class="fw-medium hyperLink">
+                            <a  [routerLink]="['/admin/crm/leads/leads-details',lead.leadId]">{{ lead.leadCode }}</a>
+                          </h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.leadContactName }}</h6>
+                        </td>
+
+                        <td>
+                          <div class="d-flex align-items-center file-name-icon">
+                            <a class="avatar border rounded-circle">
+                              <img src="assets/img/company/company-01.svg" class="img-fluid" alt="Company Logo" />
+                            </a>
+                            <div class="ms-2">
+                              <h6 class="fw-medium">{{ lead.leadCustomerName }}</h6>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span [ngClass]="getBadgeClass(lead.leadStatusName)"
+                            class="badge-style d-inline-flex align-items-center">
+                            <i class="fa fa-dot-circle-o me-1" aria-hidden="true"></i>
+                            {{ lead.leadStatusName }}
+                          </span>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.priorityName }}</h6>
+                        </td>
+                        <td>{{ lead.leadSourceValue }}</td>
+                        <td>
+                          {{ lead.createdDate | date : "dd-MM-yyyy hh:mm a" }}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-6 d-flex">
+        <div class="card">
+          <div class="card-section">
+            <div class="section">
+              <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-2 m-3">
+                <h4>Team Wise Lead</h4>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive hide-scrollbar">
+                  <table class="table table-nowrap dashboard-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>Account Name</th>
+                        <th>Location Name</th>
+                        <th>Total</th>
+                        <th>New</th>
+                        <th>Open</th>
+                        <th>In-Progress</th>
+                        <th>Close</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngFor="let lead of leadsList">
+                      <tr>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.accountName }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.locationName }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.total }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.new }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.open }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.inprogress }}</h6>
+                        </td>
+                        <td>
+                          <h6 class="fw-medium">{{ lead.close }}</h6>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" *ngIf="statusYearWiseData && statusYearWiseData.length > 0">
+        <div class="card">
+          <div class="card-section">
+            <div class="statistic-header m-3">
+              <h4>Lead Status Year Wise</h4>
+              <div class="dropdown statistic-dropdown">
+                <div class="card-select">
+                  <ul class="dropdown">
+                    <li>
+                      <a class="dropdown-toggle" data-bs-toggle="dropdown">
+                        Select Range
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" (click)="onDropdownSelect('today')">
+                          Today
+                        </a>
+                        <a href="javascript:void(0);" class="dropdown-item" (click)="onDropdownSelect('weekly')">
+                          Weekly (Last 7 Days)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelect('monthly')">
+                          Monthly (Last 1 Month)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelect('3-months')">
+                          Last 3 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelect('6-months')">
+                          Last 6 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelect('12-months')">
+                          Last 12 Months
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive hide-scrollbar">
+                <table class="table table-nowrap dashboard-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Open</th>
+                      <th>In-Progress</th>
+                      <th>Deferred</th>
+                      <th>Close</th>
+                      <th>New</th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="fetched">
+                    <tr *ngFor="let statusWise of statusYearWiseData">
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.leadMonth }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.openC }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.inProgressC }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.deferredC }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.closeC }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.newC }}</h6>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" *ngIf="leadStatusReason && leadStatusReason.length > 0">
+        <div class="card">
+          <div class="card-section">
+            <div class="statistic-header m-3">
+              <h4>Lead Status Reason</h4>
+              <div class="dropdown statistic-dropdown">
+                <div class="card-select">
+                  <ul class="dropdown">
+                    <li>
+                      <a class="dropdown-toggle" data-bs-toggle="dropdown">
+                        Select Range
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('today')">
+                          Today
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('weekly')">
+                          Weekly (Last 7 Days)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('monthly')">
+                          Monthly (Last 1 Month)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('3-months')">
+                          Last 3 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('6-months')">
+                          Last 6 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusReason('12-months')">
+                          Last 12 Months
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive hide-scrollbar">
+                <table class="table table-nowrap dashboard-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Count</th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="fetched">
+                    <tr *ngFor="let statusWise of leadStatusReason">
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.name }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ statusWise.leadcount }}</h6>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6" *ngIf="statusOwnerWiseData && statusOwnerWiseData.length > 0">
+        <div class="card">
+          <div class="card-section">
+            <div class="statistic-header m-3">
+              <h4>Lead Status Owner Wise</h4>
+              <div class="dropdown statistic-dropdown">
+                <div class="card-select">
+                  <ul class="dropdown">
+                    <li>
+                      <a class="dropdown-toggle" data-bs-toggle="dropdown">
+                        Select Range
+                      </a>
+                      <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('today')">
+                          Today
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('weekly')">
+                          Weekly (Last 7 Days)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('monthly')">
+                          Monthly (Last 1 Month)
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('3-months')">
+                          Last 3 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('6-months')">
+                          Last 6 Months
+                        </a>
+                        <a class="dropdown-item" (click)="onDropdownSelectStatusOwnerWise('12-months')">
+                          Last 12 Months
+                        </a>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive hide-scrollbar">
+                <table class="table table-nowrap dashboard-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Reason</th>
+                      <th>Assigned To</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="fetchedOwnerWiseData">
+
+                    <tr *ngFor="let item of statusOwnerWiseData; let i = index">
+                      <td>
+                        <h6 class="fw-medium">{{ item.reason }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ item.assignTo }}</h6>
+                      </td>
+                      <td>
+                        <h6 class="fw-medium">{{ item.date }}</h6>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+      </div>
+
+      <div class="section">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card mb-0">
+              <div class="card-body">
+                <!-- <full-calendar [options]="calendarOptions">
+                  <ng-template #eventContent let-arg>
+                    <b>{{ arg.timeText }}</b>
+                    <i>{{ arg.event.title }}</i>
+                  </ng-template>
+                </full-calendar> -->
+                <div [ngSwitch]="view">
+                  <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+                    [activeDayIsOpen]="activeDayIsOpen" (dayClicked)="dayClicked($event.day)"
+                    (eventClicked)="handleEvent('Clicked', $event.event)">
+                  </mwl-calendar-month-view>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

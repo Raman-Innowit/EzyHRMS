@@ -1,0 +1,162 @@
+<div class="m-3">
+    <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between">
+            <h5 class="modal-title">Bulk Upload Leads</h5>
+            <button type="button" class="btn-close" (click)="dialogRef.close(false)">
+            </button>
+        </div>
+        <div class="modal-body">
+            <mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false"  [(selectedIndex)]="tabIndex">
+                <mat-tab label="Bulk Upload">
+                    <div class="inner-container">
+                        <div class="page-content">
+                          <div class="docs-main">
+                            <div class="form-row-heading sub-headline d-flex justify-content-between">
+                              
+                            </div>
+                            <div class="form-group tmargin10">
+                              <p-fileUpload name="myfile[]" (onRemove)="onFileRemove($event)"
+                                [customUpload]="true" [auto]="true" accept=".xlsx" chooseLabel="Choose"
+                                (uploadHandler)="onImportFileChange($event)">
+                                <ng-template pTemplate="toolbar">
+                                  <button icon="pi pi-upload" type="button" ng-reflect-label="Upload" ng-reflect-icon="pi pi-upload"
+                                    (click)="addBulkInventory()"
+                                    class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left ">
+                                    <span aria-hidden="true" class="ui-button-icon-left ui-clickable pi pi-upload"></span><span
+                                      class="ui-button-text ui-clickable">Upload</span>
+                                  </button>
+                                  <button type="button" ng-reflect-label="Cancel" con="pi pi-times" class="blue-underline pull-right"
+                                    (click)="CancelImport()">
+                                    Cancel
+                                  </button>&nbsp;&nbsp;
+                                </ng-template>
+                                <ng-template pTemplate="content">
+                                  <ul *ngIf="uploadedFiles.length">
+                                    <li *ngFor="let file of uploadedFiles">{{file.name}}</li>
+                                  </ul>
+                                  <div class="import-result">
+                                    <div [innerHtml]="ImportResultHtml"></div>
+                                  </div>
+                                </ng-template>
+                              </p-fileUpload>
+                            </div>
+                          </div>
+                          <div class="table-responsive">
+                            <table mat-table [dataSource]="uploadedList" class="table table-bordered table-hover table_height">
+                                <ng-container matColumnDef="domain">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Domain</th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="category">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Category </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="subCategory">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Sub Category </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="name">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Name </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="fullAddress">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Address </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="phone">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Phone </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="rating">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Rating </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="googleMapsURL">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Google Maps URL </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="website">
+                                    <th class="table-column-150" mat-header-cell *matHeaderCellDef>Website</th>
+                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="email">
+                                    <th class="table-column-250" mat-header-cell *matHeaderCellDef>Email </th>
+                                    <td mat-cell *matCellDef="let element"> {{element.email }} </td>
+                                </ng-container>
+                                <ng-container matColumnDef="socialLinks">
+                                    <th mat-header-cell *matHeaderCellDef>Social Links</th>
+                                    <td mat-cell *matCellDef="let element"> <ul class="social-links d-flex align-items-center">
+                                        <li>
+                                          <a 
+                                            ><i class="la la-envelope"></i
+                                          ></a>
+                                        </li>
+                                        <li>
+                                          <a
+                                            ><i class="la la-phone-volume"></i
+                                          ></a>
+                                        </li>
+                                        <li>
+                                          <a 
+                                            ><i class="lab la-facebook-messenger"></i
+                                          ></a>
+                                        </li>
+                                        <li>
+                                          <a
+                                            ><i class="la la-skype"></i
+                                          ></a>
+                                        </li>
+                                        <li>
+                                          <a 
+                                            ><i class="la la-facebook"></i
+                                          ></a>
+                                        </li>
+                                      </ul> </td>
+                                </ng-container>
+                  
+                              <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+                              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                </mat-tab>
+                <mat-tab label="History">
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-sm-12">
+                          <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                              <thead>
+                                <tr>
+                                  <th>File Name</th>
+                                  <th>Uploading Date</th>
+                                  <th>Uploaded By</th>
+                                  <th>Record Count</th>
+                                  <th>Duplicate Count</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let item of filteredList">
+                                  <td><span>{{item?.batchNumber}}</span></td>
+                                  <td><span>{{item.createdDate| date:'dd-MM-yyyy : hh:mm a'}}</span></td>
+                                  <td>{{item.createdByName}}</td>
+                                  <td>{{item.recordCount}}</td>
+                                  <td (click)="openDialog(item)" class="open">{{item.duplicateWSNCount}}</td>
+                                </tr>
+                                <tr>
+                                  <td colspan="5">
+                                    <!-- <mat-paginator class="w-100" [length]="totalRecords" ([pageSize])="pageSize"
+                                      [pageSizeOptions]="[10, 20,30,40,50]" (page)="pageChange($event)">
+                                    </mat-paginator> -->
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</div>

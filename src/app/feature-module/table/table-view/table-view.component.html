@@ -1,0 +1,155 @@
+<div class="content container-fluid">
+<div class="page-header">
+    <div class="row align-items-center justify-content-between headerSection mb-3">
+        <div class="col-md-auto col-sm-auto col">
+            <div class="content-header">
+                <h1 class="m-0">View</h1>
+            </div>
+        </div>
+        <div class="col-md-auto col-sm-auto col-auto">
+            <!-- <button *hasClaim="'CUST_ADD_CUSTOMER'" class="btn blue-btn btn-sm m-right-10" -->
+            <!-- <button class="btn blue-btn btn-sm m-right-10"
+                routerLink="add">
+                <i class="fas fa-plus"></i>Add Contact
+            </button> -->
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="form-group">
+            <label>Related To</label>
+            <mat-select class="form-control">
+                <mat-option value="client">Client</mat-option>
+                <mat-option value="contact">Contact</mat-option>
+                <mat-option value="inventories">Inventories</mat-option>
+                <mat-option value="task">Task</mat-option>
+                <mat-option value="ticket">Ticket</mat-option>
+            </mat-select>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="viewSection d-flex">
+            <div class="view">
+                view
+            </div>
+            <div class="viewListSection mx-4">
+                <p>Default view</p>
+                <p>New view</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-5">
+        <div class="columnSection">
+            <div class="selectedColumnSection">
+                <p *ngFor="let data of columns" class="columnName" [ngClass]="selectColumn==data?'darkBg':''"
+                    (click)="selectColumn==data?selectColumn='':selectColumn=data">{{data}}</p>
+            </div>
+            <div class="transferArrow text-center">
+                <div class="d-block">
+                    <button type="button" (click)="transferSelectColumn('selectedColumn')" class="arrowButton"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <button type="button" (click)="transferSelectColumn('column')" class="arrowButton"><i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="selectedColumnSection">
+                <p *ngFor="let data of selectedColumn" class="columnName" [ngClass]="selectColumn==data?'darkBg':''"
+                    (click)="selectColumn==data?selectColumn='':selectColumn=data">{{data}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<form autocomplete="off" [formGroup]="viewForm">
+    <div class="row">
+        <div class="col-6">
+            <div class="form-group ">
+                <mat-label>Created By</mat-label>
+                <input formControlName="createdBy" class="form-control" type="text">
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="form-group ">
+                <mat-label>Created At</mat-label>
+                <input formControlName="createdAt" class="form-control" type="text">
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="form-group d-flex">
+                <div class="inbox w-75">
+                    <mat-label>View Name</mat-label>
+                    <input formControlName="viewName" class="form-control" type="text">
+                </div>
+                <div class="inbox mx-3 mt-3">
+                    <mat-checkbox formControlName="isPrivate" color="primary" >Private</mat-checkbox>
+                </div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="form-group">
+                <mat-label>Page Size</mat-label>
+                <mat-select class="form-control" formControlName="pageSize">
+                    <mat-option value=10>10</mat-option>
+                    <mat-option value=20>20</mat-option>
+                    <mat-option value=30>30</mat-option>
+                    <mat-option value=40>40</mat-option>
+                    <mat-option value=50>50</mat-option>
+                </mat-select>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="form-group">
+                <mat-label>Description</mat-label>
+                <input formControlName="desc" class="form-control" type="text">
+            </div>
+        </div>
+        <div class="col-2"><span class="customText">Specify Filter Criteria</span></div>
+        <div class="col-4"><mat-checkbox formControlName="customCriteria" color="primary" >Apply Custom Criteria</mat-checkbox></div>
+        <div class="col-12 my-2" *ngIf="viewForm?.value?.customCriteria">
+            <mat-label>Custom Filter Criteria</mat-label>
+            <textarea rows="4" class="form-control w-100" formControlName="customCondition"></textarea>
+        </div>
+        <div class="row ml-2 mb-1" *ngIf="!viewForm?.value?.customCriteria">
+            <div class="col-md-3 headerDiv pl-2">Column</div>
+            <div class="col-md-3 headerDiv">Operator</div>
+            <div class="col-md-3 headerDiv">Value</div>
+            <div class="col-md-3 headerDiv">Separator</div>
+        </div>
+        <div *ngIf="!viewForm?.value?.customCriteria" class="col-12" formArrayName="viewQuery">
+            <div class="headers"></div>
+            <div class="arrayDiv d-flex" *ngFor="let data of viewQuery.controls; let i = index" [formGroupName]="i">
+                <div class="form-group w-25 mx-1">
+                    <mat-select class="form-control" formControlName="column">
+                        <mat-option [value]="item" *ngFor="let item of columns">{{item}}</mat-option>
+                    </mat-select>
+                </div>
+                <div class="form-group w-25 mx-1">
+                    <mat-select class="form-control" formControlName="operator">
+                        <mat-option [value]="item" *ngFor="let item of operator">{{item}}</mat-option>
+                    </mat-select>
+                </div>
+                <div class="form-group w-25 mx-1">
+                    <input formControlName="value" class="form-control" type="text">
+                </div>
+                <div class="form-group w-25 mx-1">
+                    <div class="d-flex">
+                        <mat-select class="form-control" formControlName="separator">
+                            <mat-option value="or">OR</mat-option>
+                            <mat-option value="and">AND</mat-option>
+                        </mat-select>
+                        <span class="addButtons mx-1" *ngIf="viewQuery.controls.length>1" (click)="removeQuery(i)" >Delete</span>
+                        <span class="addButtons mx-1" (click)="addQuery()" >Add</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 my-2">
+            <button type="button" class="btn btn-success btn-md mx-2">Save</button>
+            <button type="button" class="btn btn-danger btn-md">Cancel</button>
+        </div>
+    </div>
+</form>
+</div>

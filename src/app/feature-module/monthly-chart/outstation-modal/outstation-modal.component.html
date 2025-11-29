@@ -1,0 +1,126 @@
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title"> {{ tittle }}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+
+<div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <form [formGroup]="addOutStationForm">
+            <div class="row">
+              <!-- Date Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Date From<span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="dateFrom"
+                    [class.invalid]="addOutStationForm.get('dateFrom')?.invalid && addOutStationForm.get('dateFrom')?.touched"
+                    formControlName="date"
+                  />
+                  <div *ngIf="addOutStationForm.get('dateFrom')?.invalid && addOutStationForm.get('dateFrom')?.touched">
+                    <small class="text-danger">*Date From is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Date to<span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="dateTo"
+                    [class.invalid]="addOutStationForm.get('dateTo')?.invalid && addOutStationForm.get('dateTo')?.touched"
+                    formControlName="date"
+                  />
+                  <div *ngIf="addOutStationForm.get('dateTo')?.invalid && addOutStationForm.get('dateTo')?.touched">
+                    <small class="text-danger">*Date To is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- From Location Dropdown -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">From Location</label>
+                  <mat-select
+                    class="custom-mat-select"
+                    [class.invalid]="addOutStationForm.get('fromLocation')?.invalid && addOutStationForm.get('fromLocation')?.touched"
+                    formControlName="fromLocation"
+                    placeholder="Select Location"
+                  >
+                    <mat-option value="Remote">YSM Myanmar</mat-option>
+                    <mat-option value="Phone">YSXs Mohali</mat-option>
+                    
+                    <mat-option value="Meeting">Meeting</mat-option>
+                  </mat-select>
+                  <div *ngIf="addOutStationForm.get('fromLocation')?.invalid && addOutStationForm.get('fromLocation')?.touched">
+                    <small class="text-danger">*From Location Type is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- To Location Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">To Location <span class="text-danger">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOutStationForm.get('location')?.invalid && addOutStationForm.get('location')?.touched"
+                    formControlName="location"
+                  />
+                  <div *ngIf="addOutStationForm.get('location')?.invalid && addOutStationForm.get('location')?.touched">
+                    <small class="text-danger">*To Location is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- advance Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Advance</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOutStationForm.get('advance')?.invalid && addOutStationForm.get('advance')?.touched"
+                    formControlName="advance"
+                  />
+                  <div *ngIf="addOutStationForm.get('advance')?.invalid && addOutStationForm.get('advance')?.touched">
+                    <small class="text-danger">*Advance   is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- Remarks Field -->
+              <div class="col-sm-6">
+                <div class="input-block mb-3">
+                  <label class="col-form-label">Remarks</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    [class.invalid]="addOutStationForm.get('remark')?.invalid && addOutStationForm.get('remark')?.touched"
+                    formControlName="remark"
+                  />
+                  <div *ngIf="addOutStationForm.get('remark')?.invalid && addOutStationForm.get('remark')?.touched">
+                    <small class="text-danger">*Remarks are required</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Submit Button -->
+            <div class="submit-section">
+              <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                <i class="fas" [class.fa-edit]="data?.id" [class.fa-plus]="!data?.id"></i>
+                {{ data?.id ? 'Update' : 'Submit' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

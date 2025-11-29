@@ -1,0 +1,164 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="leaveForm">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Leave Type <span class="text-danger"> *</span></label
+          >
+          <mat-select
+            class="custom-mat-select"
+            [ngClass]="{
+              hasErrorSelect:
+                (isSubmitted && c['leaveType'].invalid) ||
+                (c['leaveType'].invalid &&
+                  (c['leaveType'].dirty || c['leaveType'].touched))
+            }"
+            placeholder="Select Leave Type"
+            formControlName="leaveType"
+          >
+            <mat-option
+              *ngFor="let type of leaveTypes"
+              [value]="type.subLookUpName"
+            >
+              {{ type.subLookUpName | titlecase }}
+            </mat-option>
+          </mat-select>
+          @if((isSubmitted && c['leaveType'].invalid) || (c['leaveType'].invalid
+          && (c['leaveType'].dirty || c['leaveType'].touched))){
+          <div class="text-danger">
+            @if(c['leaveType'].hasError('required')){
+            <small>*Leave Type is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >From Date <span class="text-danger">*</span></label
+          >
+          <div class="cal-icon">
+            <input
+              class="form-control floating datetimepicker"
+              bsDatepicker
+              [minDate]="minDate"
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['fromDate'].invalid) ||
+                  (c['fromDate'].invalid &&
+                    (c['fromDate'].dirty || c['fromDate'].touched))
+              }"
+              type="text"
+              formControlName="fromDate"
+              placeholder="Select From Date"
+            />
+            @if((isSubmitted && c['fromDate'].invalid) || (c['fromDate'].invalid
+            && (c['fromDate'].dirty || c['fromDate'].touched))){
+            <div class="text-danger">
+              @if(c['fromDate'].hasError('required')){
+              <small>*From Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >To Date <span class="text-danger">*</span></label
+          >
+          <div class="cal-icon">
+            <input
+              class="form-control floating datetimepicker"
+              bsDatepicker
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['toDate'].invalid) ||
+                  (c['toDate'].invalid &&
+                    (c['toDate'].dirty || c['toDate'].touched))
+              }"
+              [minDate]="c['fromDate'].value"
+              type="text"
+              formControlName="toDate"
+              placeholder="Select To Date"
+            />
+            @if((isSubmitted && c['toDate'].invalid) || (c['toDate'].invalid &&
+            (c['toDate'].dirty || c['toDate'].touched))){
+            <div class="text-danger">
+              @if(c['toDate'].hasError('required')){
+              <small>*To Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Number of days </label>
+          <input
+            class="form-control"
+            placeholder="Enter Number of days"
+            formControlName="noOfDays"
+          />
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="input-block mb-3">
+          <label class="col-form-label">Emergency Contact </label>
+          <input
+            class="form-control"
+            placeholder="Enter Emergency Contact"
+            formControlName="emergencyContact"
+          />
+        </div>
+      </div>
+      <div class="col-lg-12">
+        <div class="input-block mb-3">
+          <label class="col-form-label"
+            >Remark <span class="text-danger">*</span></label
+          >
+          <textarea
+            class="form-control"
+            [ngClass]="{
+              hasError:
+                (isSubmitted && c['remark'].invalid) ||
+                (c['remark'].invalid &&
+                  (c['remark'].dirty || c['remark'].touched))
+            }"
+            rows="3"
+            formControlName="remark"
+            placeholder="Type here..."
+          ></textarea>
+          @if((isSubmitted && c['remark'].invalid) || (c['remark'].invalid &&
+          (c['remark'].dirty || c['remark'].touched))){
+          <div class="text-danger">
+            @if(c['remark'].hasError('required')){
+            <small>*Remark is required.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="submit-section text-end">
+      <button
+        class="btn btn-primary btn-color submit-btn mb-3"
+        type="button"
+        (click)="submit()"
+      >
+        {{ leaveId ? "Update" : "Submit" }}
+      </button>
+    </div>
+  </form>
+</div>

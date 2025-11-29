@@ -1,0 +1,241 @@
+.content {
+  padding: 30px;
+}
+
+.fa-arrow-right {
+  color: #99a5b5;
+}
+
+.fa-star {
+  color: #ffd600;
+}
+
+.fa-calendar-week {
+  color: #11c830;
+}
+
+.fa-star-half-alt {
+  color: #0093ff;
+}
+
+.fa-exclamation-circle {
+  color: #ffb100;
+}
+
+.fa-plane-departure {
+  color: #cf82ee;
+}
+
+.card {
+  margin-bottom: 1.5rem;
+  background-color: #fff;
+  transition: all 0.5s ease-in-out;
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0px 1px 1px 1px rgba(198, 198, 198, 0.2);
+  color: inherit;
+}
+.avatar {
+  position: relative;
+  height: 2.625rem;
+  width: 2.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 500;
+}
+.text-default {
+  color: #6b7280 !important;
+}
+h3,
+.h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.link-default {
+  color: #6b7280;
+}
+a.btn.btn-primary {
+  background-color: rgb(242, 101, 34) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: rgb(242, 101, 34) !important;
+  border-image: initial;
+}
+a.btn.btn-secondary {
+  background-color: rgb(59, 112, 128);
+  color: rgb(255, 255, 255);
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(59, 112, 128);
+  border-image: initial;
+}
+.apexcharts-flip-y {
+  transform: scaleY(-1) translateY(-100%);
+  transform-origin: top;
+  transform-box: fill-box;
+}
+.apexcharts-flip-x {
+  transform: scaleX(-1);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.apexcharts-legend {
+  display: flex;
+  overflow: auto;
+  padding: 0 10px;
+}
+.apexcharts-legend.apx-legend-position-bottom,
+.apexcharts-legend.apx-legend-position-top {
+  flex-wrap: wrap;
+}
+.apexcharts-legend.apx-legend-position-right,
+.apexcharts-legend.apx-legend-position-left {
+  flex-direction: column;
+  bottom: 0;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-left,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-left,
+.apexcharts-legend.apx-legend-position-right,
+.apexcharts-legend.apx-legend-position-left {
+  justify-content: flex-start;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-center,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-center {
+  justify-content: center;
+}
+.apexcharts-legend.apx-legend-position-bottom.apexcharts-align-right,
+.apexcharts-legend.apx-legend-position-top.apexcharts-align-right {
+  justify-content: flex-end;
+}
+.apexcharts-legend-series {
+  cursor: pointer;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+.apexcharts-legend-text {
+  position: relative;
+  font-size: 14px;
+}
+.apexcharts-legend-text *,
+.apexcharts-legend-marker * {
+  pointer-events: none;
+}
+.apexcharts-legend-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 1px;
+}
+
+.apexcharts-legend-series.apexcharts-no-click {
+  cursor: auto;
+}
+.apexcharts-legend .apexcharts-hidden-zero-series,
+.apexcharts-legend .apexcharts-hidden-null-series {
+  display: none !important;
+}
+.apexcharts-inactive-legend {
+  opacity: 0.45;
+}
+.display-1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+.chart-container {
+  position: relative;
+}
+
+.chart-icon-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.table thead tr th {
+  font-weight: 500;
+  border-color: #e9edf4;
+  background: #e5e7eb;
+  font-size: 14px;
+  color: #111827;
+  text-align: center;
+}
+.table th,
+.table td {
+  padding: 20px 20px;
+  vertical-align: middle;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.hide-scrollbar {
+  overflow-y: scroll; /* Enable scrolling */
+  scrollbar-width: none; /* For Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari, and Edge */
+}
+.badge {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+
+  &.bg-danger {
+    background-color: #dc3545;
+    color: #fff;
+  }
+
+  &.bg-info {
+    background-color: #17a2b8;
+    color: #fff;
+  }
+
+  &.bg-warning {
+    background-color: #ffc107;
+    color: #212529;
+  }
+
+  &.bg-success {
+    background-color: #28a745;
+    color: #fff;
+  }
+}
+.statistic-header {
+  h4 {
+    font-weight: bold;
+  }
+
+  .dropdown-toggle {
+    cursor: pointer;
+    color: #007bff;
+  }
+
+  .dropdown-item {
+    cursor: pointer;
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+  .text-primary {
+    color: #f26522 !important;
+    font-size: 18px;
+  }
+}
+.heightStyle {
+  height: 170px !important;
+}

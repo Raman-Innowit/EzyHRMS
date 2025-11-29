@@ -1,0 +1,209 @@
+<div class="content container-fluid">
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Calendar Master'"
+      [subHeading]="'Employees'"
+      [currentPage]="'Calendar Master List'"
+    >
+    </app-breadcrumbs>
+    <div class="d-flex justify-content-end mb-4">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <form [formGroup]="searchForm">
+      <div class="row filter-row mb-4 d-flex justify-content-end">
+        <div class="col-md-3">
+          <div class="input-block tag-with-img mb-3">
+            <mat-select
+              formControlName="location"
+              class="select custom-mat-select"
+              placeholder="Select Location"
+              [ngClass]="{
+                'custom-disabled': c['location'].disabled,
+                hasErrorSelect:
+                  (isSubmitted && c['location'].invalid) ||
+                  (c['location'].invalid &&
+                    (c['location'].dirty || c['location'].touched))
+              }"
+            >
+              <mat-option
+                *ngFor="let data of accountLocations"
+                [value]="data.locationId"
+                >{{ data.locationName }}</mat-option
+              >
+            </mat-select>
+            @if((isSubmitted && c['location'].invalid) || (c['location'].invalid
+            && (c['location'].dirty || c['location'].touched))){
+            <div class="text-danger">
+              @if(c['location'].hasError('required')){
+              <small>*Location is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="input-block tag-with-img mb-3">
+            <mat-select
+              formControlName="year"
+              class="select custom-mat-select"
+              placeholder="Select Year"
+              [ngClass]="{
+                'custom-disabled': c['year'].disabled,
+                hasErrorSelect:
+                  (isSubmitted && c['year'].invalid) ||
+                  (c['year'].invalid && (c['year'].dirty || c['year'].touched))
+              }"
+            >
+              <mat-option *ngFor="let data of years" [value]="data.value">{{
+                data.year
+              }}</mat-option>
+            </mat-select>
+            @if((isSubmitted && c['year'].invalid) || (c['year'].invalid &&
+            (c['year'].dirty || c['year'].touched))){
+            <div class="text-danger">
+              @if(c['year'].hasError('required')){
+              <small>*Year is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-2" *hasClaim="'ADD_CALENDER'">
+          <button
+            (click)="insertMasterCalendar()"
+            class="btn btn-primary btn-color w-100 text-capitalize"
+          >
+            Create
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- /Page Header -->
+  <div class="Section my-3">
+    <div class="row">
+      <div class="table-responsive">
+        <table
+          mat-table
+          [dataSource]="holidays"
+          matSort
+          multiTemplateDataRows
+          matSortActive="title"
+          class="table table-bordered table-hover grid-height"
+        >
+          <!-- Action Column -->
+          <ng-container matColumnDef="type">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Date Type
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let holidays">
+              {{ holidays.calendarDateType === "W" ? "Working" : "Holiday" }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="date">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Date
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let holidays">
+              {{ holidays.calendarDate | date }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="remark">
+            <th
+              class="table-column-200"
+              mat-header-cell
+              mat-sort-header
+              *matHeaderCellDef
+            >
+              Remarks
+            </th>
+            <td class="table-column-200" mat-cell *matCellDef="let holidays">
+              <span
+                class="badge d-flex align-items-center"
+                [ngClass]="{
+                  'badge-success-transparent':
+                    holidays.calendarDateRemarks === 'Present',
+                  'badge-danger-transparent':
+                    holidays.calendarDateRemarks === 'Absent',
+                  'badge-primary-transparent':
+                    holidays.calendarDateRemarks === 'Working',
+                  'badge-warning-transparent':
+                    holidays.calendarDateRemarks === 'Holiday',
+                  'badge-info-transparent': holidays.calendarDateType === 'H'
+                }"
+              >
+                <i class="fa-solid fa-circle fs-6 me-1 mt-0"></i>
+                {{ holidays.calendarDateRemarks }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="footer">
+            <td
+              mat-footer-cell
+              [attr.colspan]="columnsToDisplay.length"
+              *matFooterCellDef
+            >
+              <mat-paginator
+                [length]="totalData"
+                [pageSize]="pageSize"
+                [pageSizeOptions]="[10, 20, 50, 100]"
+              >
+              </mat-paginator>
+            </td>
+          </ng-container>
+
+          <tr *matNoDataRow>
+            <td colspan="9">
+              <span class="p-4 mt-4">
+                <b> No Data Found</b>
+              </span>
+            </td>
+          </tr>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columnsToDisplay; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: columnsToDisplay"></tr>
+          <tr
+            mat-footer-row
+            *matFooterRowDef="displayColumns; sticky: true"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

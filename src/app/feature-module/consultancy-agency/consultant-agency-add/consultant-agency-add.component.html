@@ -1,0 +1,164 @@
+<!-- Page Content -->
+<div class="content container-fluid">
+
+  <div class="page-header my-3 px-1 d-flex justify-content-between">
+    <h3 class="page-title">{{ data?.venderId ? "Edit Consultant" : "Add Consultant" }}</h3>
+    <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+  </div>
+  <div class="modal-content">
+    <div class="modal-body">
+      <form [formGroup]="companyForm">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Consultancy Name <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="venderName" class="form-control" />
+            </div>
+            <mat-error *ngIf="
+                  companyForm.get('venderName')?.invalid &&
+                  companyForm.get('venderName')?.touched
+                ">
+              Please enter consultancy name</mat-error>
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Contact Name <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="contactPersonName" class="form-control" />
+            </div>
+            <mat-error *ngIf="
+                  companyForm.get('contactPersonName')?.invalid &&
+                  companyForm.get('contactPersonName')?.touched
+                ">
+              Please enter contact name</mat-error>
+          </div>
+
+
+
+
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Email<span class="text-danger"> *</span></label>
+              <input type="text" formControlName="email" class="form-control" />
+            </div>
+            <mat-error *ngIf="
+                companyForm.get('email')?.invalid &&
+                companyForm.get('email')?.touched
+              ">
+              Please enter Email</mat-error>
+          </div>
+
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Phone <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="phone" class="form-control" />
+            </div>
+            <mat-error *ngIf="
+              companyForm.get('phone')?.invalid &&
+              companyForm.get('phone')?.touched
+            ">
+              Please select Email</mat-error>
+          </div>
+
+          <div class="col-md-8">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Address <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="venderAddress" class="form-control" />
+            </div>
+            <mat-error *ngIf="
+            companyForm.get('venderAddress')?.invalid &&
+            companyForm.get('venderAddress')?.touched
+          ">
+              Please select Email</mat-error>
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Country <span class="text-danger">*</span></label>
+              <mat-select class="select custom-mat-select" placeholder="Select country" formControlName="countryId"
+                (selectionChange)="getStates($event.value)">
+                @for(item of countries;track item){
+                <mat-option [value]="item.countryId">{{
+                  item.countryName
+                  }}</mat-option>
+                }
+              </mat-select>
+              <mat-error *ngIf="
+            companyForm.get('countryId')?.invalid &&
+            companyForm.get('countryId')?.touched
+          ">
+                Please select Country</mat-error>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">State / Province
+                <span class="text-danger"> *</span></label>
+
+              <mat-select class="select custom-mat-select" placeholder="Select state / province"
+                formControlName="stateId" (selectionChange)="getCities($event.value)">
+                @for(item of states;track item){
+                <mat-option [value]="item.stateId">{{
+                  item.stateName
+                  }}</mat-option>
+                }
+              </mat-select>
+              <mat-error *ngIf="
+            companyForm.get('stateId')?.invalid &&
+            companyForm.get('stateId')?.touched
+          ">
+                Please select State</mat-error>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="input-block mb-3">
+              <label class="col-form-label">City <span class="text-danger"> *</span></label>
+              <mat-select class="select custom-mat-select" placeholder="Select city" formControlName="cityId">
+                @for(item of cities;track item){
+                <mat-option [value]="item.cityId">{{
+                  item.cityName
+                  }}</mat-option>
+                }
+              </mat-select>
+              <mat-error *ngIf="
+            companyForm.get('cityId')?.invalid &&
+            companyForm.get('cityId')?.touched
+          ">
+                Please select City</mat-error>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="hrmsAccess d-flex align-items-center h-100">
+              <mat-checkbox color="primary" (change)="hrmsAccess($event)" formControlName="hrmsAccess">
+                HRMS Access
+              </mat-checkbox>
+            </div>
+          </div>
+          <div class="col-md-4" *ngIf="companyForm.get('hrmsAccess')?.value==true">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Password <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="password" class="form-control" />
+              <mat-error *ngIf="companyForm.get('password')?.invalid && companyForm.get('password')?.touched">
+                Please enter password</mat-error>
+            </div>
+          </div>
+          <!-- <div class="col-md-4" *ngIf="companyForm.get('hrmsAccess')?.value==true">
+            <div class="input-block mb-3">
+              <label class="col-form-label">Confirm Password <span class="text-danger"> *</span></label>
+              <input type="text" formControlName="confirmPassword" class="form-control" />
+              <mat-error *ngIf="companyForm.get('confirmPassword')?.invalid && companyForm.get('confirmPassword')?.touched">
+                Please enter confirm password</mat-error>
+            </div>
+          </div> -->
+
+
+          <div class="submit-section my-3">
+            <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+              <i class="fas" [class.fa-edit]="data?.venderId" [class.fa-plus]="!data?.venderId"></i>
+              {{ data?.venderId ? 'Update' : 'Submit' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

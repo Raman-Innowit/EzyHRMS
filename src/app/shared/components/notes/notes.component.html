@@ -1,0 +1,59 @@
+<!-- <button class="btn btn-success" (click)="createNote()" >Add Note</button> -->
+@if(totalRecords === 0){
+<div class="text-center">
+  <span class="p-4 mt-4">
+    <b> No Data Found.</b>
+  </span>
+</div>
+}@else {
+<div>
+  <div class="sticky-notes-container mt-3">
+    <div
+      class="card rounded-3 mb-0"
+      *ngFor="let note of notesList; let i = index"
+    >
+      <div class="card-body p-4">
+        <div class="my-3">
+          <h5 class="text-truncate mb-1" [matTooltip]="note.accountName">
+            {{ note.accountName }}
+          </h5>
+          <p class="mb-3 d-flex align-items-center text-dark">
+            <i class="fa-regular fa-calendar me-1"></i>
+            {{ note.nextFollowUpDate | date }}
+          </p>
+          <p
+            class="text-truncate line-clamb-2 text-wrap"
+            [matTooltip]="note.noteDescription"
+          >
+            {{ note.noteDescription | titlecase }}
+          </p>
+        </div>
+        <div
+          class="d-flex align-items-center justify-content-between border-top pt-3"
+        >
+          <div class="d-flex align-items-center">
+            <span
+              class="d-flex align-items-center"
+              [ngClass]="
+                note.noteType === 'Public' ? 'text-success' : 'text-info'
+              "
+              ><i
+                class="fa-solid fs-10 me-1"
+                [ngClass]="
+                  note.noteType === 'Public' ? 'fa-earth-americas' : 'fa-lock'
+                "
+              ></i
+              >{{ note.noteType }}</span
+            >
+          </div>
+          <div class="d-flex align-items-center">
+            <a (click)="openDeleteDialog(note.id)">
+              <span><i class="fa-regular fa-trash-can text-danger"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}

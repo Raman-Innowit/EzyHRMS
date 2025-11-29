@@ -1,0 +1,22 @@
+.table{
+ height: auto;   
+}
+.deleteStyle{
+    margin-left: 10px;
+}
+.subStyle{
+    font-size: 21px;
+    padding: 0 0 0 9px;
+    font-weight: 500;
+}
+th.mat-mdc-header-cell {
+    text-align: center;
+}
+.table td {
+    text-align: center !important;
+}
+.mat-mdc-table {
+    table-layout: auto;
+    white-space: normal;
+    background-color: #d9d9d9;
+}

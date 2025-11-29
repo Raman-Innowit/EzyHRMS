@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="designationForm">
+    <div class="contact-input-set">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label"
+              >Select Designation <span class="text-danger">*</span></label
+            >
+            <mat-select
+              class="select custom-mat-select"
+              placeholder="Select Designation"
+              [ngClass]="{
+                'custom-disabled': c['designationName'].disabled,
+                hasErrorSelect:
+                  (isSubmitted && c['designationName'].invalid) ||
+                  (c['designationName'].invalid &&
+                    (c['designationName'].dirty ||
+                      c['designationName'].touched))
+              }"
+              formControlName="designationName"
+            >
+              @for (designation of masterDesignationList; track designation) {
+              <mat-option [value]="designation.designationId">{{
+                designation.designationName | titlecase
+              }}</mat-option>
+              }
+            </mat-select>
+            @if((isSubmitted && c['designationName'].invalid) ||
+            (c['designationName'].invalid && (c['designationName'].dirty ||
+            c['designationName'].touched))){
+            <div class="text-danger">
+              @if(c['designationName'].hasError('required')){
+              <small>*Designation is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label"
+              >Select Status <span class="text-danger">*</span></label
+            >
+            <mat-select
+              class="select custom-mat-select"
+              [ngClass]="{
+                hasErrorSelect:
+                  (isSubmitted && c['isActive'].invalid) ||
+                  (c['isActive'].invalid &&
+                    (c['isActive'].dirty || c['isActive'].touched))
+              }"
+              placeholder="Select Status"
+              formControlName="isActive"
+            >
+              <mat-option [value]="true">Active</mat-option>
+              <mat-option [value]="false">In-Active</mat-option>
+            </mat-select>
+            @if((isSubmitted && c['isActive'].invalid) || (c['isActive'].invalid
+            && (c['isActive'].dirty || c['isActive'].touched))){
+            <div class="text-danger">
+              @if(c['isActive'].hasError('required')){
+              <small>*Status is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="modal-btn delete-action">
+          <div class="row">
+            <div class="col-12 text-center">
+              <a class="btn-submit" (click)="submit()">
+                {{ data.submitBtn }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,74 @@
+<div class="content container-fluid">
+    <div class="page-header">
+    <div class="row align-items-center justify-content-between">
+      <div class="col-md-auto col-sm-auto">
+        <div class="content-header">
+          <h1> Reminder Template</h1>
+        </div>
+      </div>
+      <div class="col-md-auto col-sm-auto">
+        <button data-bs-toggle="modal" class="btn add-btn me-2" (click)="manageTemplate({})">
+            <i class="fas fa-plus"></i>
+            Add Reminder Template
+        </button>
+         
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table  mat-table [dataSource]="ReminderTemplateSettings" class="table table-bordered table-hover grid-height">
+      <!-- Action Column -->
+      <ng-container matColumnDef="action">
+        <th class="table-column-100" style="width:10%"mat-header-cell *matHeaderCellDef>Action</th>
+        <td class="table-column-100" style="width:10%"  *matCellDef="let ReminderTemplateSetting">
+          <div class="dropdown dropdown-action">
+            <a
+              href="javascript:void(0);"
+              class="action-icon dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              ><i class="material-icons">more_vert</i></a
+            >
+            <div class="dropdown-menu dropdown-menu-right">
+              <a  
+                class="dropdown-item">
+                <i class="fa-solid fa-pencil m-r-5"></i> Edit</a
+              >
+              <a (click)="deleteReminderTemplateSetting()"
+                class="dropdown-item"
+                href="javascript:void(0);"
+                data-bs-toggle="modal"
+                data-bs-target="#delete_company"
+                ><i class="fa-regular fa-trash-can m-r-5"></i> Delete</a
+              >
+               
+            </div>
+          </div>
+        </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="name">
+        <th class="table-column-200" mat-header-cell *matHeaderCellDef>Name</th>
+        <td class="table-column-200" mat-cell *matCellDef="let ReminderTemplateSetting"> {{ReminderTemplateSetting.name}} </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="subject">
+        <th class="table-column-100" style="width:10%"mat-header-cell *matHeaderCellDef>Subject</th>
+        <td class="table-column-100" style="width:10%"mat-cell *matCellDef="let ReminderTemplateSetting"> {{ReminderTemplateSetting.subject}} </td>
+      </ng-container>
+  
+      <!-- <ng-container matColumnDef="port">
+        <th class="table-column-100" mat-header-cell *matHeaderCellDef> Port </th>
+        <td class="table-column-100" mat-cell *matCellDef="let ReminderTemplateSetting"> {{ReminderTemplateSetting.port}} </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="isDefault">
+        <th class="table-column-100" mat-header-cell *matHeaderCellDef> Is Default</th>
+        <td class="table-column-100" mat-cell *matCellDef="let ReminderTemplateSetting"> {{ReminderTemplateSetting.isDefault ? "Yes" :
+          "No"}} </td>
+      </ng-container> -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+mat-select:disabled {
+  cursor: not-allowed; /* Show disabled cursor */
+  opacity: 0.6; /* Optional: make it look visually disabled */
+}
+
+.custom-disabled .mat-select-trigger {
+  cursor: not-allowed; /* Disable cursor on the select trigger */
+}
+
+/* Styling for the mat-select dropdown */
+.custom-mat-select .mat-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+/* Flex container for simulating a row (used for both header and row options) */
+.mat-option-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Columns inside the rows (Option and Details columns) */
+.mat-option-column {
+  flex: 1; /* Each column takes equal space */
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 14px;
+  width: 100%;
+}
+
+/* Style for the header row */
+.header-row {
+  font-weight: bold;
+}
+
+.option-header {
+  background: #e2e2e2;
+}
+/* Styling for data rows */
+
+/* Hover effect to highlight options */
+.mat-option:hover {
+  cursor: pointer;
+}
+
+::ng-deep mat-option .mdc-list-item__primary-text {
+  width: 100%;
+}

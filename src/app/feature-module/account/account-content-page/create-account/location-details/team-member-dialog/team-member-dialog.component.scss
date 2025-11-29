@@ -1,0 +1,14 @@
+mat-select:disabled {
+  cursor: not-allowed; /* Show disabled cursor */
+  opacity: 0.6; /* Optional: make it look visually disabled */
+}
+
+.custom-disabled .mat-select-trigger {
+  cursor: not-allowed; /* Disable cursor on the select trigger */
+}
+
+.example-additional-selection {
+  opacity: 0.75;
+  font-size: 0.75em;
+  line-height: 1;
+}

@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-between align-items-center">
+  <div>
+    <h1 mat-dialog-title class="modal-header">{{ data.title }}</h1>
+  </div>
+  <button type="button" class="btn-close me-3" (click)="close()"></button>
+</div>
+<mat-divider></mat-divider>
+<div mat-dialog-content>
+  <form [formGroup]="policyForm">
+    <div class="contact-input-set">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label"
+              >Policy Name <span class="text-danger">*</span></label
+            >
+            <input
+              class="form-control"
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['policyName'].invalid) ||
+                  (c['policyName'].invalid &&
+                    (c['policyName'].dirty || c['policyName'].touched))
+              }"
+              type="text"
+              formControlName="policyName"
+              placeholder="Enter Policy name"
+            />
+            @if((isSubmitted && c['policyName'].invalid) ||
+            (c['policyName'].invalid && (c['policyName'].dirty ||
+            c['policyName'].touched))){
+            <div class="text-danger">
+              @if(c['policyName'].hasError('required')){
+              <small>*Policy name is required</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="input-block mb-3 date-input2">
+            <label class="col-form-label">
+              Policy Applied Date <span class="text-danger">*</span>
+            </label>
+            <input
+              class="form-control datetimepicker"
+              [ngClass]="{
+                hasError:
+                  (isSubmitted && c['appliedDate'].invalid) ||
+                  (c['appliedDate'].invalid &&
+                    (c['appliedDate'].dirty || c['appliedDate'].touched))
+              }"
+              [matDatepicker]="picker2"
+              (click)="picker2.open()"
+              container=".date-input2"
+              type="text"
+              formControlName="appliedDate"
+              placeholder="Pick Date"
+              readonly
+            />
+            <mat-datepicker #picker2></mat-datepicker>
+            @if((isSubmitted && c['appliedDate'].invalid) ||
+            (c['appliedDate'].invalid && (c['appliedDate'].dirty ||
+            c['appliedDate'].touched))){
+            <div class="text-danger">
+              @if(c['appliedDate'].hasError('required')){
+              <small>*Date is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="input-block mb-3">
+            <label class="col-form-label">
+              Select Department <span class="text-danger">*</span>
+            </label>
+            <mat-select
+              class="select custom-mat-select"
+              placeholder="Select Department"
+              [ngClass]="{
+                'custom-disabled': c['department'].disabled,
+                hasErrorSelect:
+                  (isSubmitted && c['department'].invalid) ||
+                  (c['department'].invalid &&
+                    (c['department'].dirty || c['department'].touched))
+              }"
+              formControlName="department"
+            >
+              <mat-option
+                *ngFor="let department of departmentList"
+                [value]="department.departmentId"
+              >
+                {{ department.departmentName | titlecase }}
+              </mat-option>
+            </mat-select>
+            @if((isSubmitted && c['department'].invalid) ||
+            (c['department'].invalid && (c['department'].dirty ||
+            c['department'].touched))){
+            <div class="text-danger">
+              @if(c['department'].hasError('required')){
+              <small>*Department is required.</small>
+              }
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="modal-btn delete-action">
+          <div class="row">
+            <div class="col-12 text-center">
+              <a class="btn-submit" (click)="submit()">
+                {{ data.submitBtn }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

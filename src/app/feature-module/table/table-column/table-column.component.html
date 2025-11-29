@@ -1,0 +1,70 @@
+<div class="page-header-main p-3">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto col-sm-auto col">
+            <div class="content-header">
+                <h1>Table Column</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="px-2">
+                <div class="input-block mb-3">
+                    <label class="col-form-label" for="">Select Table Name</label>
+                    <mat-select class="custom-mat-select" placeholder="Select Table Name">
+                    <!-- <mat-option *ngFor="let data of tableData"  [value]="data?.employeeId">{{data?.employeeName}}</mat-option> -->
+                    <mat-option value="1">one</mat-option>
+                    <mat-option value="2">Two</mat-option>
+                    <mat-option value="3">Three</mat-option>
+                    </mat-select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-responsive">
+    <div class="table table-bordered table-hover w-100" (click)="openAddEditDialog()" >
+        <table mat-table [dataSource]="columnList" class="table table_height_reports" multiTemplateDataRows>
+            <ng-container matColumnDef="action">
+                <th class="table-column-100" mat-header-cell *matHeaderCellDef >Action</th>
+                <td class="table-column-100" mat-cell *matCellDef="let row"><button class="btn btn-success btn-sm">Edit</button></td>
+            </ng-container>
+            <ng-container matColumnDef="columnHeader">
+                <th class="table-column-250" mat-header-cell *matHeaderCellDef >Column Header</th>
+                <td class="table-column-250" mat-cell *matCellDef="let row"> {{row?.callId}}</td>
+            </ng-container>
+            <ng-container matColumnDef="columnName">
+                <th class="table-column-250" mat-header-cell *matHeaderCellDef >Column Name</th>
+                <td class="table-column-250" mat-cell *matCellDef="let row"> {{row?.callDate}}</td>
+            </ng-container>
+            <ng-container matColumnDef="operator">
+                <th class="table-column-150" mat-header-cell *matHeaderCellDef >Operator</th>
+                <td class="table-column-150" mat-cell *matCellDef="let row"> {{row?.agentId}}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="sequence">
+                <th class="table-column-100" mat-header-cell *matHeaderCellDef >Sequence</th>
+                <td class="table-column-100" mat-cell *matCellDef="let row"> {{row?.cli}}</td>
+            </ng-container>
+            <ng-container matColumnDef="active">
+                <th class="table-column-100" mat-header-cell *matHeaderCellDef >Enabled</th>
+                <td class="table-column-100" mat-cell *matCellDef="let row"> {{row?.direction}}</td>
+            </ng-container>
+            <ng-container matColumnDef="footer">
+                <td mat-footer-cell [attr.colspan]="displayedColumns.length" *matFooterCellDef>
+                    <mat-paginator [length]="totalCount" [pageSize]="pageSize" [ngClass]="columnList.length?'':'d-none'"
+                     [pageSizeOptions]="[10, 20, 30,50]">
+                    </mat-paginator>
+                </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr mat-footer-row *matFooterRowDef="columnsToDisplay;sticky: true"></tr>
+        </table>
+    </div>
+</div>
+
+

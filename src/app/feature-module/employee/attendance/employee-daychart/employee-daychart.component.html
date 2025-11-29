@@ -1,0 +1,109 @@
+<div class="content">
+  <div
+    class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3"
+  >
+    <app-breadcrumbs
+      [heading]="'Employee Daychart'"
+      [subHeading]="'Attendance'"
+      [currentPage]="'Monthly Chart'"
+    >
+    </app-breadcrumbs>
+    <div class="d-flex justify-content-end mb-4">
+      <div class="search-set">
+        <div class="search-input">
+          <div class="me-2 mb-2">
+            <label>
+              <input
+                [(ngModel)]="searchDataValue"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="searchData(searchDataValue)"
+                type="search"
+                class="form-control"
+                placeholder="Search..."
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="me-2 mb-2">
+        <div class="dropdown">
+          <a
+            href="javascript:void(0);"
+            class="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-file-export me-2"></i> Export
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end p-3">
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-pdf me-2"></i>Export as PDF</a
+              >
+            </li>
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item rounded-1"
+                ><i class="fa-regular fa-file-excel me-2"></i>Export as Excel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  @if(userData.designationName === 'Manager' || userData.roleName === 'Admin' ||
+  userData.roleName === 'Super Admin' || userData.employeeRoles[0].roleName ===
+  'Hr'){
+  <form [formGroup]="searchForm">
+    <div class="row filter-row mb-4">
+      <div class="col-sm-6 col-md-3 col-xxl-3">
+        <div class="input-block tag-with-img mb-3">
+          <label class="col-form-label"
+            >Select Employee <span class="text-danger">*</span></label
+          >
+          <mat-select
+            formControlName="employeeID"
+            class="select custom-mat-select"
+            (selectionChange)="selectEmployee($event.value)"
+            placeholder="Select Employee"
+          >
+            <mat-option
+              *ngFor="let data of employees"
+              [value]="data.employeeId"
+              >{{ data?.employeeName }}</mat-option
+            >
+          </mat-select>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3 col-xxl-3 mt-4">
+        <div class="input-block mb-3">
+          <div class="cals-icon">
+            <input
+              class="form-control"
+              type="month"
+              formControlName="selectedMonth"
+              placeholder="Search by Month For"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-md-3 col-xxl-2 mt-4">
+        <button
+          (click)="onSearch()"
+          class="btn btn-primary btn-color w-100 text-capitalize"
+        >
+          Search
+        </button>
+      </div>
+    </div>
+  </form>
+  }
+
+  <app-daily-chart
+    [employeeList]="chartList"
+    [totalData]="totalData"
+    (editBtnClick)="editDayChart($event)"
+  >
+  </app-daily-chart>
+</div>
+<!-- [disabled]="!selectedEmployeeID || !selectedMonth" -->

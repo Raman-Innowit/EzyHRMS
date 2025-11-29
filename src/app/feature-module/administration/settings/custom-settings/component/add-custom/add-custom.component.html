@@ -1,0 +1,81 @@
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+        <h3 class="page-title">Add Custom Field</h3>
+        <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+
+    <div class="card mb-0">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section">
+
+                        <form [formGroup]="customFieldForm">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Module</label>
+                                        <select class="form-select" formControlName="module">
+                                            <option value="">Select</option>
+                                            <option value="User">User</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Label</label>
+                                        <input class="form-control" type="text" formControlName="label">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Default Value</label>
+                                        <input class="form-control" type="text" formControlName="defaultValue">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Input Type</label>
+                                        <select class="form-select" formControlName="inputType">
+                                            <option value="">Select</option>
+                                            <option value="Text">Text</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="d-flex mb-3">
+                                        <label class="form-label me-3">Required</label>
+                                        <div class="form-check me-3">
+                                            <input class="form-check-input" type="radio" formControlName="required"
+                                                value="Yes">
+                                            <label class="form-check-label">Yes</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" formControlName="required"
+                                                value="No">
+                                            <label class="form-check-label">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Status</label>
+                                        <select class="form-select" formControlName="status">
+                                            <option value="Active">Active</option>
+                                            <option value="Inactive">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="submit-section submit-section-setting">
+                                    <button class="btn add-btn-color" type="button" (click)="onSubmit()"
+                                        [disabled]="customFieldForm.invalid">Save</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

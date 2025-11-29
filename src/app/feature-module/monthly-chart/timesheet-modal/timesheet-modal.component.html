@@ -1,0 +1,128 @@
+
+<div class="content container-fluid">
+    <div class="page-header my-3 px-1 d-flex justify-content-between">
+      <h3 class="page-title"> {{tittle}}</h3>
+      <button type="button" class="btn-close" (click)="dialogRef.close(false)"></button>
+    </div>
+
+    <div class="card mb-0">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section">
+            <form [formGroup]="addTimeSheetForm">
+              <div class="row">
+                <!-- Date Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="date">Date <span class="text-danger">*</span></label>
+                    <input
+                      class="form-control"
+                      type="date"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('date')?.invalid && addTimeSheetForm.get('date')?.touched}"
+                      formControlName="date"
+                    />
+                    <div *ngIf="addTimeSheetForm.get('date')?.invalid && addTimeSheetForm.get('date')?.touched">
+                      <small class="text-danger">* Date is required</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <!-- From Time Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="formTime">From Time</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('formTime')?.invalid && addTimeSheetForm.get('formTime')?.touched}"
+                      formControlName="formTime"
+                    />
+                    <div *ngIf="addTimeSheetForm.get('formTime')?.invalid && addTimeSheetForm.get('formTime')?.touched">
+                      <small class="text-danger">* From Time is required</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <!-- To Time Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="toTime">To Time <span class="text-danger">*</span></label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('toTime')?.invalid && addTimeSheetForm.get('toTime')?.touched}"
+                      formControlName="toTime"
+                    />
+                    <div *ngIf="addTimeSheetForm.get('toTime')?.invalid && addTimeSheetForm.get('toTime')?.touched">
+                      <small class="text-danger">* To Time is required</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <!-- Action Type Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="actionType">Action Type</label>
+                    <mat-select
+                      class="custom-mat-select"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('actionType')?.invalid && addTimeSheetForm.get('actionType')?.touched}"
+                      formControlName="actionType"
+                    >
+                      <mat-option value="Remote">Remote</mat-option>
+                      <mat-option value="Phone">Phone</mat-option>
+                      <mat-option value="Desk">Desk</mat-option>
+                      <mat-option value="Meeting">Meeting</mat-option>
+                    </mat-select>
+                    <div *ngIf="addTimeSheetForm.get('actionType')?.invalid && addTimeSheetForm.get('actionType')?.touched">
+                      <small class="text-danger">* Action Type is required</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <!-- Task Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="task">Task <span class="text-danger">*</span></label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('task')?.invalid && addTimeSheetForm.get('task')?.touched}"
+                      formControlName="task"
+                    />
+                    <div *ngIf="addTimeSheetForm.get('task')?.invalid && addTimeSheetForm.get('task')?.touched">
+                      <small class="text-danger">* Task is required</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <!-- Remark Field -->
+                <div class="col-sm-6">
+                  <div class="input-block mb-3">
+                    <label class="col-form-label" for="remark">Remark</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      [ngClass]="{'invalid': addTimeSheetForm.get('remark')?.invalid && addTimeSheetForm.get('remark')?.touched}"
+                      formControlName="remark"
+                    />
+                    <div *ngIf="addTimeSheetForm.get('remark')?.invalid && addTimeSheetForm.get('remark')?.touched">
+                      <small class="text-danger">* Remark is required</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+              <!-- Submit Button -->
+              <div class="submit-section">
+                <button class="btn btn-primary btn-color submit-btn" type="button" (click)="submit()">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>

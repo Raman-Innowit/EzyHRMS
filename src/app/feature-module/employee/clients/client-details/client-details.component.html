@@ -1,0 +1,925 @@
+<div class="content" style="transform: none">
+  <div class="row justify-content-between align-items-center mb-4">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="fw-medium d-inline-flex align-items-center mb-3 mb-sm-0">
+          <a routerLink="/admin/clients/client-list">
+            <i class="fa-solid fa-arrow-left me-2"></i
+            >{{ router.url.split("/")[2] | titlecase }}</a
+          >
+        </h6>
+
+        <div class="text-end">
+          <div class="dropdown">
+            <a
+              href="javascript:void(0);"
+              class="d-inline-flex align-items-center preview-avatar preview-avatar-lg preview-avatar-rounded bg-primary"
+              data-bs-toggle="dropdown"
+            >
+              <i class="fa-solid fa-plus text-white"></i>
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end bg-gray-900 dropdown-menu-md dropdown-menu-dark p-3"
+            >
+              <li>
+                <a
+                  (click)="createProject()"
+                  class="dropdown-item rounded-1 d-flex align-items-center"
+                >
+                  <span
+                    class="preview-avatar preview-avatar-md bg-gray-800 flex-shrink-0 me-2"
+                    ><i class="fa-solid fa-diagram-project me-1"></i
+                  ></span>
+                  <div>
+                    <h6 class="fw-medium text-dark mb-1">Add Project</h6>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  (click)="createNote()"
+                  class="dropdown-item rounded-1 d-flex align-items-center"
+                >
+                  <span
+                    class="preview-avatar preview-avatar-md bg-gray-800 flex-shrink-0 me-2"
+                    ><i class="fa-regular fa-file-lines"></i
+                  ></span>
+                  <div>
+                    <h6 class="fw-medium text-dark mb-1">Add Note</h6>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item rounded-1 d-flex align-items-center">
+                  <span
+                    class="preview-avatar preview-avatar-md bg-gray-800 flex-shrink-0 me-2"
+                    ><i class="fa-solid fa-file-invoice"></i
+                  ></span>
+                  <div>
+                    <h6 class="fw-medium text-dark mb-1">Add Invoice</h6>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="transform: none">
+    @if(clientData){
+    <div
+      class="col-xl-4 theiaStickySidebar"
+      style="
+        position: relative;
+        overflow: visible;
+        box-sizing: border-box;
+        min-height: 1px;
+      "
+    >
+      <div
+        class="theiaStickySidebar"
+        style="
+          padding-top: 0px;
+          padding-bottom: 1px;
+          position: static;
+          transform: none;
+          left: 276px;
+          top: 0px;
+        "
+      >
+        <div class="card card-bg-1">
+          <div class="card-body p-0">
+            <span
+              class="preview-avatar preview-avatar-xl preview-avatar-rounded border border-2 border-white m-auto d-flex mb-2"
+            >
+              <img [src]="base64Image" class="profileImg" alt="Img" />
+              <label for="fileInput" class="preview-edit-icon">
+                <i class="fa-regular fa-pen-to-square"></i>
+              </label>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*"
+                (change)="onFileChange($event)"
+                style="display: none"
+              />
+              <i
+                class="fa-solid fa-circle"
+                [ngClass]="
+                  clientData.isActive ? 'accountActive' : 'accountInActive'
+                "
+              ></i>
+            </span>
+
+            <div class="text-center px-3 pb-3 border-bottom">
+              <div class="mb-3">
+                <h5
+                  class="d-flex align-items-center justify-content-center mb-1"
+                >
+                  {{ clientData.name + " | " }}
+                  <span class="spanText"> {{ clientData.clientCode }}</span>
+                </h5>
+                <span class="badge badge-soft-secondary fw-medium">{{
+                  clientData.locationName
+                }}</span>
+              </div>
+              <div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="d-inline-flex align-items-center">
+                    <i class="fa-solid fa-calendar-check me-2"></i>
+                    Added on
+                  </span>
+                  <p class="text-dark">
+                    {{ clientData.createdDate | date }}
+                  </p>
+                </div>
+                <div class="row gx-2 mt-3">
+                  <div class="col-6">
+                    <div>
+                      <a
+                        [href]="'tel:' + clientData.phone"
+                        class="btn btn-dark w-100"
+                        ><i class="fa-solid fa-phone-volume me-1"></i>Call</a
+                      >
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div>
+                      <a class="btn btn-basic w-100"
+                        ><i class="fa-regular fa-message me-1"></i>Message</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 border-bottom">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Basic information</h6>
+                <a
+                  (click)="editClient(clientData.clientId)"
+                  class="btn btn-icon btn-sm"
+                  ><i class="fa-regular fa-pen-to-square me-2"></i
+                ></a>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-phone me-2"></i>
+                  Phone
+                </span>
+                <span class="NameBorder">
+                  <p class="text-dark">{{ clientData.phone }}</p>
+                </span>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-envelope-circle-check me-2"></i>
+                  Email
+                </span>
+                <a
+                  href="javascript:void(0);"
+                  class="text-info d-inline-flex align-items-center"
+                  >{{ clientData.email
+                  }}<i
+                    class="fa-regular fa-copy text-dark ms-2"
+                    [cdkCopyToClipboard]="clientData.email"
+                  ></i
+                ></a>
+              </div>
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-building me-2"></i>
+                  Company Name
+                </span>
+                <span class="NameBorder">
+                  <p class="text-dark text-end">
+                    {{ clientData.companyName }}
+                  </p>
+                </span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="d-inline-flex align-items-center">
+                  <i class="fa-solid fa-location-dot me-2"></i>
+                  Company Address
+                </span>
+                <span class="NameBorder">
+                  <p class="text-dark text-end">
+                    {{ clientData.companyAddress }}
+                  </p>
+                </span>
+              </div>
+            </div>
+            <div class="p-3">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Contact Detail</h6>
+                <a
+                  class="btn btn-icon btn-sm"
+                  (click)="openUpdateClientContact('Save')"
+                  ><i class="fa-regular fa-plus addIcon me-2"></i
+                ></a>
+              </div>
+              <app-common-contact-list
+                [clientContactsDetail]="clientContactsDetail"
+                (getList)="getList($event)"
+              ></app-common-contact-list>
+            </div>
+            <div class="p-3">
+              <div
+                class="d-flex align-items-center justify-content-between mb-2"
+              >
+                <h6>Social Links</h6>
+              </div>
+              <div class="d-flex align-items-center">
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img/instagram.svg"
+                    alt="Img"
+                /></a>
+
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img/skype.svg"
+                    alt="Img"
+                /></a>
+
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img/facebook.svg"
+                    alt="Img"
+                /></a>
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img/whatsapp.svg"
+                    alt="Img"
+                /></a>
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img/linkedin.svg"
+                    alt="Img"
+                /></a>
+                <a target="_blank" class="me-2"
+                  ><img
+                    class="preview-socialIcon"
+                    src="assets/img//twitter.svg"
+                    alt="Img"
+                /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="resize-sensor"
+          style="
+            position: absolute;
+            inset: 0px;
+            overflow: hidden;
+            z-index: -1;
+            visibility: hidden;
+          "
+        >
+          <div
+            class="resize-sensor-expand"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                transition: all;
+                width: 428px;
+                height: 709px;
+              "
+            ></div>
+          </div>
+          <div
+            class="resize-sensor-shrink"
+            style="
+              position: absolute;
+              left: 0;
+              top: 0;
+              right: 0;
+              bottom: 0;
+              overflow: hidden;
+              z-index: -1;
+              visibility: hidden;
+            "
+          >
+            <div
+              style="
+                position: absolute;
+                left: 0;
+                top: 0;
+                transition: 0s;
+                width: 200%;
+                height: 200%;
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    <div class="col-xl-8">
+      <div>
+        <div class="bg-white rounded">
+          <ul
+            class="nav nav-tabs nav-tabs-bottom nav-justified flex-wrap"
+            role="tablist"
+          >
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center active"
+                href="#activities"
+                data-bs-toggle="tab"
+                aria-selected="true"
+                (click)="tabChange('activities')"
+                role="tab"
+              >
+                <i class="fa-solid fa-square-person-confined me-1"></i>
+                Activities
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#projects"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('projects')"
+                tabindex="-1"
+              >
+                <i class="fa-solid fa-diagram-project me-1"></i>
+                Projects
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#notes"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('notes')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-file-lines me-1"></i>
+                Notes
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#documents"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('documents')"
+                tabindex="-1"
+              >
+                <i class="fa-regular fa-folder-open me-1"></i>
+                Documents
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link fw-medium d-flex align-items-center justify-content-center"
+                href="#invoices"
+                data-bs-toggle="tab"
+                aria-selected="false"
+                role="tab"
+                (click)="tabChange('invoices')"
+                tabindex="-1"
+              >
+                <i class="fa-solid fa-file-invoice me-1"></i>
+                Invoices
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content custom-accordion-items client-accordion">
+          <div class="tab-pane active show" id="activities" role="tabpanel">
+            @if(activeTab === 'activities'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingActivity1">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderActivity1"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderActivity1"
+                  >
+                    <h5>Activities</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderActivity1"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingActivity1"
+                >
+                  <div class="accordion-body">
+                    <app-activities
+                      [Activities]="clientActivities"
+                    ></app-activities>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+
+          <div class="tab-pane" id="projects" role="tabpanel">
+            @if(activeTab === 'projects'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingThree">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderThree2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderThree2"
+                  >
+                    <h5>Projects</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderThree2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingThree"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      @if(projects.length > 0){ @for(project of projects;track
+                      project){
+                      <div class="col-md-6 d-flex">
+                        <div class="card flex-fill mb-4 mb-md-0">
+                          <div class="card-body">
+                            <div
+                              class="d-flex align-items-center pb-3 mb-3 border-bottom"
+                            >
+                              <a class="flex-shrink-0 me-2">
+                                <img
+                                  src="assets/img/avatar/avatar-1.jpg"
+                                  class="rounded-circle"
+                                  alt="Img"
+                                />
+                              </a>
+                              <div>
+                                <h6 class="mb-1">
+                                  <a
+                                    [routerLink]="[
+                                      '/admin/projects/project-details',
+                                      project?.projectId
+                                    ]"
+                                    class="fw-normal d-flex align-items-center"
+                                    >{{ project.projectName | titlecase }}</a
+                                  >
+                                </h6>
+                                <div class="d-flex align-items-center">
+                                  <p class="mb-0 fs-13">
+                                    {{ project.projectCode }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row mb-2">
+                              <div class="col-md-6">
+                                <div>
+                                  <span class="mb-1 d-block">Priority</span>
+                                  <p class="text-dark">
+                                    {{ project.priorityName | titlecase }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="col-md-6">
+                                <div>
+                                  <span class="mb-1 d-block"
+                                    >Project Manager</span
+                                  >
+                                  <p class="text-dark">
+                                    {{ project.projectManagerName | titlecase }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-md-6">
+                                <div>
+                                  <span class="mb-1 d-block">Deadline</span>
+                                  <p class="text-dark">
+                                    {{ project.endProjectDate | date }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="col-md-6">
+                                <div>
+                                  <span class="mb-1 d-block">Team Name</span>
+                                  <p class="text-dark">
+                                    {{ project.accountTeamName | titlecase }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      } }@else {
+                      <div class="text-center">
+                        <span class="p-4 mt-4">
+                          <b>No Data Found.</b>
+                        </span>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+
+          <div class="tab-pane" id="invoices" role="tabpanel">
+            @if(activeTab === 'invoices'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingThree2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderThree2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderThree2"
+                  >
+                    <h5>Invoices</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderThree2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingThree2"
+                >
+                  <div class="accordion-body">
+                    <div class="row align-items-center g-3 mb-3">
+                      <div class="col-sm-8">
+                        <h6>Total No of Invoice : 45</h6>
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="position-relative input-icon">
+                          <span class="input-icon-addon">
+                            <i class="ti ti-search"></i>
+                          </span>
+                          <input
+                            type="text"
+                            class="form-control-search"
+                            placeholder="Search"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list-group list-group-flush mb-3">
+                      <div class="list-group-item border rounded mb-2 p-2">
+                        <div class="row align-items-center g-3">
+                          <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                              <span
+                                class="preview-avatar preview-avatar-lg bg-light flex-shrink-0 me-2"
+                                ><i
+                                  class="fa-solid fa-file-invoice text-dark fs-24"
+                                ></i
+                              ></span>
+                              <div>
+                                <h6 class="fw-medium mb-1">
+                                  Phase 2 Completion
+                                </h6>
+                                <p>
+                                  <a href="#" class="text-info">#INV-123 </a> 11
+                                  Sep 2025, 05:35 pm
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div>
+                              <span>Amount</span>
+                              <p class="text-dark">$6,598</p>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div
+                              class="d-flex align-items-center justify-content-sm-end"
+                            >
+                              <span
+                                class="badge badge-soft-success d-inline-flex align-items-center me-4"
+                                ><i class="fa-solid fa-circle me-2 fs-6"></i
+                                >Paid</span
+                              >
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="fa-regular fa-pen-to-square"></i
+                              ></a>
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="ti ti-trash"></i
+                              ></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="list-group-item border rounded mb-2 p-2">
+                        <div class="row align-items-center g-3">
+                          <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                              <span
+                                class="preview-avatar preview-avatar-lg bg-light flex-shrink-0 me-2"
+                                ><i
+                                  class="fa-solid fa-file-invoice text-dark fs-24"
+                                ></i
+                              ></span>
+                              <div>
+                                <h6 class="fw-medium mb-1">
+                                  Advance for Project
+                                </h6>
+                                <p>
+                                  <a href="#" class="text-info">#INV-124 </a> 14
+                                  Sep 2025, 05:35 pm
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div>
+                              <span>Amount</span>
+                              <p class="text-dark">$3312</p>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div
+                              class="d-flex align-items-center justify-content-sm-end"
+                            >
+                              <span
+                                class="badge badge-soft-success d-inline-flex align-items-center me-4"
+                                ><i class="fa-solid fa-circle me-2 fs-6"></i
+                                >Hold</span
+                              >
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="fa-regular fa-pen-to-square"></i
+                              ></a>
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="ti ti-trash"></i
+                              ></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="list-group-item border rounded mb-2 p-2">
+                        <div class="row align-items-center g-3">
+                          <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                              <span
+                                class="preview-avatar preview-avatar-lg bg-light flex-shrink-0 me-2"
+                                ><i
+                                  class="fa-solid fa-file-invoice text-dark fs-24"
+                                ></i
+                              ></span>
+                              <div>
+                                <h6 class="fw-medium mb-1">
+                                  Changes &amp; design Alignments
+                                </h6>
+                                <p>
+                                  <a href="#" class="text-info">#INV-125 </a> 15
+                                  Sep 2025, 05:35 pm
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div>
+                              <span>Amount</span>
+                              <p class="text-dark">$4154</p>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div
+                              class="d-flex align-items-center justify-content-sm-end"
+                            >
+                              <span
+                                class="badge badge-soft-success d-inline-flex align-items-center me-4"
+                                ><i class="fa-solid fa-circle me-2 fs-6"></i
+                                >Paid</span
+                              >
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="fa-regular fa-pen-to-square"></i
+                              ></a>
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="ti ti-trash"></i
+                              ></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="list-group-item border rounded mb-2 p-2">
+                        <div class="row align-items-center g-3">
+                          <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                              <span
+                                class="preview-avatar preview-avatar-lg bg-light flex-shrink-0 me-2"
+                                ><i
+                                  class="fa-solid fa-file-invoice text-dark fs-24"
+                                ></i
+                              ></span>
+                              <div>
+                                <h6 class="fw-medium mb-1">
+                                  Added New Functionality
+                                </h6>
+                                <p>
+                                  <a href="#" class="text-info">#INV-126 </a> 16
+                                  Sep 2025, 05:35 pm
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div>
+                              <span>Amount</span>
+                              <p class="text-dark">$658</p>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div
+                              class="d-flex align-items-center justify-content-sm-end"
+                            >
+                              <span
+                                class="badge badge-soft-success d-inline-flex align-items-center me-4"
+                                ><i class="fa-solid fa-circle me-2 fs-6"></i
+                                >Paid</span
+                              >
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="fa-regular fa-pen-to-square"></i
+                              ></a>
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="ti ti-trash"></i
+                              ></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="list-group-item border rounded p-2">
+                        <div class="row align-items-center g-3">
+                          <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                              <span
+                                class="preview-avatar preview-avatar-lg bg-light flex-shrink-0 me-2"
+                                ><i
+                                  class="fa-solid fa-file-invoice text-dark fs-24"
+                                ></i
+                              ></span>
+                              <div>
+                                <h6 class="fw-medium mb-1">
+                                  Phase 1 Completion
+                                </h6>
+                                <p>
+                                  <a href="#" class="text-info">#INV-127 </a> 17
+                                  Sep 2025, 05:35 pm
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div>
+                              <span>Amount</span>
+                              <p class="text-dark">$1259</p>
+                            </div>
+                          </div>
+                          <div class="col-sm-3">
+                            <div
+                              class="d-flex align-items-center justify-content-sm-end"
+                            >
+                              <span
+                                class="badge badge-soft-danger d-inline-flex align-items-center me-4"
+                                ><i class="fa-solid fa-circle me-2 fs-6"></i
+                                >unpaid</span
+                              >
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="fa-regular fa-pen-to-square"></i
+                              ></a>
+                              <a href="#" class="btn btn-icon btn-sm"
+                                ><i class="ti ti-trash"></i
+                              ></a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-center">
+                      <a href="#" class="btn btn-basic btn-sm">Load More</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="notes" role="tabpanel">
+            @if(activeTab === 'notes'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFour2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFour2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFour2"
+                  >
+                    <h5>Notes</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFour2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFour2"
+                >
+                  <div class="accordion-body">
+                    <app-notes
+                      [notesList]="notesList"
+                      [totalRecords]="totalRecords"
+                      (createBtnClick)="createNote()"
+                      (deleteDialog)="openDeleteNoteDialog($event)"
+                    >
+                    </app-notes>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+          <div class="tab-pane" id="documents" role="tabpanel">
+            @if(activeTab === 'documents'){
+            <div class="accordion accordions-items-seperate">
+              <div class="accordion-item">
+                <div class="accordion-header" id="headingFive2">
+                  <div
+                    class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    role="button"
+                    data-bs-target="#primaryBorderFive2"
+                    aria-expanded="true"
+                    aria-controls="primaryBorderFive2"
+                  >
+                    <h5>Documents</h5>
+                  </div>
+                </div>
+                <div
+                  id="primaryBorderFive2"
+                  class="accordion-collapse collapse show border-top"
+                  aria-labelledby="headingFive2"
+                >
+                  <div class="accordion-body">
+                    <app-documents
+                      [projectDocuments]="clientDocuments"
+                      (multipleSelect)="onMultipleSelect($event)"
+                      (preview)="previewDoc($event)"
+                      (deleteDialog)="openDeleteDialog($event)"
+                    ></app-documents>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

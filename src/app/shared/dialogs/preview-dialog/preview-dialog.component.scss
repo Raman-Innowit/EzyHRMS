@@ -1,0 +1,12 @@
+.doc-viewer {
+  height: 100%;
+  min-height: 90%;
+}
+
+.previewImg {
+  height: 500px;
+  justify-content: center;
+  display: flex;
+  margin: auto;
+  object-fit: contain;
+}
